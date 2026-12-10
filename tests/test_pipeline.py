@@ -618,3 +618,31 @@ def test_site_tuned_models_fit():
     assert g.fit(X, y, groups=sites).predict_proba(X).shape == (n, 2)
     e = make_model("enetgrid", 0); e.set_params(param_grid={"elasticnetlogisticgpu__l1_ratio": [0.1], "elasticnetlogisticgpu__C": [0.01]})
     assert e.fit(X, y, groups=sites).score(X, y) > 0.6
+
+
+def test_site_projection_removes_site_offsets_but_keeps_diagnosis():
+    from abidefc.features import SiteProjection
+    rng = np.random.default_rng(0)
+    n, p = 600, 40
+    site = np.repeat(["A", "B", "C"], n // 3)
+    prev = np.select([site == "A", site == "B"], [0.2, 0.5], 0.8)                 # different ASD mix
+    asd = rng.random(n) < prev
+    w = np.zeros(p); w[:5] = 1.0                                                  # diagnosis direction
+    off = {"A": np.r_[np.zeros(5), 3 * rng.normal(size=p - 5)], "B": np.zeros(p),
+           "C": np.r_[np.zeros(5), 3 * rng.normal(size=p - 5)]}                    # site offsets, orthogonal to w
+    X = rng.normal(size=(n, p)) + np.outer(asd, w) + np.array([off[s] for s in site])
+    meta = pd.DataFrame({"scanner_manufacturer": site, "DX": np.where(asd, "ASD", "TDC")})
+
+    class Raw:
+        name = "raw"
+        def fit(self, s, m): return self
+        def transform(self, s, m): return X[m.index.to_numpy()]
+
+    sp = SiteProjection(Raw()).fit(None, meta)
+    Xp = sp.transform(None, meta)
+    tdc = ~asd
+    site_means = np.array([Xp[tdc & (site == s)].mean(0) for s in "ABC"])
+    assert np.abs(site_means - site_means.mean(0)).max() < 0.5                    # offsets of 3 SD removed
+    gap = (Xp[asd].mean(0) - Xp[tdc].mean(0))[:5]
+    assert gap.min() > 0.8                                                        # diagnosis signal kept
+    assert sp.V_.shape[0] == 2                                                    # 3 sites -> 2 directions

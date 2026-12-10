@@ -875,6 +875,41 @@ class NormativeDeviation:
         return np.clip(z, -6, 6)
 
 
+class SiteProjection:
+    """Site invariance for a linear model: remove from a feature block the directions along which
+    the TRAINING sites differ. A site's offset is within-class (its class means minus the overall
+    class means, averaged over the classes it has with >= min_n sessions), so a site's ASD/TDC mix
+    does not put diagnosis into the removed subspace. Fitted on the training fold only; at transform
+    time every session (seen or unseen site) is projected the same way, without labels or site.
+    Linear stand-in for site-counterfactual augmentation (training copies shifted by site offsets)."""
+
+    def __init__(self, inner, min_n=5):
+        self.inner, self.min_n = inner, min_n
+        self.name = f"siteproj:{inner.name}"
+
+    def fit(self, series, meta):
+        self.inner.fit(series, meta)
+        X = self.inner.transform(series, meta)
+        site = meta["scanner_manufacturer"].to_numpy()
+        dx = meta["DX"].to_numpy()
+        g = {c: X[dx == c].mean(0) for c in np.unique(dx)}
+        offs = []
+        for s in np.unique(site):
+            o = [X[(site == s) & (dx == c)].mean(0) - g[c] for c in g
+                 if ((site == s) & (dx == c)).sum() >= self.min_n]
+            if o:
+                offs.append(np.mean(o, axis=0))
+        D = np.array(offs)
+        D -= D.mean(0)
+        _, sv, vt = np.linalg.svd(D, full_matrices=False)
+        self.V_ = vt[sv > 1e-8 * sv.max()] if sv.size and sv.max() > 0 else np.zeros((0, X.shape[1]))
+        return self
+
+    def transform(self, series, meta):
+        X = self.inner.transform(series, meta)
+        return X - (X @ self.V_.T) @ self.V_
+
+
 class FullScaleIQ:
     """Full-scale IQ as one extra column (sub-analysis only: IQ is not part of the MRI). Missing
     or non-positive values are filled with the training-fold median."""
@@ -959,6 +994,8 @@ def make_features(spec: str, tr: float = 3.0, seed: int = 0):
     for tok in spec.split("+"):
         if tok.startswith("norm:"):
             parts.append(NormativeDeviation(make_features(tok[len("norm:"):], tr=tr, seed=seed)))
+        elif tok.startswith("siteproj:"):
+            parts.append(SiteProjection(make_features(tok[len("siteproj:"):], tr=tr, seed=seed)))
         elif tok.startswith("combat:"):
             parts.append(ComBat(make_features(tok[len("combat:"):], tr=tr, seed=seed)))
         elif tok.startswith("fdres:"):
