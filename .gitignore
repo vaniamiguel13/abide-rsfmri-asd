@@ -1,0 +1,17 @@
+# ABIDE data are never committed (see docs/DATA_POLICY.md).
+/data
+*.mat
+*.nii
+*.nii.gz
+*.dcm
+*.zip
+*.tar
+clinical*.csv
+predictions*.csv
+
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+.DS_Store

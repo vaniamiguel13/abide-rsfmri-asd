@@ -1,0 +1,31 @@
+{
+  "run_date": "2026-11-16T17:02:39.784620+00:00",
+  "command": "scripts/run_experiment.py --dataset abide --task asd_vs_tdc --atlas schaefer200tian32 --features tangent+confounds --tag u18mlp --threads-per-job 2 --exclude-sessions /data/datasets/vmiguel/regqc_lists/over18.txt --abide-dir /data/datasets/vmiguel/abide_ts_v2 /data/datasets/vmiguel/abide2_ts_v2 --abide-participants /home/vmiguel/Desktop/ABIDE/participants.tsv /data/datasets/vmiguel/ABIDE2/participants_merged.tsv --cohorts ABIDE-I ABIDE-II --repeats 10 --jobs 16 --model mlp --external-test ABIDE-II",
+  "repo_commit": "ba04bc6ddd86d5fa9db247c76eb1ed95fc96a584",
+  "repo_dirty": true,
+  "host": "scorpion",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "scikit_learn": "1.9.1",
+  "run_id": "20261116T165158Z_abide_ABIDE-I+ABIDE-II_ext-ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_mlp_bp_u18mlp",
+  "data_package": "abide_cpac_wm_schaefer200tian32_ABIDE-I+ABIDE-II",
+  "ts_variant": "bp",
+  "task": "asd_vs_tdc",
+  "features": "tangent+confounds",
+  "model": "mlp",
+  "atlas": "schaefer200tian32",
+  "gsr": false,
+  "cv": {
+    "splitter": "StratifiedGroupKFold by subject",
+    "splits": 5,
+    "repeats": 10,
+    "seed": 0,
+    "cohorts": [
+      "ABIDE-I",
+      "ABIDE-II"
+    ],
+    "external_test": "ABIDE-II"
+  },
+  "exclude_motion_sensitivity": false
+}

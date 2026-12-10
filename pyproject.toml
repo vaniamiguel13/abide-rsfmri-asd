@@ -1,0 +1,17 @@
+[project]
+name = "abidefc"
+version = "0.1.0"
+description = "ASD vs TDC classification from ABIDE I+II resting-state fMRI with cross-site and external validation"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

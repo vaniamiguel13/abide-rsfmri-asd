@@ -1,0 +1,279 @@
+##### LSO, S200
+/home/vmiguel/adni3-rsfmri-validation/scripts/conformal_by_site.py:43: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  out["p"] = out[cols].mean(1)
+1402 sessions, 28 sites, pooled AUC 0.777
+
+### alpha 0.1 (target coverage 90%), mean over sites
+coverage         0.883
+cov_ASD          0.894
+cov_TDC          0.872
+singleton        0.526
+acc_singleton    0.789
+empty            0.000
+kept@1.0         1.000
+auc@1.0          0.784
+bacc@1.0         0.691
+kept@0.5         0.498
+auc@0.5          0.825
+bacc@0.5         0.754
+kept@0.25        0.276
+auc@0.25         0.834
+bacc@0.25        0.807
+sites below target coverage: 9 of 28
+per-site (n, coverage, singleton, acc_singleton):
+     site   n  coverage  singleton  acc_singleton
+ II-BNI_1   4      0.75       0.75           0.67
+ II-EMC_1  45      0.82       0.62           0.71
+II-ETHZ_1   5      1.00       0.00            NaN
+  II-GU_1  69      0.86       0.61           0.76
+ II-KKI_1 201      0.96       0.46           0.90
+ II-NYU_1  67      0.87       0.57           0.76
+II-OHSU_1 237      0.93       0.54           0.87
+II-SDSU_1  54      0.81       0.61           0.70
+ II-TCD_1  27      0.78       0.59           0.62
+ II-UCD_1  29      0.90       0.62           0.83
+II-UCLA_1  28      0.71       0.57           0.50
+ II-USM_1  11      0.91       0.64           0.86
+      KKI  52      0.94       0.67           0.91
+ LEUVEN_1   2      1.00       0.50           1.00
+ LEUVEN_2  26      0.88       0.73           0.84
+  MAX_MUN  13      0.85       0.54           0.71
+      NYU 135      0.92       0.53           0.85
+     OLIN  23      0.87       0.74           0.82
+     PITT  16      0.62       0.75           0.50
+     SDSU  31      0.84       0.71           0.77
+ STANFORD  36      0.89       0.61           0.82
+  TRINITY  28      0.96       0.18           0.80
+   UCLA_1  62      0.94       0.44           0.85
+   UCLA_2  20      1.00       0.00            NaN
+     UM_1  70      0.84       0.46           0.66
+     UM_2  24      0.92       0.67           0.88
+      USM  32      1.00       0.16           1.00
+     YALE  55      0.96       0.47           0.92
+
+### alpha 0.2 (target coverage 80%), mean over sites
+coverage         0.766
+cov_ASD          0.792
+cov_TDC          0.738
+singleton        0.798
+acc_singleton    0.724
+empty            0.000
+kept@1.0         1.000
+auc@1.0          0.784
+bacc@1.0         0.691
+kept@0.5         0.498
+auc@0.5          0.825
+bacc@0.5         0.754
+kept@0.25        0.276
+auc@0.25         0.834
+bacc@0.25        0.807
+sites below target coverage: 10 of 28
+per-site (n, coverage, singleton, acc_singleton):
+     site   n  coverage  singleton  acc_singleton
+ II-BNI_1   4      0.50       1.00           0.50
+ II-EMC_1  45      0.69       0.91           0.66
+II-ETHZ_1   5      0.80       0.60           0.67
+  II-GU_1  69      0.77       0.81           0.71
+ II-KKI_1 201      0.86       0.73           0.80
+ II-NYU_1  67      0.79       0.73           0.71
+II-OHSU_1 237      0.83       0.78           0.78
+II-SDSU_1  54      0.70       0.89           0.67
+ II-TCD_1  27      0.67       0.85           0.61
+ II-UCD_1  29      0.79       0.79           0.74
+II-UCLA_1  28      0.68       0.89           0.64
+ II-USM_1  11      0.82       0.82           0.78
+      KKI  52      0.88       0.87           0.87
+ LEUVEN_1   2      0.50       1.00           0.50
+ LEUVEN_2  26      0.85       0.88           0.83
+  MAX_MUN  13      0.69       0.77           0.60
+      NYU 135      0.84       0.75           0.78
+     OLIN  23      0.70       1.00           0.70
+     PITT  16      0.56       0.94           0.53
+     SDSU  31      0.81       0.87           0.78
+ STANFORD  36      0.78       0.86           0.74
+  TRINITY  28      0.86       0.68           0.79
+   UCLA_1  62      0.82       0.76           0.77
+   UCLA_2  20      1.00       0.05           1.00
+     UM_1  70      0.61       0.81           0.53
+     UM_2  24      0.79       0.88           0.76
+      USM  32      1.00       0.56           1.00
+     YALE  55      0.85       0.85           0.83
+
+##### LSO, fusion S200+S400+DiFuMo
+/home/vmiguel/adni3-rsfmri-validation/scripts/conformal_by_site.py:43: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  out["p"] = out[cols].mean(1)
+1402 sessions, 28 sites, pooled AUC 0.787
+
+### alpha 0.1 (target coverage 90%), mean over sites
+coverage         0.875
+cov_ASD          0.901
+cov_TDC          0.848
+singleton        0.550
+acc_singleton    0.792
+empty            0.000
+kept@1.0         1.000
+auc@1.0          0.794
+bacc@1.0         0.679
+kept@0.5         0.532
+auc@0.5          0.816
+bacc@0.5         0.747
+kept@0.25        0.283
+auc@0.25         0.861
+bacc@0.25        0.790
+sites below target coverage: 7 of 28
+per-site (n, coverage, singleton, acc_singleton):
+     site   n  coverage  singleton  acc_singleton
+ II-BNI_1   4      0.50       1.00           0.50
+ II-EMC_1  45      0.76       0.69           0.65
+II-ETHZ_1   5      1.00       0.00            NaN
+  II-GU_1  69      0.87       0.54           0.76
+ II-KKI_1 201      0.97       0.38           0.91
+ II-NYU_1  67      0.91       0.52           0.83
+II-OHSU_1 237      0.95       0.46           0.89
+II-SDSU_1  54      0.87       0.56           0.77
+ II-TCD_1  27      0.78       0.59           0.62
+ II-UCD_1  29      0.90       0.62           0.83
+II-UCLA_1  28      0.89       0.39           0.73
+ II-USM_1  11      0.91       0.64           0.86
+      KKI  52      0.92       0.73           0.89
+ LEUVEN_1   2      1.00       0.50           1.00
+ LEUVEN_2  26      0.92       0.62           0.88
+  MAX_MUN  13      0.85       0.38           0.60
+      NYU 135      0.93       0.50           0.85
+     OLIN  23      0.83       0.70           0.75
+     PITT  16      0.62       0.69           0.45
+     SDSU  31      0.90       0.55           0.82
+ STANFORD  36      0.92       0.47           0.82
+  TRINITY  28      0.93       0.50           0.86
+   UCLA_1  62      0.85       0.66           0.78
+   UCLA_2  20      1.00       0.20           1.00
+     UM_1  70      0.64       0.74           0.52
+     UM_2  24      0.96       0.62           0.93
+      USM  32      1.00       0.47           1.00
+     YALE  55      0.93       0.67           0.89
+
+### alpha 0.2 (target coverage 80%), mean over sites
+coverage         0.770
+cov_ASD          0.813
+cov_TDC          0.711
+singleton        0.836
+acc_singleton    0.736
+empty            0.000
+kept@1.0         1.000
+auc@1.0          0.794
+bacc@1.0         0.679
+kept@0.5         0.532
+auc@0.5          0.816
+bacc@0.5         0.747
+kept@0.25        0.283
+auc@0.25         0.861
+bacc@0.25        0.790
+sites below target coverage: 10 of 28
+per-site (n, coverage, singleton, acc_singleton):
+     site   n  coverage  singleton  acc_singleton
+ II-BNI_1   4      0.50       1.00           0.50
+ II-EMC_1  45      0.69       0.84           0.63
+II-ETHZ_1   5      1.00       0.40           1.00
+  II-GU_1  69      0.75       0.87           0.72
+ II-KKI_1 201      0.87       0.78           0.83
+ II-NYU_1  67      0.75       0.88           0.71
+II-OHSU_1 237      0.88       0.81           0.85
+II-SDSU_1  54      0.74       0.87           0.70
+ II-TCD_1  27      0.67       0.89           0.62
+ II-UCD_1  29      0.86       0.79           0.83
+II-UCLA_1  28      0.71       0.79           0.64
+ II-USM_1  11      0.91       0.82           0.89
+      KKI  52      0.85       0.92           0.83
+ LEUVEN_1   2      0.50       1.00           0.50
+ LEUVEN_2  26      0.88       0.85           0.86
+  MAX_MUN  13      0.62       0.85           0.55
+      NYU 135      0.84       0.76           0.78
+     OLIN  23      0.83       0.91           0.81
+     PITT  16      0.56       0.94           0.53
+     SDSU  31      0.84       0.84           0.81
+ STANFORD  36      0.86       0.69           0.80
+  TRINITY  28      0.79       0.79           0.73
+   UCLA_1  62      0.76       0.94           0.74
+   UCLA_2  20      0.90       0.70           0.86
+     UM_1  70      0.53       0.96           0.51
+     UM_2  24      0.83       0.79           0.79
+      USM  32      0.81       0.88           0.79
+     YALE  55      0.84       0.87           0.81
+
+##### external, S200
+/home/vmiguel/adni3-rsfmri-validation/scripts/conformal_by_site.py:43: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  out["p"] = out[cols].mean(1)
+788 sessions, 16 sites, pooled AUC 0.749
+
+### alpha 0.1 (target coverage 90%), mean over 200 site splits
+coverage         0.900
+cov_ASD          0.895
+cov_TDC          0.899
+singleton        0.441
+acc_singleton    0.777
+empty            0.000
+kept@1.0         0.997
+auc@1.0          0.737
+bacc@1.0         0.684
+kept@0.5         0.497
+auc@0.5          0.789
+bacc@0.5         0.763
+kept@0.25        0.253
+auc@0.25         0.811
+bacc@0.25        0.793
+
+### alpha 0.2 (target coverage 80%), mean over 200 site splits
+coverage         0.797
+cov_ASD          0.799
+cov_TDC          0.790
+singleton        0.729
+acc_singleton    0.725
+empty            0.000
+kept@1.0         0.997
+auc@1.0          0.739
+bacc@1.0         0.685
+kept@0.5         0.495
+auc@0.5          0.794
+bacc@0.5         0.767
+kept@0.25        0.252
+auc@0.25         0.817
+bacc@0.25        0.801
+
+##### external, fusion S200+S400+DiFuMo
+/home/vmiguel/adni3-rsfmri-validation/scripts/conformal_by_site.py:43: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  out["p"] = out[cols].mean(1)
+788 sessions, 16 sites, pooled AUC 0.762
+
+### alpha 0.1 (target coverage 90%), mean over 200 site splits
+coverage         0.897
+cov_ASD          0.894
+cov_TDC          0.895
+singleton        0.468
+acc_singleton    0.788
+empty            0.000
+kept@1.0         0.997
+auc@1.0          0.750
+bacc@1.0         0.687
+kept@0.5         0.499
+auc@0.5          0.797
+bacc@0.5         0.769
+kept@0.25        0.249
+auc@0.25         0.816
+bacc@0.25        0.806
+
+### alpha 0.2 (target coverage 80%), mean over 200 site splits
+coverage         0.796
+cov_ASD          0.797
+cov_TDC          0.786
+singleton        0.758
+acc_singleton    0.735
+empty            0.000
+kept@1.0         0.998
+auc@1.0          0.752
+bacc@1.0         0.688
+kept@0.5         0.497
+auc@0.5          0.804
+bacc@0.5         0.772
+kept@0.25        0.249
+auc@0.25         0.826
+bacc@0.25        0.815

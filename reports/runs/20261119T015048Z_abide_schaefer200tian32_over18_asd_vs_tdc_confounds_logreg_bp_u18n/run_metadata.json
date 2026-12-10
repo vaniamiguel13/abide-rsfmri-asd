@@ -1,0 +1,28 @@
+{
+  "run_date": "2026-11-19T01:51:33.745443+00:00",
+  "command": "scripts/run_experiment.py --dataset abide --abide-dir /data/datasets/vmiguel/abide_ts_v2 --abide-participants /home/vmiguel/Desktop/ABIDE/participants.tsv --atlas schaefer200tian32 --exclude-sessions /data/datasets/vmiguel/regqc_lists/over18.txt --task asd_vs_tdc --model logreg --repeats 10 --leave-scanner-out --jobs 6 --threads-per-job 2 --tag u18n --features confounds",
+  "repo_commit": "be73cd048d02e19377c1c5f62fd8e6643d0e0b08",
+  "repo_dirty": true,
+  "host": "scorpion",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.15.3",
+  "scikit_learn": "1.9.1",
+  "run_id": "20261119T015048Z_abide_schaefer200tian32_over18_asd_vs_tdc_confounds_logreg_bp_u18n",
+  "data_package": "abide_cpac_wm_schaefer200tian32",
+  "ts_variant": "bp",
+  "task": "asd_vs_tdc",
+  "features": "confounds",
+  "model": "logreg",
+  "atlas": "schaefer200tian32",
+  "gsr": false,
+  "cv": {
+    "splitter": "StratifiedGroupKFold by subject",
+    "splits": 5,
+    "repeats": 10,
+    "seed": 0,
+    "cohorts": null,
+    "external_test": null
+  },
+  "exclude_motion_sensitivity": false
+}

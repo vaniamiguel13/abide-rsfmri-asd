@@ -1,0 +1,30 @@
+{
+  "n_folds": 50,
+  "n_edges": 26796,
+  "top_k": 268,
+  "C_chosen": {
+    "0.0001": 2,
+    "0.001": 3,
+    "0.01": 4,
+    "0.1": 5,
+    "1.0": 11,
+    "10.0": 25
+  },
+  "edge_weight_corr_between_folds": {
+    "mean": 0.8072570424421439,
+    "min": 0.7458659281185699,
+    "max": 0.8432971252085927
+  },
+  "topk_jaccard": {
+    "mean": 0.23569641600200736,
+    "chance": 0.00502587952891756
+  },
+  "edges_in_topk_in_all_folds": 6,
+  "edges_in_topk_in_>=80%_folds": 47,
+  "edges_in_topk_in_>=50%_folds": 130,
+  "confound_weights_mean": {
+    "age": 0.02041488140821457,
+    "mean_fd": 0.01647535338997841,
+    "male": 0.025433005765080452
+  }
+}

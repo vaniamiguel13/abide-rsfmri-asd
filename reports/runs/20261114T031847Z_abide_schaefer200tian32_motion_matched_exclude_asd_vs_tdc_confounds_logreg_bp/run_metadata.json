@@ -1,0 +1,26 @@
+{
+  "run_date": "2026-11-14T03:19:47.748333+00:00",
+  "command": "scripts/run_experiment.py --dataset abide --abide-dir /data/datasets/vmiguel/abide_ts_v2 --abide-participants /home/vmiguel/Desktop/ABIDE/participants.tsv --task asd_vs_tdc --model logreg --atlas schaefer200tian32 --jobs 8 --threads-per-job 2 --features confounds --repeats 10 --leave-scanner-out --exclude-sessions /data/datasets/vmiguel/abide_ts_v2/motion_matched_exclude.txt",
+  "repo_commit": "b7b2be4ecc2fca23870e0cb4fa49a1a914e569b6",
+  "repo_dirty": true,
+  "host": "scorpion",
+  "python": "3.12.16",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "scikit_learn": "1.9.1",
+  "run_id": "20261114T031847Z_abide_schaefer200tian32_motion_matched_exclude_asd_vs_tdc_confounds_logreg_bp",
+  "data_package": "abide_cpac_wm_schaefer200tian32",
+  "ts_variant": "bp",
+  "task": "asd_vs_tdc",
+  "features": "confounds",
+  "model": "logreg",
+  "atlas": "schaefer200tian32",
+  "gsr": false,
+  "cv": {
+    "splitter": "StratifiedGroupKFold by subject",
+    "splits": 5,
+    "repeats": 10,
+    "seed": 0
+  },
+  "exclude_motion_sensitivity": false
+}

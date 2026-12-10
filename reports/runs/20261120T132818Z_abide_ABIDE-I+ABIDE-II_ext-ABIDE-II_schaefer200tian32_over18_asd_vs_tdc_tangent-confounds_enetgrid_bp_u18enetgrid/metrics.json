@@ -1,0 +1,543 @@
+{
+  "task": "asd_vs_tdc",
+  "classes": [
+    "TDC",
+    "ASD"
+  ],
+  "features": "tangent+confounds",
+  "model": "enetgrid",
+  "counts": {
+    "sessions": {
+      "TDC": 797,
+      "ASD": 617
+    },
+    "subjects": {
+      "ASD": 564,
+      "TDC": 694
+    },
+    "scanner_by_class": {
+      "CALTECH": {
+        "ASD": 0,
+        "TDC": 1
+      },
+      "II-BNI_1": {
+        "ASD": 2,
+        "TDC": 2
+      },
+      "II-EMC_1": {
+        "ASD": 21,
+        "TDC": 24
+      },
+      "II-ETHZ_1": {
+        "ASD": 2,
+        "TDC": 3
+      },
+      "II-GU_1": {
+        "ASD": 33,
+        "TDC": 36
+      },
+      "II-IU_1": {
+        "ASD": 2,
+        "TDC": 0
+      },
+      "II-KKI_1": {
+        "ASD": 50,
+        "TDC": 151
+      },
+      "II-KUL_3": {
+        "ASD": 5,
+        "TDC": 0
+      },
+      "II-NYU_1": {
+        "ASD": 40,
+        "TDC": 27
+      },
+      "II-NYU_2": {
+        "ASD": 3,
+        "TDC": 0
+      },
+      "II-OHSU_1": {
+        "ASD": 82,
+        "TDC": 155
+      },
+      "II-ONRC_2": {
+        "ASD": 1,
+        "TDC": 0
+      },
+      "II-SDSU_1": {
+        "ASD": 29,
+        "TDC": 25
+      },
+      "II-TCD_1": {
+        "ASD": 13,
+        "TDC": 14
+      },
+      "II-UCD_1": {
+        "ASD": 16,
+        "TDC": 13
+      },
+      "II-UCLA_1": {
+        "ASD": 14,
+        "TDC": 14
+      },
+      "II-USM_1": {
+        "ASD": 8,
+        "TDC": 3
+      },
+      "KKI": {
+        "ASD": 19,
+        "TDC": 33
+      },
+      "LEUVEN_1": {
+        "ASD": 1,
+        "TDC": 1
+      },
+      "LEUVEN_2": {
+        "ASD": 10,
+        "TDC": 16
+      },
+      "MAX_MUN": {
+        "ASD": 8,
+        "TDC": 5
+      },
+      "NYU": {
+        "ASD": 61,
+        "TDC": 74
+      },
+      "OLIN": {
+        "ASD": 13,
+        "TDC": 10
+      },
+      "PITT": {
+        "ASD": 10,
+        "TDC": 6
+      },
+      "SDSU": {
+        "ASD": 11,
+        "TDC": 20
+      },
+      "STANFORD": {
+        "ASD": 18,
+        "TDC": 18
+      },
+      "TRINITY": {
+        "ASD": 13,
+        "TDC": 15
+      },
+      "UCLA_1": {
+        "ASD": 35,
+        "TDC": 27
+      },
+      "UCLA_2": {
+        "ASD": 10,
+        "TDC": 10
+      },
+      "UM_1": {
+        "ASD": 32,
+        "TDC": 38
+      },
+      "UM_2": {
+        "ASD": 9,
+        "TDC": 15
+      },
+      "USM": {
+        "ASD": 19,
+        "TDC": 13
+      },
+      "YALE": {
+        "ASD": 27,
+        "TDC": 28
+      }
+    },
+    "cohort_by_class": {
+      "ABIDE-I": {
+        "ASD": 296,
+        "TDC": 330
+      },
+      "ABIDE-II": {
+        "ASD": 321,
+        "TDC": 467
+      }
+    }
+  },
+  "qc_counts": {
+    "ABIDE-I": {
+      "extracted": 1140,
+      "label": 1140,
+      "empty_rois_ok": 954,
+      "fd_jenkinson_ok": 928,
+      "min_100_vols": 862,
+      "subjects": 862,
+      "dropped_in_earlier_cohort": 0
+    },
+    "ABIDE-II": {
+      "extracted": 1356,
+      "label": 1318,
+      "empty_rois_ok": 1157,
+      "fd_jenkinson_ok": 1128,
+      "min_100_vols": 989,
+      "subjects": 827,
+      "dropped_in_earlier_cohort": 0
+    }
+  },
+  "external": {
+    "n": 788,
+    "balanced_accuracy": 0.6799315575656907,
+    "macro_f1": 0.6801899980459061,
+    "confusion_matrix": [
+      [
+        347,
+        120
+      ],
+      [
+        123,
+        198
+      ]
+    ],
+    "auc": 0.7500717111275659,
+    "sensitivity": 0.616822429906542,
+    "specificity": 0.7430406852248393
+  },
+  "external_ci95_subject_bootstrap": {
+    "auc": [
+      0.7133296441020582,
+      0.7855475532799397
+    ],
+    "balanced_accuracy": [
+      0.6460213934467066,
+      0.7131516203564509
+    ],
+    "macro_f1": [
+      0.6465651644631313,
+      0.7122942596448796
+    ],
+    "sensitivity": [
+      0.5621259144313899,
+      0.6666666666666666
+    ],
+    "specificity": [
+      0.7015871372363399,
+      0.7829139799000814
+    ]
+  },
+  "across_seeds": {
+    "auc": {
+      "mean": 0.7486930785976194,
+      "sd": 0.0011446513209385227
+    },
+    "balanced_accuracy": {
+      "mean": 0.6812623826772599,
+      "sd": 0.00504715761018239
+    },
+    "macro_f1": {
+      "mean": 0.6812041371062616,
+      "sd": 0.005465480611133971
+    },
+    "sensitivity": {
+      "mean": 0.6230529595015576,
+      "sd": 0.0
+    },
+    "specificity": {
+      "mean": 0.7394718058529621,
+      "sd": 0.010094315220364728
+    }
+  },
+  "n_train_sessions": 626,
+  "n_train_subjects": 626,
+  "n_test_sessions": 788,
+  "n_test_subjects": 632,
+  "per_test_site": {
+    "II-BNI_1": {
+      "test_counts": {
+        "TDC": 2,
+        "ASD": 2
+      },
+      "n": 4,
+      "balanced_accuracy": 0.5,
+      "macro_f1": 0.5,
+      "confusion_matrix": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "auc": 0.75,
+      "sensitivity": 0.5,
+      "specificity": 0.5
+    },
+    "II-EMC_1": {
+      "test_counts": {
+        "TDC": 24,
+        "ASD": 21
+      },
+      "n": 45,
+      "balanced_accuracy": 0.5684523809523809,
+      "macro_f1": 0.5639979602243753,
+      "confusion_matrix": [
+        [
+          17,
+          7
+        ],
+        [
+          12,
+          9
+        ]
+      ],
+      "auc": 0.5932539682539683,
+      "sensitivity": 0.42857142857142855,
+      "specificity": 0.7083333333333334
+    },
+    "II-ETHZ_1": {
+      "test_counts": {
+        "TDC": 3,
+        "ASD": 2
+      },
+      "n": 5,
+      "balanced_accuracy": 0.5,
+      "macro_f1": 0.375,
+      "confusion_matrix": [
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "auc": 0.6666666666666667,
+      "sensitivity": 0.0,
+      "specificity": 1.0
+    },
+    "II-GU_1": {
+      "test_counts": {
+        "TDC": 36,
+        "ASD": 33
+      },
+      "n": 69,
+      "balanced_accuracy": 0.755050505050505,
+      "macro_f1": 0.7536231884057971,
+      "confusion_matrix": [
+        [
+          26,
+          10
+        ],
+        [
+          7,
+          26
+        ]
+      ],
+      "auc": 0.7306397306397306,
+      "sensitivity": 0.7878787878787878,
+      "specificity": 0.7222222222222222
+    },
+    "II-IU_1": {
+      "skipped": "a class is absent",
+      "test_counts": {
+        "TDC": 0,
+        "ASD": 2
+      }
+    },
+    "II-KKI_1": {
+      "test_counts": {
+        "TDC": 151,
+        "ASD": 50
+      },
+      "n": 201,
+      "balanced_accuracy": 0.6439735099337749,
+      "macro_f1": 0.641036464590707,
+      "confusion_matrix": [
+        [
+          122,
+          29
+        ],
+        [
+          26,
+          24
+        ]
+      ],
+      "auc": 0.7433112582781457,
+      "sensitivity": 0.48,
+      "specificity": 0.8079470198675497
+    },
+    "II-KUL_3": {
+      "skipped": "a class is absent",
+      "test_counts": {
+        "TDC": 0,
+        "ASD": 5
+      }
+    },
+    "II-NYU_1": {
+      "test_counts": {
+        "TDC": 27,
+        "ASD": 40
+      },
+      "n": 67,
+      "balanced_accuracy": 0.6467592592592593,
+      "macro_f1": 0.6490476190476191,
+      "confusion_matrix": [
+        [
+          14,
+          13
+        ],
+        [
+          9,
+          31
+        ]
+      ],
+      "auc": 0.7527777777777778,
+      "sensitivity": 0.775,
+      "specificity": 0.5185185185185185
+    },
+    "II-NYU_2": {
+      "skipped": "a class is absent",
+      "test_counts": {
+        "TDC": 0,
+        "ASD": 3
+      }
+    },
+    "II-OHSU_1": {
+      "test_counts": {
+        "TDC": 155,
+        "ASD": 82
+      },
+      "n": 237,
+      "balanced_accuracy": 0.7031077891424076,
+      "macro_f1": 0.6941238991800789,
+      "confusion_matrix": [
+        [
+          114,
+          41
+        ],
+        [
+          27,
+          55
+        ]
+      ],
+      "auc": 0.7859166011014947,
+      "sensitivity": 0.6707317073170732,
+      "specificity": 0.7354838709677419
+    },
+    "II-ONRC_2": {
+      "skipped": "a class is absent",
+      "test_counts": {
+        "TDC": 0,
+        "ASD": 1
+      }
+    },
+    "II-SDSU_1": {
+      "test_counts": {
+        "TDC": 25,
+        "ASD": 29
+      },
+      "n": 54,
+      "balanced_accuracy": 0.6641379310344828,
+      "macro_f1": 0.638095238095238,
+      "confusion_matrix": [
+        [
+          22,
+          3
+        ],
+        [
+          16,
+          13
+        ]
+      ],
+      "auc": 0.7655172413793104,
+      "sensitivity": 0.4482758620689655,
+      "specificity": 0.88
+    },
+    "II-TCD_1": {
+      "test_counts": {
+        "TDC": 14,
+        "ASD": 13
+      },
+      "n": 27,
+      "balanced_accuracy": 0.6318681318681318,
+      "macro_f1": 0.6291208791208791,
+      "confusion_matrix": [
+        [
+          8,
+          6
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "auc": 0.7472527472527473,
+      "sensitivity": 0.6923076923076923,
+      "specificity": 0.5714285714285714
+    },
+    "II-UCD_1": {
+      "test_counts": {
+        "TDC": 13,
+        "ASD": 16
+      },
+      "n": 29,
+      "balanced_accuracy": 0.7283653846153846,
+      "macro_f1": 0.7238095238095238,
+      "confusion_matrix": [
+        [
+          10,
+          3
+        ],
+        [
+          5,
+          11
+        ]
+      ],
+      "auc": 0.8365384615384616,
+      "sensitivity": 0.6875,
+      "specificity": 0.7692307692307693
+    },
+    "II-UCLA_1": {
+      "test_counts": {
+        "TDC": 14,
+        "ASD": 14
+      },
+      "n": 28,
+      "balanced_accuracy": 0.6071428571428572,
+      "macro_f1": 0.6025806451612903,
+      "confusion_matrix": [
+        [
+          7,
+          7
+        ],
+        [
+          4,
+          10
+        ]
+      ],
+      "auc": 0.6479591836734694,
+      "sensitivity": 0.7142857142857143,
+      "specificity": 0.5
+    },
+    "II-USM_1": {
+      "test_counts": {
+        "TDC": 3,
+        "ASD": 8
+      },
+      "n": 11,
+      "balanced_accuracy": 0.875,
+      "macro_f1": 0.8035714285714286,
+      "confusion_matrix": [
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "auc": 1.0,
+      "sensitivity": 0.75,
+      "specificity": 1.0
+    }
+  }
+}

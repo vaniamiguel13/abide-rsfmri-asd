@@ -1,0 +1,175 @@
+{
+  "task": "asd_vs_tdc",
+  "classes": [
+    "TDC",
+    "ASD"
+  ],
+  "features": "tangent+confounds",
+  "model": "logreg",
+  "counts": {
+    "sessions": {
+      "TDC": 463,
+      "ASD": 399
+    },
+    "subjects": {
+      "ASD": 399,
+      "TDC": 463
+    },
+    "scanner_by_class": {
+      "CALTECH": {
+        "ASD": 5,
+        "TDC": 12
+      },
+      "CMU": {
+        "ASD": 5,
+        "TDC": 7
+      },
+      "KKI": {
+        "ASD": 19,
+        "TDC": 33
+      },
+      "LEUVEN_1": {
+        "ASD": 13,
+        "TDC": 15
+      },
+      "LEUVEN_2": {
+        "ASD": 10,
+        "TDC": 16
+      },
+      "MAX_MUN": {
+        "ASD": 16,
+        "TDC": 21
+      },
+      "NYU": {
+        "ASD": 79,
+        "TDC": 105
+      },
+      "OLIN": {
+        "ASD": 19,
+        "TDC": 16
+      },
+      "PITT": {
+        "ASD": 13,
+        "TDC": 9
+      },
+      "SBL": {
+        "ASD": 2,
+        "TDC": 2
+      },
+      "SDSU": {
+        "ASD": 11,
+        "TDC": 20
+      },
+      "STANFORD": {
+        "ASD": 18,
+        "TDC": 18
+      },
+      "TRINITY": {
+        "ASD": 23,
+        "TDC": 25
+      },
+      "UCLA_1": {
+        "ASD": 35,
+        "TDC": 27
+      },
+      "UCLA_2": {
+        "ASD": 10,
+        "TDC": 10
+      },
+      "UM_1": {
+        "ASD": 33,
+        "TDC": 44
+      },
+      "UM_2": {
+        "ASD": 9,
+        "TDC": 17
+      },
+      "USM": {
+        "ASD": 52,
+        "TDC": 38
+      },
+      "YALE": {
+        "ASD": 27,
+        "TDC": 28
+      }
+    }
+  },
+  "qc_counts": {
+    "extracted": 1140,
+    "label": 1140,
+    "empty_rois_ok": 954,
+    "fd_jenkinson_ok": 928,
+    "min_100_vols": 862,
+    "subjects": 862
+  },
+  "pooled": {
+    "n": 862,
+    "balanced_accuracy": 0.6795065417323005,
+    "macro_f1": 0.679774610612174,
+    "confusion_matrix": [
+      [
+        331,
+        132
+      ],
+      [
+        142,
+        257
+      ]
+    ],
+    "auc": 0.7440577686115937,
+    "sensitivity": 0.6441102756892231,
+    "specificity": 0.714902807775378
+  },
+  "pooled_ci95_subject_bootstrap": {
+    "auc": [
+      0.7117703501723163,
+      0.7770578414697716
+    ],
+    "balanced_accuracy": [
+      0.6467319411698946,
+      0.7096893843881613
+    ],
+    "macro_f1": [
+      0.6469020413247176,
+      0.7095799648250488
+    ],
+    "sensitivity": [
+      0.596956742879287,
+      0.6911105467427261
+    ],
+    "specificity": [
+      0.6738145267048163,
+      0.7556268845678057
+    ]
+  },
+  "across_repeats": {
+    "auc": {
+      "mean": 0.7440577686115937,
+      "sd": 0.0
+    },
+    "balanced_accuracy": {
+      "mean": 0.6795065417323005,
+      "sd": 0.0
+    },
+    "macro_f1": {
+      "mean": 0.679774610612174,
+      "sd": 0.0
+    },
+    "sensitivity": {
+      "mean": 0.6441102756892231,
+      "sd": 0.0
+    },
+    "specificity": {
+      "mean": 0.714902807775378,
+      "sd": 0.0
+    }
+  },
+  "permutation_test": {
+    "metric": "auc",
+    "observed_repeat1": 0.7440577686115937,
+    "n_permutations": 100,
+    "null_mean": 0.5013907879850815,
+    "null_95th": 0.5427256045080303,
+    "p_value": 0.009900990099009901
+  }
+}
