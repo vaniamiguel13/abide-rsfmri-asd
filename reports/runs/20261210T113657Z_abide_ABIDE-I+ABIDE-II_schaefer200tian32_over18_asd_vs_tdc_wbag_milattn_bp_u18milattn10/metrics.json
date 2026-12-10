@@ -1,0 +1,245 @@
+{
+  "task": "asd_vs_tdc",
+  "classes": [
+    "TDC",
+    "ASD"
+  ],
+  "features": "wbag",
+  "model": "milattn",
+  "counts": {
+    "sessions": {
+      "TDC": 797,
+      "ASD": 617
+    },
+    "subjects": {
+      "ASD": 564,
+      "TDC": 694
+    },
+    "scanner_by_class": {
+      "CALTECH": {
+        "ASD": 0,
+        "TDC": 1
+      },
+      "II-BNI_1": {
+        "ASD": 2,
+        "TDC": 2
+      },
+      "II-EMC_1": {
+        "ASD": 21,
+        "TDC": 24
+      },
+      "II-ETHZ_1": {
+        "ASD": 2,
+        "TDC": 3
+      },
+      "II-GU_1": {
+        "ASD": 33,
+        "TDC": 36
+      },
+      "II-IU_1": {
+        "ASD": 2,
+        "TDC": 0
+      },
+      "II-KKI_1": {
+        "ASD": 50,
+        "TDC": 151
+      },
+      "II-KUL_3": {
+        "ASD": 5,
+        "TDC": 0
+      },
+      "II-NYU_1": {
+        "ASD": 40,
+        "TDC": 27
+      },
+      "II-NYU_2": {
+        "ASD": 3,
+        "TDC": 0
+      },
+      "II-OHSU_1": {
+        "ASD": 82,
+        "TDC": 155
+      },
+      "II-ONRC_2": {
+        "ASD": 1,
+        "TDC": 0
+      },
+      "II-SDSU_1": {
+        "ASD": 29,
+        "TDC": 25
+      },
+      "II-TCD_1": {
+        "ASD": 13,
+        "TDC": 14
+      },
+      "II-UCD_1": {
+        "ASD": 16,
+        "TDC": 13
+      },
+      "II-UCLA_1": {
+        "ASD": 14,
+        "TDC": 14
+      },
+      "II-USM_1": {
+        "ASD": 8,
+        "TDC": 3
+      },
+      "KKI": {
+        "ASD": 19,
+        "TDC": 33
+      },
+      "LEUVEN_1": {
+        "ASD": 1,
+        "TDC": 1
+      },
+      "LEUVEN_2": {
+        "ASD": 10,
+        "TDC": 16
+      },
+      "MAX_MUN": {
+        "ASD": 8,
+        "TDC": 5
+      },
+      "NYU": {
+        "ASD": 61,
+        "TDC": 74
+      },
+      "OLIN": {
+        "ASD": 13,
+        "TDC": 10
+      },
+      "PITT": {
+        "ASD": 10,
+        "TDC": 6
+      },
+      "SDSU": {
+        "ASD": 11,
+        "TDC": 20
+      },
+      "STANFORD": {
+        "ASD": 18,
+        "TDC": 18
+      },
+      "TRINITY": {
+        "ASD": 13,
+        "TDC": 15
+      },
+      "UCLA_1": {
+        "ASD": 35,
+        "TDC": 27
+      },
+      "UCLA_2": {
+        "ASD": 10,
+        "TDC": 10
+      },
+      "UM_1": {
+        "ASD": 32,
+        "TDC": 38
+      },
+      "UM_2": {
+        "ASD": 9,
+        "TDC": 15
+      },
+      "USM": {
+        "ASD": 19,
+        "TDC": 13
+      },
+      "YALE": {
+        "ASD": 27,
+        "TDC": 28
+      }
+    },
+    "cohort_by_class": {
+      "ABIDE-I": {
+        "ASD": 296,
+        "TDC": 330
+      },
+      "ABIDE-II": {
+        "ASD": 321,
+        "TDC": 467
+      }
+    }
+  },
+  "qc_counts": {
+    "ABIDE-I": {
+      "extracted": 1140,
+      "label": 1140,
+      "empty_rois_ok": 954,
+      "fd_jenkinson_ok": 928,
+      "min_100_vols": 862,
+      "subjects": 862,
+      "dropped_in_earlier_cohort": 0
+    },
+    "ABIDE-II": {
+      "extracted": 1356,
+      "label": 1318,
+      "empty_rois_ok": 1157,
+      "fd_jenkinson_ok": 1128,
+      "min_100_vols": 989,
+      "subjects": 827,
+      "dropped_in_earlier_cohort": 0
+    }
+  },
+  "pooled": {
+    "n": 1414,
+    "balanced_accuracy": 0.6843277769756522,
+    "macro_f1": 0.684361358360855,
+    "confusion_matrix": [
+      [
+        578,
+        219
+      ],
+      [
+        220,
+        397
+      ]
+    ],
+    "auc": 0.7533253753439254,
+    "sensitivity": 0.6434359805510534,
+    "specificity": 0.7252195734002509
+  },
+  "pooled_ci95_subject_bootstrap": {
+    "auc": [
+      0.7253261950872087,
+      0.7810834234894658
+    ],
+    "balanced_accuracy": [
+      0.6574756263726879,
+      0.710157551081567
+    ],
+    "macro_f1": [
+      0.6576443061653331,
+      0.709669460536745
+    ],
+    "sensitivity": [
+      0.600641767402148,
+      0.6839569806405424
+    ],
+    "specificity": [
+      0.6907956485990766,
+      0.7562819348845066
+    ]
+  },
+  "across_repeats": {
+    "auc": {
+      "mean": 0.7295268521135784,
+      "sd": 0.004418905729398234
+    },
+    "balanced_accuracy": {
+      "mean": 0.6686596210668452,
+      "sd": 0.007325341886002745
+    },
+    "macro_f1": {
+      "mean": 0.6678644975212794,
+      "sd": 0.007399036045833491
+    },
+    "sensitivity": {
+      "mean": 0.6424635332252836,
+      "sd": 0.009648542020186201
+    },
+    "specificity": {
+      "mean": 0.6948557089084065,
+      "sd": 0.01080504398575207
+    }
+  }
+}
