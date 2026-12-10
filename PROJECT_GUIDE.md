@@ -65,9 +65,11 @@ data/                   git-ignored; on scorpion a symlink to the per-session pr
 ### Models (`--model`)
 
 `logreg` (L2 logistic regression, balanced, inner grid over C; **the reference**), `enet`, `enetgrid`,
-`pcaenet`, `svm`, `mlp`, `rf`, `lowrank`, `proto`, `signlr`, `logregsite`, `milattn` / `milmean`
-(gated-attention or mean-pool multiple-instance learning over `wbag`; needs torch, i.e. the
-`brainjepa` conda env on scorpion).
+`pcaenet`, `svm`, `mlp`, `rf`, `lowrank`, `proto`, `signlr`, `logregsite`, `logregsw` (ridge with 1/n-per-site
+sample weights), `milattn` / `milmean` (gated-attention or mean-pool multiple-instance learning over `wbag`),
+`bnt` / `bntvrex` / `bnt2` / `bnt2vrex` (light Brain Network Transformer on the tangent matrix; `vrex` adds the
+V-REx variance-of-site-risks penalty; `bnt2` = attention readout + site-balanced minibatches + DropEdge).
+Torch models need the `brainjepa` conda env on scorpion; on GPU, `source ~/nvidia-user/env.sh` first (see 9).
 
 ### Evaluation modes (`scripts/run_experiment.py`)
 
@@ -75,6 +77,8 @@ data/                   git-ignored; on scorpion a symlink to the per-session pr
 - `--leave-scanner-out`: additionally leave-one-site-out (`lso_predictions.csv`); report the **mean per-site AUC**;
 - `--external-test ABIDE-II`: train on all other cohorts, test once on ABIDE II (and `ABIDE-I` for the reverse);
 - `--pseudo-label F`: one cross-fitted self-training round on the external test set.
+- `ABIDEFC_FEATURE_CACHE=<dir>`: cache each fold's fitted features (float32) so several models on the same
+  feature spec pay for them once (used by `scripts/bnt_u18.sh`; clear the cache if the data change).
 
 ### Outputs and run ids
 
@@ -83,7 +87,8 @@ data/                   git-ignored; on scorpion a symlink to the per-session pr
 The run id is `<UTC stamp>_abide_<cohorts>_[ext-<cohort>_]<atlas>_over18_asd_vs_tdc_<features>_<model>_bp_<tag>`.
 Fusion scripts find runs by glob on this id (the latest matching run wins). Main tags: `u18` (reference),
 `u18atl` (other atlases), `u18rt` (re-centred), `u18milattn` / `u18milmean` / `u18milattn10` (MIL),
-`u18enet`, `u18svm`, `u18pl25` / `u18pl40` (pseudo-labels).
+`u18enet`, `u18svm`, `u18pl25` / `u18pl40` (pseudo-labels), `u18sp` (site projection), `u18sw` (site weights),
+`u18bnt*` (BNT, CV 5x2), `u18sb` (sub-bands), `u18r2` (reference on the same 2 CV repeats as smoke runs).
 
 ## 4. Validation protocol and decision rule
 
@@ -138,6 +143,25 @@ Fusion scripts find runs by glob on this id (the latest matching run wins). Main
   0.74 external); the 4-way + MIL fusion is well calibrated internally (slope 1.1 CV, 1.0 LSO) and
   under-confident externally (1.58). All models over-predict ASD at unseen sites (calibration-in-the-large
   < 0), driven by site differences in ASD prevalence (e.g. KKI 25%, NYU 60%).
+
+- **Site-disjoint external test** (`reports/external_site_disjoint/summary.txt`,
+  `scripts/external_site_disjoint.sh`): test sites whose institution has no session in the training data used.
+  I->II new sites (8, incl. OHSU, 392 sessions): fusion 4-way + MIL **0.778** vs S200 0.754 (+0.024, p 0.002);
+  shared 0.761 vs 0.747 (n.s.). II->I new sites (8, 238 sessions): **0.703** vs 0.661 (+0.042, p 0.005); shared
+  0.770 vs 0.768. The fusion gain is significant only on new sites. Post-hoc; sites also differ in age/size.
+- **Site-invariant projection** (`siteproj:`, `reports/siteproj/summary.txt`): no effect (CV 0.794, LSO 0.789,
+  external 0.749).
+- **Brain Network Transformer** (`reports/bnt/summary.txt`, CV 5x2 + LSO, GPU): bnt CV 0.689 / LSO per site 0.655;
+  **bntvrex 0.729 / 0.719** (V-REx +0.04); bnt2 0.630 / 0.608; bnt2vrex 0.662 / 0.624; ridge on the same repeats
+  0.779 / 0.784. Adding bntvrex to 4-way + MIL lowers LSO (0.815 -> 0.812); not a fusion candidate.
+- **Brain-JEPA** (Nov 2026, frozen embeddings and fine-tuning, `~/bjft_chain.log` on scorpion): chance level
+  (embeddings 0.52; fine-tune CV ~0.53, external 0.49). Dropped.
+- **Literature positioning** (`docs/literature/`): of ~195 coded ABIDE ASD classification studies (PubMed +
+  ML venues), ~66% of those with a stated protocol use site-mixed CV, ~26% leave-site-out, ~13% external data;
+  >=85% accuracy/AUC essentially only under site-mixed, single-site or leaky protocols. No rs-fMRI study found
+  that tests ABIDE I->II and II->I, and no I->II study reports site-disjoint testing ("to our knowledge";
+  searches documented there). Our 0.767 external is close to Khosla 2019 (~0.77, overlapping sites), so the
+  claim is the protocol (bidirectional, site-disjoint, pre-fixed selection), not the best number.
 
 ## 6. Rules
 
@@ -195,16 +219,19 @@ Tests: `pytest -q` (adni3val env, no torch) and `python tests/run_mil_selfcheck.
 - The code was extracted from a multi-dataset repository (`adni3-rsfmri-validation`, ADNI3 + ABIDE); the
   package was renamed `adni3val` -> `abidefc`. Some `run_metadata.json` files and summaries still show the
   old repository path, and the C-PAC output folder on disk is named `pipeline_cpac-adni-...`.
-- Done: MIL attention CV 5x10 (`u18milattn10`; fusion selection unchanged, `u18_prob_mil10.txt`) and the
-  reverse external test; site-invariant projection `siteproj:` (`scripts/siteproj_u18.sh`): no effect
-  (CV 0.794, LSO 0.789 vs 0.784, external 0.749; `reports/siteproj/summary.txt`).
-- Site-disjoint external test (`reports/external_site_disjoint/summary.txt`): on institutions absent from the
-  training data, fusion + MIL gives I->II 0.778 (+0.024 vs S200, p 0.002) and II->I 0.703 (+0.042, p 0.005);
-  on shared institutions the gain is not significant.
-- Brain Network Transformer (`bnt*` models, `scripts/bnt_u18.sh`, `reports/bnt/summary.txt`; GPU via
-  ~/nvidia-user/env.sh): best bntvrex CV 0.729 / LSO 0.699, below the ridge; V-REx helps (+0.04) but fusion with
-  the ridge adds nothing. Feature cache: ABIDEFC_FEATURE_CACHE.
-- Queued ideas, in order: site-balanced sample weights (1/n per site); sub-band tangent views
-  (`tangent_s4`, `tangent_s5`) in the u18 protocol; OAS covariance / partial-correlation view for Schaefer400.
+- Done (see section 5): MIL attention CV 5x10; reverse external test; site projection; site-disjoint external
+  test; BNT; Brain-JEPA; literature review.
+- Running on scorpion (10 Dec 2026): site-balanced weights `logregsw` (`scripts/sitew_u18.sh`, log `~/sitew.log`,
+  CV 5x10 + LSO + external I->II) and sub-band views `tangent_s4+confounds` / `tangent_s5+confounds`
+  (`scripts/subbands_u18.sh`, log `~/subbands.log`, CV 5x10 + LSO + both external directions). A view enters
+  `select_fusion_u18.sh` only via LSO/CV; the external test is evaluated afterwards.
+- Queued: OAS covariance / partial-correlation view for Schaefer400; shrinkage for the re-centred tangent.
+- Paper to-dos from the review: report LSO both pooled and per-site mean (ridge 0.777 vs 0.784) for every model;
+  report the full and the site-disjoint external tests; put the Holm set together including the new post-hoc
+  tests; confirm the ABIDE I/II institution matching (Leuven = KUL, Trinity = TCD) in the ABIDE II docs.
+- Infrastructure (scorpion): the NVIDIA kernel module (580.178.04) does not match the installed libraries
+  (580.196.07) until the admin reboots; `~/nvidia-user/env.sh` puts matching user-space libs on
+  LD_LIBRARY_PATH and selects GPU 1 (GPU 0 is used by others). Remove after the reboot. systemd-oomd kills
+  scopes under server-wide memory pressure: keep <= 3-4 workers and MemoryMax 20-24G per run.
 - Ideas not yet tried: site counterfactual augmentation; graph neural networks with interventional
   training across sites.
