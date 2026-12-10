@@ -196,7 +196,8 @@ Tests: `pytest -q` (adni3val env, no torch) and `python tests/run_mil_selfcheck.
   package was renamed `adni3val` -> `abidefc`. Some `run_metadata.json` files and summaries still show the
   old repository path, and the C-PAC output folder on disk is named `pipeline_cpac-adni-...`.
 - Done: MIL attention CV 5x10 (`u18milattn10`; fusion selection unchanged, `u18_prob_mil10.txt`) and the
-  reverse external test. Running: site-invariant projection `siteproj:` (`scripts/siteproj_u18.sh`).
+  reverse external test; site-invariant projection `siteproj:` (`scripts/siteproj_u18.sh`): no effect
+  (CV 0.794, LSO 0.789 vs 0.784, external 0.749; `reports/siteproj/summary.txt`).
 - Queued ideas, in order: site-balanced sample weights (1/n per site); sub-band tangent views
   (`tangent_s4`, `tangent_s5`) in the u18 protocol; OAS covariance / partial-correlation view for Schaefer400.
 - Ideas not yet tried: site counterfactual augmentation; graph neural networks with interventional

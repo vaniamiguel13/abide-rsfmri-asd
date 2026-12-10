@@ -1,0 +1,15 @@
+### CV and LSO: reference, siteproj
+  0.794 [0.769, 0.817]  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_logreg_bp_u18
+  0.794 [0.770, 0.818]  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_siteproj:tangent-confounds_logreg_bp_u18sp
+  0.777 [0.750, 0.803]  per-site mean 0.784 (28 sites)  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_logreg_bp_u18
+  0.778 [0.751, 0.802]  per-site mean 0.789 (28 sites)  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_siteproj:tangent-confounds_logreg_bp_u18sp
+### external I->II, paired vs reference
+788 sessions, 632 subjects, 16 sites; reference schaefer200tian32_tangent-confounds_logreg_u18
+  schaefer200tian32_tangent-confounds_logreg_u18 AUC 0.749 [0.714, 0.782]
+  schaefer200tian32_siteproj:tangent-confounds_logreg_u18sp AUC 0.749 [0.715, 0.782]  diff +0.000 [-0.004, +0.004]  DeLong p 0.806
+  schaefer200tian32_tangent-confounds_logreg_u18 + schaefer200tian32_siteproj:tangent-confounds_logreg_u18sp AUC 0.749 [0.714, 0.782]  diff +0.000 [-0.002, +0.002]  DeLong p 0.682
+
+
+Verdict: no effect. Removing the between-site directions (within diagnosis) from tangent+confounds leaves CV
+unchanged (0.794), raises mean per-site LSO by +0.005 (0.784 -> 0.789) and leaves external I->II unchanged
+(0.749, DeLong p 0.81). Fails the pre-fixed rule (CV < 0.799). Not added to the fusion pool.
