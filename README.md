@@ -6,6 +6,8 @@ classifiers generalise to unseen sites and to a different cohort.
 
 > Research use only. Not a diagnostic tool.
 
+**New to the project (person or LLM)? Start with [PROJECT_GUIDE.md](PROJECT_GUIDE.md).**
+
 ## Validation protocol
 
 - **Cross-validation:** 5-fold x 10 repeats, stratified and grouped by subject (ABIDE I+II pooled).
