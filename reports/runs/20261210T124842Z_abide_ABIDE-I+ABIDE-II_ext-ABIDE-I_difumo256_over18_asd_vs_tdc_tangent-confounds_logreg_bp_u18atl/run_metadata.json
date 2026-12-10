@@ -1,0 +1,31 @@
+{
+  "run_date": "2026-12-10T12:54:10.427295+00:00",
+  "command": "scripts/run_experiment.py --abide-dir /data/datasets/vmiguel/abide_ts_difumo /data/datasets/vmiguel/abide2_ts_difumo --atlas difumo256 --features tangent+confounds --model logreg --tag u18atl --repeats 3 --dataset abide --abide-participants /home/vmiguel/Desktop/ABIDE/participants.tsv /data/datasets/vmiguel/ABIDE2/participants_merged.tsv --cohorts ABIDE-I ABIDE-II --exclude-sessions /data/datasets/vmiguel/regqc_lists/over18.txt --task asd_vs_tdc --threads-per-job 2 --jobs 3 --external-test ABIDE-I",
+  "repo_commit": "959ce3aa6c41c7b75c8ca83348cd57d86a56b218",
+  "repo_dirty": true,
+  "host": "scorpion",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.15.3",
+  "scikit_learn": "1.9.1",
+  "run_id": "20261210T124842Z_abide_ABIDE-I+ABIDE-II_ext-ABIDE-I_difumo256_over18_asd_vs_tdc_tangent-confounds_logreg_bp_u18atl",
+  "data_package": "abide_cpac_wm_difumo256_ABIDE-I+ABIDE-II",
+  "ts_variant": "bp",
+  "task": "asd_vs_tdc",
+  "features": "tangent+confounds",
+  "model": "logreg",
+  "atlas": "difumo256",
+  "gsr": false,
+  "cv": {
+    "splitter": "StratifiedGroupKFold by subject",
+    "splits": 5,
+    "repeats": 3,
+    "seed": 0,
+    "cohorts": [
+      "ABIDE-I",
+      "ABIDE-II"
+    ],
+    "external_test": "ABIDE-I"
+  },
+  "exclude_motion_sensitivity": false
+}

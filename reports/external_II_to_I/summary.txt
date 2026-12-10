@@ -1,0 +1,10 @@
+### external II->I, paired vs S200 (0=S200 1=S400 2=DiFuMo 3=recentred 4=MIL attn)
+626 sessions, 626 subjects, 17 sites; reference ext-ABIDE-I_schaefer200tian32_tangent-confounds_logreg_u18
+  ext-ABIDE-I_schaefer200tian32_tangent-confounds_logreg_u18 AUC 0.724 [0.686, 0.762]
+  ext-ABIDE-I_schaefer400tian32_tangent-confounds_logreg_u18atl AUC 0.711 [0.671, 0.750]  diff -0.013 [-0.032, +0.005]  DeLong p 0.194
+  ext-ABIDE-I_difumo256_tangent-confounds_logreg_u18atl AUC 0.685 [0.642, 0.724]  diff -0.039 [-0.067, -0.012]  DeLong p 0.008
+  ext-ABIDE-I_schaefer200tian32_rtangent-confounds_logreg_u18rt AUC 0.760 [0.722, 0.795]  diff +0.036 [+0.009, +0.065]  DeLong p 0.013
+  ext-ABIDE-I_schaefer200tian32_wbag_milattn_u18milattn AUC 0.715 [0.675, 0.753]  diff -0.009 [-0.043, +0.026]  DeLong p 0.633
+  ext-ABIDE-I_schaefer200tian32_tangent-confounds_logreg_u18 + ext-ABIDE-I_schaefer400tian32_tangent-confounds_logreg_u18atl + ext-ABIDE-I_difumo256_tangent-confounds_logreg_u18atl AUC 0.714 [0.674, 0.754]  diff -0.009 [-0.023, +0.005]  DeLong p 0.218
+  ext-ABIDE-I_schaefer200tian32_tangent-confounds_logreg_u18 + ext-ABIDE-I_schaefer400tian32_tangent-confounds_logreg_u18atl + ext-ABIDE-I_difumo256_tangent-confounds_logreg_u18atl + ext-ABIDE-I_schaefer200tian32_rtangent-confounds_logreg_u18rt AUC 0.733 [0.695, 0.770]  diff +0.010 [-0.005, +0.024]  DeLong p 0.228
+  ext-ABIDE-I_schaefer200tian32_tangent-confounds_logreg_u18 + ext-ABIDE-I_schaefer400tian32_tangent-confounds_logreg_u18atl + ext-ABIDE-I_difumo256_tangent-confounds_logreg_u18atl + ext-ABIDE-I_schaefer200tian32_rtangent-confounds_logreg_u18rt + ext-ABIDE-I_schaefer200tian32_wbag_milattn_u18milattn AUC 0.739 [0.701, 0.776]  diff +0.015 [+0.001, +0.030]  DeLong p 0.054
