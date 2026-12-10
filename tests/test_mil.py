@@ -8,7 +8,7 @@ try:                     # torch lives in another environment (brainjepa); run t
 except ImportError:
     import pytest
     pytest.skip("torch not installed", allow_module_level=True)
-from abidefc.evaluation import BNTClassifier, MILClassifier  # noqa: E402
+from abidefc.evaluation import BNTClassifier, LogRegVREx, MILClassifier  # noqa: E402
 
 
 def _bags(n=300, W=8, K=6, seed=0):
@@ -85,3 +85,21 @@ def test_bnt2_site_batches_and_attention_readout():
     assert len(b) == 24 and len(np.unique(site[b])) == 3 and y[b].sum() == 12
     m.fit(X[:180], y[:180], sites=site[:180])
     assert roc_auc_score(y[180:], m.decision_function(X[180:])) > 0.8
+
+
+def test_logregvrex_drops_site_columns_and_equalises_site_risks():
+    from sklearn.metrics import roc_auc_score
+    rng = np.random.default_rng(2)
+    R, n = 6, 240
+    L = R * (R - 1) // 2
+    y = np.tile([0, 1], n // 2)
+    site = np.repeat([0, 1, 2], n // 3)
+    E = rng.normal(size=(n, L)); E[:, 0] += 1.0 * y  # shared signal
+    E[site == 0, 1] += 2.0 * y[site == 0]            # signal only at site 0 (easy site)
+    onehot = (site[:, None] == np.arange(3)).astype(float)
+    X = np.hstack([E, rng.normal(size=(n, 3)), onehot])
+    m0 = LogRegVREx(beta=0.0, n_rois=R, device="cpu").fit(X, y, groups=np.arange(n), sites=site)
+    m1 = LogRegVREx(beta=100.0, n_rois=R, device="cpu").fit(X, y, groups=np.arange(n), sites=site)
+    assert m1.coef_.shape == (L + 3,)  # site one-hot columns dropped
+    assert m1.site_risk_.var() < m0.site_risk_.var()
+    assert roc_auc_score(y, m1.decision_function(X)) > 0.75

@@ -368,6 +368,8 @@ def make_model(name: str, seed: int):
         return MILClassifier(pool=name[3:], seed=seed)
     if name in ("bnt", "bntvrex"):
         return BNTClassifier(beta=10.0 if name == "bntvrex" else 0.0, seed=seed)
+    if name.startswith("logregvrex"):  # logregvrex1 / logregvrex10 / logregvrex100: beta in the name
+        return LogRegVREx(beta=float(name[len("logregvrex"):]), seed=seed)
     if name in ("bnt2", "bnt2vrex"):
         return BNTClassifier(beta=10.0 if name == "bnt2vrex" else 0.0, readout="attn", batch_sites=8,
                              edge_drop=0.1, lr=1e-3, max_steps=1500, warmup=100, patience=150, seed=seed)
@@ -645,6 +647,79 @@ class BNTClassifier(ClassifierMixin, BaseEstimator):
         return self.classes_[(self.decision_function(X) > 0).astype(int)]
 
 
+class LogRegVREx(ClassifierMixin, BaseEstimator):
+    """Linear logistic regression with V-REx across sites. X = tangent upper triangle (n_rois*(n_rois-1)/2
+    columns) + confounds [age, mean FD, sex, site one-hot...]; the site one-hot columns are dropped so the
+    model cannot absorb site differences in per-site intercepts. C is chosen exactly as for the ridge
+    reference (inner grid, balanced accuracy) on the same columns; then, full batch on the GPU (exact site
+    risks, no minibatch noise), minimise mean_s R_s + beta * Var_s(R_s) + ||w||^2 / (2 C n), where R_s is the
+    class-balanced log-loss of site s and the variance uses sites with >= min_site sessions. L-BFGS, first
+    with beta = 0 (site-balanced ERM, the warm-up), then from that solution with beta."""
+
+    def __init__(self, beta=10.0, n_rois=232, n_keep_conf=3, min_site=10, seed=0, device="auto"):
+        self.beta, self.n_rois, self.n_keep_conf, self.min_site, self.seed, self.device = (
+            beta, n_rois, n_keep_conf, min_site, seed, device)
+
+    def _cols(self, X):
+        k = self.n_rois * (self.n_rois - 1) // 2 + self.n_keep_conf
+        return np.asarray(X, dtype=np.float64)[:, :k]
+
+    def _objective(self, w, b, X, y, cw, site, S, beta, lam):
+        import torch
+        import torch.nn.functional as F
+        loss = F.binary_cross_entropy_with_logits(X @ w + b, y, reduction="none") * cw
+        tot = torch.zeros(S, dtype=loss.dtype, device=loss.device).index_add(0, site, loss)
+        n = torch.bincount(site, minlength=S).to(loss.dtype)
+        r = tot[n > 0] / n[n > 0]
+        big = r[n[n > 0] >= self.min_site]
+        pen = beta * big.var(unbiased=False) if beta > 0 and len(big) > 1 else 0.0
+        return r.mean() + pen + lam * (w @ w)
+
+    def fit(self, X, y, groups=None, sites=None):
+        import torch
+        self.classes_ = np.unique(y)
+        y = (np.asarray(y) == self.classes_[1]).astype(np.float64)
+        X = self._cols(X)
+        gs = make_model("logreg", self.seed).fit(X, y, groups=groups)
+        self.C_ = float(gs.best_params_["logisticregression__C"])
+        self.mu_, self.sd_ = X.mean(0), X.std(0) + 1e-12
+        Z = (X - self.mu_) / self.sd_
+        site = np.unique(np.zeros(len(y)) if sites is None else np.asarray(sites), return_inverse=True)[1]
+        cw = np.where(y == 1, 0.5 / y.mean(), 0.5 / (1 - y.mean()))  # class-balanced, mean 1 (as the ridge)
+        dev = "cuda" if self.device != "cpu" and torch.cuda.is_available() else "cpu"
+        Zt, yt, cwt = (torch.from_numpy(a).to(dev) for a in (Z, y, cw))
+        st = torch.from_numpy(site).to(dev)
+        S, lam = int(site.max()) + 1, 1.0 / (2 * self.C_ * len(y))
+        w = torch.zeros(Z.shape[1], dtype=torch.float64, device=dev, requires_grad=True)
+        b = torch.zeros((), dtype=torch.float64, device=dev, requires_grad=True)
+        for beta in ([0.0, self.beta] if self.beta > 0 else [0.0]):
+            opt = torch.optim.LBFGS([w, b], lr=1, max_iter=500, history_size=20, tolerance_grad=1e-9,
+                                    tolerance_change=1e-12, line_search_fn="strong_wolfe")
+
+            def closure():
+                opt.zero_grad()
+                f = self._objective(w, b, Zt, yt, cwt, st, S, beta, lam)
+                f.backward()
+                return f
+            opt.step(closure)
+        with torch.no_grad():
+            loss = torch.nn.functional.binary_cross_entropy_with_logits(Zt @ w + b, yt, reduction="none") * cwt
+            r = torch.zeros(S, dtype=loss.dtype, device=dev).index_add(0, st, loss) / torch.bincount(st, minlength=S).clamp(min=1)
+            self.site_risk_ = r.cpu().numpy()  # training risk per site (diagnostic)
+        self.coef_, self.intercept_ = w.detach().cpu().numpy(), float(b.detach().cpu())
+        return self
+
+    def decision_function(self, X):
+        return ((self._cols(X) - self.mu_) / self.sd_) @ self.coef_ + self.intercept_
+
+    def predict_proba(self, X):
+        p = 1 / (1 + np.exp(-self.decision_function(X)))
+        return np.column_stack([1 - p, p])
+
+    def predict(self, X):
+        return self.classes_[(self.decision_function(X) > 0).astype(int)]
+
+
 def site_weights(site):
     """1/n per site, scaled to mean 1, so every site counts equally in the loss (logregsw)."""
     _, inv, n = np.unique(site, return_inverse=True, return_counts=True)
@@ -653,7 +728,7 @@ def site_weights(site):
 
 
 def _fit(model, X, y, groups, **fit_params):
-    if isinstance(model, GridSearchCV):
+    if isinstance(model, (GridSearchCV, LogRegVREx)):  # these run an inner CV grouped by subject
         return model.fit(X, y, groups=groups, **fit_params)
     return model.fit(X, y, **fit_params)
 
@@ -712,7 +787,7 @@ def _fold(series, meta, y, groups, train, test, feature_spec, model_name, seed, 
                         else groups[train])
         site_tr = meta["scanner_manufacturer"].to_numpy()[train]
         fp = ({"logisticregression__sample_weight": site_weights(site_tr)} if model_name == "logregsw"
-              else {"sites": site_tr} if model_name.startswith("bnt") else {})
+              else {"sites": site_tr} if model_name.startswith(("bnt", "logregvrex")) else {})
         model = _fit(make_model(model_name, seed), X_tr, y[train], inner_groups, **fp)
         return test, model.predict_proba(X_te)
 

@@ -1,0 +1,13 @@
+### CV and LSO: reference, site weights
+  0.794 [0.769, 0.817]  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_logreg_bp_u18
+  0.797 [0.773, 0.821]  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_logregsw_bp_u18sw
+  0.777 [0.750, 0.803]  per-site mean 0.784 (28 sites)  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_logreg_bp_u18
+  0.778 [0.752, 0.803]  per-site mean 0.781 (28 sites)  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_logregsw_bp_u18sw
+### external I->II, paired vs reference
+788 sessions, 632 subjects, 16 sites; reference schaefer200tian32_tangent-confounds_logreg_u18
+  schaefer200tian32_tangent-confounds_logreg_u18 AUC 0.749 [0.714, 0.782]
+  schaefer200tian32_tangent-confounds_logregsw_u18sw AUC 0.748 [0.713, 0.782]  diff -0.001 [-0.006, +0.005]  DeLong p 0.786
+  schaefer200tian32_tangent-confounds_logreg_u18 + schaefer200tian32_tangent-confounds_logregsw_u18sw AUC 0.749 [0.715, 0.782]  diff +0.001 [-0.002, +0.003]  DeLong p 0.632
+
+Verdict: 1/n-per-site sample weights give no effect (CV 0.797 vs 0.794, LSO per-site 0.781 vs 0.784, external
+0.748 vs 0.749, DeLong p 0.79). Below the pre-fixed rule (CV >= 0.799). Not a fusion candidate.

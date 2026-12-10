@@ -55,7 +55,7 @@ def main():
     ap.add_argument("--task", choices=sorted(TASKS), default="asd_vs_tdc")
     ap.add_argument("--features", default="fc+confounds",
                     help="'+'-joined blocks: fc, leidaK (e.g. leida5), confounds")
-    ap.add_argument("--model", choices=["logreg", "rf", "mlp", "svm", "lowrank", "lowrank4", "proto", "signlr", "enet", "enetgrid", "pcaenet", "logregsite", "logregsw", "bnt", "bntvrex", "bnt2", "bnt2vrex", "milattn", "milmean"], default="logreg")
+    ap.add_argument("--model", choices=["logreg", "rf", "mlp", "svm", "lowrank", "lowrank4", "proto", "signlr", "enet", "enetgrid", "pcaenet", "logregsite", "logregsw", "bnt", "bntvrex", "bnt2", "bnt2vrex", "logregvrex1", "logregvrex10", "logregvrex100", "milattn", "milmean"], default="logreg")
     ap.add_argument("--splits", type=int, default=5)
     ap.add_argument("--repeats", type=int, default=10)
     ap.add_argument("--permutations", type=int, default=0)

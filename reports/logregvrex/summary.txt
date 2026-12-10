@@ -1,0 +1,21 @@
+### CV 5x2: ridge (u18r2), logregvrex 1, 10, 100
+  0.779 [0.753, 0.803]  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_logreg_bp_u18r2
+  0.771 [0.745, 0.796]  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_logregvrex1_bp_u18logregvrex1
+  0.772 [0.746, 0.797]  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_logregvrex10_bp_u18logregvrex10
+  0.773 [0.746, 0.797]  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_logregvrex100_bp_u18logregvrex100
+  0.775 [0.749, 0.798]  ENSEMBLE mean prob
+  0.775 [0.749, 0.798]  ENSEMBLE mean rank
+### LSO: ridge (u18), logregsw (u18sw), logregvrex 1, 10, 100
+  0.777 [0.750, 0.803]  per-site mean 0.784 (28 sites)  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_logreg_bp_u18
+  0.778 [0.752, 0.803]  per-site mean 0.781 (28 sites)  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_logregsw_bp_u18sw
+  0.775 [0.748, 0.800]  per-site mean 0.785 (28 sites)  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_logregvrex1_bp_u18logregvrex1
+  0.775 [0.748, 0.800]  per-site mean 0.786 (28 sites)  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_logregvrex10_bp_u18logregvrex10
+  0.775 [0.748, 0.800]  per-site mean 0.787 (28 sites)  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_logregvrex100_bp_u18logregvrex100
+  0.779 [0.752, 0.803]  per-site mean 0.787 (28 sites)  ENSEMBLE mean prob
+  0.779 [0.753, 0.803]  per-site mean 0.787 (28 sites)  ENSEMBLE mean rank
+
+Verdict: V-REx on a linear model gives no gain. LSO per-site 0.785 / 0.786 / 0.787 for beta 1 / 10 / 100 vs ridge
+0.784 (pooled 0.775 vs 0.777); CV 5x2 0.771-0.773 vs 0.779 (the drop is likely from removing the site one-hot
+confounds, which carry site differences in ASD prevalence). The penalty strength barely matters, so the
+well-regularised ridge already has nearly equal site risks. Not a fusion candidate. Full batch on GPU 1, site
+one-hot confounds removed, C chosen as for the ridge.

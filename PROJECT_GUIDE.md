@@ -88,7 +88,7 @@ The run id is `<UTC stamp>_abide_<cohorts>_[ext-<cohort>_]<atlas>_over18_asd_vs_
 Fusion scripts find runs by glob on this id (the latest matching run wins). Main tags: `u18` (reference),
 `u18atl` (other atlases), `u18rt` (re-centred), `u18milattn` / `u18milmean` / `u18milattn10` (MIL),
 `u18enet`, `u18svm`, `u18pl25` / `u18pl40` (pseudo-labels), `u18sp` (site projection), `u18sw` (site weights),
-`u18bnt*` (BNT, CV 5x2), `u18sb` (sub-bands), `u18r2` (reference on the same 2 CV repeats as smoke runs).
+`u18bnt*` (BNT, CV 5x2), `u18sb` (sub-bands), `u18logregvrex*` (linear V-REx), `u18r2` (reference on the same 2 CV repeats as smoke runs).
 
 ## 4. Validation protocol and decision rule
 
@@ -154,6 +154,9 @@ Fusion scripts find runs by glob on this id (the latest matching run wins). Main
 - **Brain Network Transformer** (`reports/bnt/summary.txt`, CV 5x2 + LSO, GPU): bnt CV 0.689 / LSO per site 0.655;
   **bntvrex 0.729 / 0.719** (V-REx +0.04); bnt2 0.630 / 0.608; bnt2vrex 0.662 / 0.624; ridge on the same repeats
   0.779 / 0.784. Adding bntvrex to 4-way + MIL lowers LSO (0.815 -> 0.812); not a fusion candidate.
+- **Site-balanced weights** (`logregsw`, `reports/site_weights/summary.txt`): no effect (CV 0.797, LSO 0.781,
+  external 0.748). **Linear V-REx** (`logregvrex1/10/100`, `reports/logregvrex/summary.txt`, CV 5x2 + LSO): LSO
+  per site 0.785-0.787 vs 0.784, CV 0.771-0.773 vs 0.779; no gain. Site-correction ideas look exhausted.
 - **Brain-JEPA** (Nov 2026, frozen embeddings and fine-tuning, `~/bjft_chain.log` on scorpion): chance level
   (embeddings 0.52; fine-tune CV ~0.53, external 0.49). Dropped.
 - **Literature positioning** (`docs/literature/`): of ~195 coded ABIDE ASD classification studies (PubMed +
@@ -221,8 +224,7 @@ Tests: `pytest -q` (adni3val env, no torch) and `python tests/run_mil_selfcheck.
   old repository path, and the C-PAC output folder on disk is named `pipeline_cpac-adni-...`.
 - Done (see section 5): MIL attention CV 5x10; reverse external test; site projection; site-disjoint external
   test; BNT; Brain-JEPA; literature review.
-- Running on scorpion (10 Dec 2026): site-balanced weights `logregsw` (`scripts/sitew_u18.sh`, log `~/sitew.log`,
-  CV 5x10 + LSO + external I->II) and sub-band views `tangent_s4+confounds` / `tangent_s5+confounds`
+- Running on scorpion (10 Dec 2026): sub-band views `tangent_s4+confounds` / `tangent_s5+confounds`
   (`scripts/subbands_u18.sh`, log `~/subbands.log`, CV 5x10 + LSO + both external directions). A view enters
   `select_fusion_u18.sh` only via LSO/CV; the external test is evaluated afterwards.
 - Queued: OAS covariance / partial-correlation view for Schaefer400; shrinkage for the re-centred tangent.
