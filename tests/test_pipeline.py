@@ -646,3 +646,30 @@ def test_site_projection_removes_site_offsets_but_keeps_diagnosis():
     gap = (Xp[asd].mean(0) - Xp[tdc].mean(0))[:5]
     assert gap.min() > 0.8                                                        # diagnosis signal kept
     assert sp.V_.shape[0] == 2                                                    # 3 sites -> 2 directions
+
+
+def test_site_weights_equalise_sites_and_reach_the_model():
+    site = np.array(["a"] * 30 + ["b"] * 10)
+    w = evaluation.site_weights(site)
+    assert np.isclose(w.mean(), 1) and np.isclose(w[site == "a"].sum(), w[site == "b"].sum())
+    rng = np.random.default_rng(0)
+    X, y = rng.normal(size=(40, 5)), np.tile([0, 1], 20)
+    X[site == "b", 0] += 3 * y[site == "b"]  # signal only in the small site
+    fit = lambda w: evaluation.make_model("logregsw", 0).set_params(param_grid={"logisticregression__C": [1.0]}).fit(
+        X, y, groups=np.arange(40), logisticregression__sample_weight=w).best_estimator_[-1].coef_[0, 0]
+    assert fit(w) > fit(np.ones(40))  # upweighting site b strengthens its feature
+
+
+def test_fold_feature_cache_reuses_features(tmp_path, monkeypatch):
+    from abidefc.evaluation import _fold
+    rng = np.random.default_rng(3)
+    n = 40
+    arrs = [rng.standard_normal((6, 60)) for _ in range(n)]
+    meta = pd.DataFrame(dict(age_at_scan=10.0, mean_fd_power=0.1, sex="Male", scanner_manufacturer="A"), index=range(n))
+    y = np.arange(n) % 2
+    args = (meta, y, np.arange(n), np.arange(30), np.arange(30, n), "tangent+confounds", "logreg", 0, 2.0)
+    monkeypatch.setenv("ABIDEFC_FEATURE_CACHE", str(tmp_path / "c"))
+    _, p1 = _fold(arrs, *args)
+    assert len(list((tmp_path / "c").glob("*.npz"))) == 1
+    _, p2 = _fold([a * 0 for a in arrs], *args)  # series ignored on a cache hit
+    assert np.allclose(p1, p2)

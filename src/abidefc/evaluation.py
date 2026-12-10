@@ -314,7 +314,7 @@ def make_model(name: str, seed: int):
         grid = {"pca__pca__n_components": [50, 100, 200, 300], "clf__l1_ratio": [0.05, 0.5],
                 "clf__C": np.logspace(-3, 0, 4)}
         return GridSearchCV(pipe, grid, cv=inner, scoring="balanced_accuracy")
-    if name in ("logreg", "logregsite"):
+    if name in ("logreg", "logregsite", "logregsw"):
         pipe = make_pipeline(
             StandardScaler(),
             LogisticRegression(class_weight="balanced", max_iter=5000),
@@ -366,6 +366,11 @@ def make_model(name: str, seed: int):
         )
     if name in ("milattn", "milmean"):
         return MILClassifier(pool=name[3:], seed=seed)
+    if name in ("bnt", "bntvrex"):
+        return BNTClassifier(beta=10.0 if name == "bntvrex" else 0.0, seed=seed)
+    if name in ("bnt2", "bnt2vrex"):
+        return BNTClassifier(beta=10.0 if name == "bnt2vrex" else 0.0, readout="attn", batch_sites=8,
+                             edge_drop=0.1, lr=1e-3, max_steps=1500, warmup=100, patience=150, seed=seed)
     raise ValueError(f"unknown model: {name}")
 
 
@@ -480,10 +485,177 @@ class MILClassifier(ClassifierMixin, BaseEstimator):
         return self.classes_[(self.decision_function(X) > 0).astype(int)]
 
 
-def _fit(model, X, y, groups):
+class BNTClassifier(ClassifierMixin, BaseEstimator):
+    """Light Brain Network Transformer on the tangent matrix. X = the tangent upper triangle
+    (nilearn sym_matrix_to_vec order, n_rois*(n_rois-1)/2 columns) followed by any extra columns
+    (confounds). Edges are z-scored on the training sessions and put back into a symmetric matrix;
+    node i's token is row i. Transformer encoder -> each node projected to node_out values ->
+    flattened in node order (so node identity is kept) + extra columns -> linear head.
+    Loss: mean over training sites of the class-balanced site risk, plus beta x the variance of the
+    site risks (V-REx) over sites with >= min_site training sessions, switched on after `warmup`
+    steps; beta = 0 is site-balanced ERM. Full-batch AdamW; early stopping on the plain weighted
+    loss of a 15% stratified inner split of the training sessions; n_ens nets averaged.
+    Variant (bnt2): readout="attn" pools the nodes with gated attention (a learned per-ROI embedding
+    keeps node identity) instead of flattening; batch_sites > 0 trains on minibatches of batch_sites
+    sites x batch_per_site sessions (half per class where the site has both), so every site in a
+    batch has enough sessions for its V-REx risk; edge_drop zeroes that share of edges (symmetric)."""
+
+    def __init__(self, n_rois=232, d=64, heads=4, layers=2, node_out=8, dropout=0.3, lr=3e-4,
+                 weight_decay=1e-2, beta=0.0, warmup=50, min_site=10, max_steps=400, patience=40,
+                 n_ens=3, seed=0, threads=2, device="auto", readout="flat", batch_sites=0, batch_per_site=8,
+                 edge_drop=0.0):
+        self.n_rois, self.d, self.heads, self.layers, self.node_out = n_rois, d, heads, layers, node_out
+        self.dropout, self.lr, self.weight_decay, self.beta, self.warmup = dropout, lr, weight_decay, beta, warmup
+        self.min_site, self.max_steps, self.patience, self.n_ens = min_site, max_steps, patience, n_ens
+        self.seed, self.threads, self.device = seed, threads, device
+        self.readout, self.batch_sites, self.batch_per_site, self.edge_drop = readout, batch_sites, batch_per_site, edge_drop
+
+    def _split(self, X):
+        R = self.n_rois
+        z = (np.asarray(X, dtype=np.float32) - self.mu_) / self.sd_
+        L = R * (R - 1) // 2
+        i, j = np.tril_indices(R, -1)
+        A = np.zeros((len(z), R, R), np.float32)
+        A[:, i, j] = z[:, :L]
+        A[:, j, i] = z[:, :L]
+        return A, z[:, L:]
+
+    def _net(self, n_extra):
+        import torch
+        from torch import nn
+        R, d, me = self.n_rois, self.d, self
+
+        class Net(nn.Module):
+            def __init__(s):
+                super().__init__()
+                s.inp = nn.Linear(R, d)
+                layer = nn.TransformerEncoderLayer(d, me.heads, dim_feedforward=2 * d, dropout=me.dropout,
+                                                   batch_first=True, norm_first=True)
+                s.enc = nn.TransformerEncoder(layer, me.layers, enable_nested_tensor=False)
+                s.drop = nn.Dropout(me.dropout)
+                if me.readout == "attn":
+                    s.pos = nn.Parameter(torch.randn(1, R, d) * 0.02)
+                    s.V, s.U, s.w = nn.Linear(d, 32), nn.Linear(d, 32), nn.Linear(32, 1)
+                    s.head = nn.Linear(d + n_extra, 1)
+                else:
+                    s.red = nn.Linear(d, me.node_out)
+                    s.head = nn.Linear(R * me.node_out + n_extra, 1)
+
+            def forward(s, A, E):
+                if me.readout == "attn":
+                    H = s.enc(s.inp(A) + s.pos)
+                    a = torch.softmax(s.w(torch.tanh(s.V(H)) * torch.sigmoid(s.U(H))).squeeze(-1), dim=1)
+                    z = s.drop((a.unsqueeze(-1) * H).sum(1))
+                else:
+                    z = s.drop(s.red(s.enc(s.inp(A))).flatten(1))
+                return s.head(torch.cat([z, E], 1)).squeeze(-1)
+        return Net()
+
+    def _batch(self, idx, y, site, rng):
+        sites = [c for c in np.unique(site[idx]) if (site[idx] == c).sum() >= 2]
+        k, h, out = self.batch_per_site, self.batch_per_site // 2, []
+        for c in rng.choice(sites, min(self.batch_sites, len(sites)), replace=False):
+            m = idx[site[idx] == c]
+            pos, neg = m[y[m] == 1], m[y[m] == 0]
+            if len(pos) and len(neg):
+                out += [rng.choice(pos, h, replace=len(pos) < h), rng.choice(neg, k - h, replace=len(neg) < k - h)]
+            else:
+                out.append(rng.choice(m, k, replace=len(m) < k))
+        return np.concatenate(out)
+
+    def _risk(self, loss, site, n_sites, beta, min_n):
+        import torch
+        tot = torch.zeros(n_sites, device=loss.device).index_add(0, site, loss)
+        n = torch.bincount(site, minlength=n_sites).to(loss.dtype)
+        r = tot[n > 0] / n[n > 0]
+        big = r[n[n > 0] >= min_n]
+        return r.mean() + (beta * big.var() if beta > 0 and len(big) > 1 else 0.0)
+
+    def fit(self, X, y, groups=None, sites=None):
+        import torch
+        import torch.nn.functional as F
+        torch.set_num_threads(self.threads)
+        self.classes_ = np.unique(y)
+        y = (np.asarray(y) == self.classes_[1]).astype(np.float32)
+        X = np.asarray(X, dtype=np.float32)
+        self.mu_, self.sd_ = X.mean(0), X.std(0) + 1e-6
+        A, E = self._split(X)
+        site = np.unique(np.zeros(len(y)) if sites is None else np.asarray(sites), return_inverse=True)[1]
+        S = int(site.max()) + 1
+        w = np.where(y == 1, 0.5 / y.mean(), 0.5 / (1 - y.mean())).astype(np.float32)  # class-balanced, mean 1
+        dev = "cuda" if self.device != "cpu" and torch.cuda.is_available() else "cpu"
+        At, Et, yt, wt = (torch.from_numpy(a).to(dev) for a in (A, E, y, w))
+        st = torch.from_numpy(site).to(dev)
+        rng = np.random.default_rng(self.seed)
+        self.nets_ = []
+        for e in range(self.n_ens):
+            torch.manual_seed(self.seed * 100 + e)
+            va = np.zeros(len(y), bool)
+            for c in (0, 1):
+                k = np.flatnonzero(y == c)
+                va[rng.choice(k, max(1, int(0.15 * len(k))), replace=False)] = True
+            tr_idx, vat = np.flatnonzero(~va), torch.from_numpy(va).to(dev)
+            net = self._net(E.shape[1]).to(dev)
+            opt = torch.optim.AdamW(net.parameters(), lr=self.lr, weight_decay=self.weight_decay)
+            best, best_state, wait = np.inf, None, 0
+            for step in range(self.max_steps):
+                b = torch.from_numpy(self._batch(tr_idx, y, site, rng) if self.batch_sites else tr_idx).to(dev)
+                Ab = At[b]
+                if self.edge_drop > 0:
+                    keep = (torch.rand(Ab.shape, device=dev) > self.edge_drop).float().triu(1)
+                    Ab = Ab * (keep + keep.transpose(1, 2))
+                net.train()
+                opt.zero_grad()
+                # batches are already class-balanced within each site, so no class weights there
+                l = F.binary_cross_entropy_with_logits(net(Ab, Et[b]), yt[b], reduction="none")
+                l = l if self.batch_sites else l * wt[b]
+                self._risk(l, st[b], S, self.beta if step >= self.warmup else 0.0,
+                           2 if self.batch_sites else self.min_site).backward()
+                opt.step()
+                net.eval()
+                with torch.no_grad():
+                    v = float((F.binary_cross_entropy_with_logits(net(At[vat], Et[vat]), yt[vat],
+                                                                  reduction="none") * wt[vat]).mean())
+                if step < self.warmup:
+                    continue
+                if v < best - 1e-4:
+                    best, wait = v, 0
+                    best_state = {k: t.detach().clone() for k, t in net.state_dict().items()}
+                else:
+                    wait += 1
+                    if wait >= self.patience:
+                        break
+            if best_state is not None:
+                net.load_state_dict(best_state)
+            self.nets_.append(net.cpu().eval())  # predict on CPU, so the fitted model needs no GPU
+        return self
+
+    def decision_function(self, X):
+        import torch
+        torch.set_num_threads(self.threads)
+        A, E = self._split(X)
+        with torch.no_grad():
+            return np.mean([net(torch.from_numpy(A), torch.from_numpy(E)).numpy() for net in self.nets_], 0)
+
+    def predict_proba(self, X):
+        p = 1 / (1 + np.exp(-self.decision_function(X)))
+        return np.column_stack([1 - p, p])
+
+    def predict(self, X):
+        return self.classes_[(self.decision_function(X) > 0).astype(int)]
+
+
+def site_weights(site):
+    """1/n per site, scaled to mean 1, so every site counts equally in the loss (logregsw)."""
+    _, inv, n = np.unique(site, return_inverse=True, return_counts=True)
+    w = 1.0 / n[inv]
+    return w / w.mean()
+
+
+def _fit(model, X, y, groups, **fit_params):
     if isinstance(model, GridSearchCV):
-        return model.fit(X, y, groups=groups)
-    return model.fit(X, y)
+        return model.fit(X, y, groups=groups, **fit_params)
+    return model.fit(X, y, **fit_params)
 
 
 
@@ -499,21 +671,49 @@ def _progress(results, n, label):
     return out
 
 
+def _fold_features(series, meta, train, test, feature_spec, seed, tr):
+    """Features fitted on the training fold. With ABIDEFC_FEATURE_CACHE set, they are stored there
+    (float32) and reused by any later model on the same fold, so model sweeps pay for them once."""
+    import os
+    cache, key = os.environ.get("ABIDEFC_FEATURE_CACHE"), None
+    if cache:
+        import hashlib
+        h = hashlib.sha1(f"{feature_spec}|{seed}|{tr}".encode())
+        # shortcut: keyed on the fold's metadata rows, not the series files; clear the cache if those change
+        for part in (train, test):
+            h.update(pd.util.hash_pandas_object(meta.iloc[part], index=False).to_numpy().tobytes())
+        key = os.path.join(cache, h.hexdigest() + ".npz")
+        if os.path.exists(key):
+            z = np.load(key)
+            return z["tr"], z["te"]
+    feats = make_features(feature_spec, tr=tr, seed=seed)
+    # joblib hands large arrays to workers as read-only memmaps; nilearn wants plain ndarrays
+    s_tr = [np.array(series[i]) for i in train]
+    s_te = [np.array(series[i]) for i in test]
+    feats.fit(s_tr, meta.iloc[train])
+    X_tr = feats.transform(s_tr, meta.iloc[train])
+    X_te = feats.transform(s_te, meta.iloc[test])
+    if key:
+        os.makedirs(cache, exist_ok=True)
+        tmp = f"{key}.{os.getpid()}.tmp.npz"
+        np.savez(tmp, tr=np.asarray(X_tr, np.float32), te=np.asarray(X_te, np.float32))
+        os.replace(tmp, key)  # atomic, so a parallel worker never reads a half-written file
+        X_tr, X_te = np.asarray(X_tr, np.float32), np.asarray(X_te, np.float32)  # same values as a cache hit
+    return X_tr, X_te
+
+
 def _fold(series, meta, y, groups, train, test, feature_spec, model_name, seed, tr, threads=None):
     """Fit features and model on one training fold, return test-fold probabilities."""
     from contextlib import nullcontext
     from threadpoolctl import threadpool_limits
     with threadpool_limits(threads) if threads else nullcontext():
-        feats = make_features(feature_spec, tr=tr, seed=seed)
-        # joblib hands large arrays to workers as read-only memmaps; nilearn wants plain ndarrays
-        s_tr = [np.array(series[i]) for i in train]
-        s_te = [np.array(series[i]) for i in test]
-        feats.fit(s_tr, meta.iloc[train])
-        X_tr = feats.transform(s_tr, meta.iloc[train])
-        X_te = feats.transform(s_te, meta.iloc[test])
+        X_tr, X_te = _fold_features(series, meta, train, test, feature_spec, seed, tr)
         inner_groups = (meta["scanner_manufacturer"].to_numpy()[train] if model_name in SITE_TUNED
                         else groups[train])
-        model = _fit(make_model(model_name, seed), X_tr, y[train], inner_groups)
+        site_tr = meta["scanner_manufacturer"].to_numpy()[train]
+        fp = ({"logisticregression__sample_weight": site_weights(site_tr)} if model_name == "logregsw"
+              else {"sites": site_tr} if model_name.startswith("bnt") else {})
+        model = _fit(make_model(model_name, seed), X_tr, y[train], inner_groups, **fp)
         return test, model.predict_proba(X_te)
 
 

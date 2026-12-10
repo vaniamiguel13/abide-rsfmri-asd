@@ -1,0 +1,24 @@
+### CV 5x2: ridge (u18r2), bnt, bntvrex, bnt2, bnt2vrex
+  0.779 [0.753, 0.803]  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_logreg_bp_u18r2
+  0.689 [0.660, 0.719]  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_bnt_bp_u18bnt
+  0.729 [0.701, 0.757]  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_bntvrex_bp_u18bntvrex
+  0.630 [0.600, 0.660]  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_bnt2_bp_u18bnt2
+  0.662 [0.632, 0.693]  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_bnt2vrex_bp_u18bnt2vrex
+  0.748 [0.721, 0.775]  ENSEMBLE mean prob
+  0.734 [0.706, 0.762]  ENSEMBLE mean rank
+### LSO: ridge (u18), bnt, bntvrex, bnt2, bnt2vrex
+  0.777 [0.750, 0.803]  per-site mean 0.784 (28 sites)  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_logreg_bp_u18
+  0.665 [0.635, 0.694]  per-site mean 0.655 (28 sites)  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_bnt_bp_u18bnt
+  0.699 [0.671, 0.727]  per-site mean 0.719 (28 sites)  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_bntvrex_bp_u18bntvrex
+  0.606 [0.574, 0.638]  per-site mean 0.608 (28 sites)  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_bnt2_bp_u18bnt2
+  0.623 [0.591, 0.653]  per-site mean 0.624 (28 sites)  abide_ABIDE-I+ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent-confounds_bnt2vrex_bp_u18bnt2vrex
+  0.734 [0.706, 0.761]  per-site mean 0.707 (28 sites)  ENSEMBLE mean prob
+  0.714 [0.685, 0.741]  per-site mean 0.694 (28 sites)  ENSEMBLE mean rank
+### ridge + bntvrex (mean probability)
+  CV 5x2 0.782 (ridge 0.779); LSO pooled 0.774 (ridge 0.777), per-site mean 0.774 (ridge 0.784)
+
+Verdict: the light Brain Network Transformer stays well below the ridge (best: bntvrex CV 0.729, LSO pooled 0.699,
+per-site 0.719). V-REx across sites helps both variants clearly (bnt -> bntvrex: CV +0.040, LSO per-site +0.064;
+bnt2 -> bnt2vrex: +0.032 / +0.016). The attention-pooled, site-minibatch variant (bnt2) is worse than the
+flattened full-batch one. Fusing bntvrex with the ridge adds nothing (LSO per-site 0.774 vs 0.784). Not added to
+the fusion pool. Hyperparameters were fixed a priori (beta 10, d 64, 2 layers), smoke protocol CV 5x2 + LSO.
