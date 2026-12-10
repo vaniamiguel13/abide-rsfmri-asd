@@ -198,6 +198,9 @@ Tests: `pytest -q` (adni3val env, no torch) and `python tests/run_mil_selfcheck.
 - Done: MIL attention CV 5x10 (`u18milattn10`; fusion selection unchanged, `u18_prob_mil10.txt`) and the
   reverse external test; site-invariant projection `siteproj:` (`scripts/siteproj_u18.sh`): no effect
   (CV 0.794, LSO 0.789 vs 0.784, external 0.749; `reports/siteproj/summary.txt`).
+- Site-disjoint external test (`reports/external_site_disjoint/summary.txt`): on institutions absent from the
+  training data, fusion + MIL gives I->II 0.778 (+0.024 vs S200, p 0.002) and II->I 0.703 (+0.042, p 0.005);
+  on shared institutions the gain is not significant.
 - Queued ideas, in order: site-balanced sample weights (1/n per site); sub-band tangent views
   (`tangent_s4`, `tangent_s5`) in the u18 protocol; OAS covariance / partial-correlation view for Schaefer400.
 - Ideas not yet tried: site counterfactual augmentation; graph neural networks with interventional

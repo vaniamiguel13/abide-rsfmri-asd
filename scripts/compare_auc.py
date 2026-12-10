@@ -3,7 +3,9 @@ For each run vs the first (reference): AUC difference, DeLong p (sessions as uni
 subject bootstrap stratified by site (subjects resampled within their site, so every site keeps its size).
 Extra entries "A+B[+C...]" average the probabilities of those runs (indices into the run list, 0-based).
 
-Usage: compare_auc.py <ref_run_glob> <run_glob> [...] [--fuse 0+1 0+1+2 ...] [--file predictions.csv]"""
+--sites REGEX keeps only sessions whose site (scanner_manufacturer) fully matches it.
+
+Usage: compare_auc.py <ref_run_glob> <run_glob> [...] [--fuse 0+1 0+1+2 ...] [--file predictions.csv] [--sites REGEX]"""
 import argparse
 import glob
 import sys
@@ -37,6 +39,7 @@ def main():
     ap.add_argument("--fuse", nargs="*", default=[])
     ap.add_argument("--file", default="predictions.csv")
     ap.add_argument("--boot", type=int, default=2000)
+    ap.add_argument("--sites", help="regex; keep only sessions whose site fully matches it")
     a = ap.parse_args()
     frames, names = [], []
     for pat in a.runs:
@@ -52,6 +55,11 @@ def main():
         if n in names:
             sys.exit(f"two runs give the same name {n}")
         names.append(n)
+    if a.sites:
+        keep = frames[0].index[frames[0]["scanner_manufacturer"].astype(str).str.fullmatch(a.sites)]
+        if len(keep) == 0:
+            sys.exit(f"no session's site matches {a.sites}")
+        frames = [f.loc[f.index.intersection(keep)] for f in frames]
     base = frames[0]
     for f, n in zip(frames[1:], names[1:]):
         if set(f.index) != set(base.index) or not (f.loc[base.index, "y"] == base["y"]).all():

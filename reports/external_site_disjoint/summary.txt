@@ -1,0 +1,43 @@
+### external I->II, new sites only
+392 sessions, 236 subjects, 8 sites; reference schaefer200tian32_tangent-confounds_logreg_u18
+  schaefer200tian32_tangent-confounds_logreg_u18 AUC 0.754 [0.695, 0.810]
+  schaefer400tian32_tangent-confounds_logreg_u18atl AUC 0.765 [0.706, 0.822]  diff +0.011 [-0.013, +0.037]  DeLong p 0.334
+  difumo256_tangent-confounds_logreg_u18atl AUC 0.756 [0.697, 0.812]  diff +0.003 [-0.036, +0.040]  DeLong p 0.887
+  schaefer200tian32_rtangent-confounds_logreg_u18rt AUC 0.764 [0.705, 0.816]  diff +0.010 [-0.009, +0.029]  DeLong p 0.272
+  schaefer200tian32_wbag_milattn_u18milattn AUC 0.719 [0.656, 0.778]  diff -0.035 [-0.080, +0.009]  DeLong p 0.121
+  schaefer200tian32_tangent-confounds_logreg_u18 + schaefer400tian32_tangent-confounds_logreg_u18atl + difumo256_tangent-confounds_logreg_u18atl + schaefer200tian32_rtangent-confounds_logreg_u18rt AUC 0.773 [0.715, 0.827]  diff +0.019 [+0.004, +0.035]  DeLong p 0.011
+  schaefer200tian32_tangent-confounds_logreg_u18 + schaefer400tian32_tangent-confounds_logreg_u18atl + difumo256_tangent-confounds_logreg_u18atl + schaefer200tian32_rtangent-confounds_logreg_u18rt + schaefer200tian32_wbag_milattn_u18milattn AUC 0.778 [0.719, 0.831]  diff +0.024 [+0.008, +0.040]  DeLong p 0.002
+### external I->II, shared sites only
+396 sessions, 396 subjects, 8 sites; reference schaefer200tian32_tangent-confounds_logreg_u18
+  schaefer200tian32_tangent-confounds_logreg_u18 AUC 0.747 [0.700, 0.791]
+  schaefer400tian32_tangent-confounds_logreg_u18atl AUC 0.746 [0.699, 0.793]  diff -0.001 [-0.022, +0.022]  DeLong p 0.943
+  difumo256_tangent-confounds_logreg_u18atl AUC 0.733 [0.684, 0.779]  diff -0.014 [-0.053, +0.023]  DeLong p 0.460
+  schaefer200tian32_rtangent-confounds_logreg_u18rt AUC 0.714 [0.663, 0.762]  diff -0.033 [-0.061, -0.004]  DeLong p 0.040
+  schaefer200tian32_wbag_milattn_u18milattn AUC 0.727 [0.679, 0.773]  diff -0.020 [-0.060, +0.025]  DeLong p 0.359
+  schaefer200tian32_tangent-confounds_logreg_u18 + schaefer400tian32_tangent-confounds_logreg_u18atl + difumo256_tangent-confounds_logreg_u18atl + schaefer200tian32_rtangent-confounds_logreg_u18rt AUC 0.756 [0.710, 0.801]  diff +0.009 [-0.005, +0.023]  DeLong p 0.224
+  schaefer200tian32_tangent-confounds_logreg_u18 + schaefer400tian32_tangent-confounds_logreg_u18atl + difumo256_tangent-confounds_logreg_u18atl + schaefer200tian32_rtangent-confounds_logreg_u18rt + schaefer200tian32_wbag_milattn_u18milattn AUC 0.761 [0.718, 0.806]  diff +0.015 [-0.000, +0.030]  DeLong p 0.059
+### external II->I, new sites only
+238 sessions, 238 subjects, 8 sites; reference ext-ABIDE-I_schaefer200tian32_tangent-confounds_logreg_u18
+  ext-ABIDE-I_schaefer200tian32_tangent-confounds_logreg_u18 AUC 0.661 [0.594, 0.729]
+  ext-ABIDE-I_schaefer400tian32_tangent-confounds_logreg_u18atl AUC 0.663 [0.597, 0.728]  diff +0.003 [-0.031, +0.035]  DeLong p 0.868
+  ext-ABIDE-I_difumo256_tangent-confounds_logreg_u18atl AUC 0.635 [0.565, 0.702]  diff -0.026 [-0.078, +0.026]  DeLong p 0.325
+  ext-ABIDE-I_schaefer200tian32_rtangent-confounds_logreg_u18rt AUC 0.719 [0.655, 0.781]  diff +0.058 [+0.009, +0.106]  DeLong p 0.022
+  ext-ABIDE-I_schaefer200tian32_wbag_milattn_u18milattn AUC 0.691 [0.623, 0.754]  diff +0.030 [-0.025, +0.089]  DeLong p 0.298
+  ext-ABIDE-I_schaefer200tian32_tangent-confounds_logreg_u18 + ext-ABIDE-I_schaefer400tian32_tangent-confounds_logreg_u18atl + ext-ABIDE-I_difumo256_tangent-confounds_logreg_u18atl + ext-ABIDE-I_schaefer200tian32_rtangent-confounds_logreg_u18rt AUC 0.691 [0.627, 0.753]  diff +0.030 [+0.001, +0.061]  DeLong p 0.049
+  ext-ABIDE-I_schaefer200tian32_tangent-confounds_logreg_u18 + ext-ABIDE-I_schaefer400tian32_tangent-confounds_logreg_u18atl + ext-ABIDE-I_difumo256_tangent-confounds_logreg_u18atl + ext-ABIDE-I_schaefer200tian32_rtangent-confounds_logreg_u18rt + ext-ABIDE-I_schaefer200tian32_wbag_milattn_u18milattn AUC 0.703 [0.638, 0.765]  diff +0.042 [+0.014, +0.072]  DeLong p 0.005
+### external II->I, shared sites only
+388 sessions, 388 subjects, 9 sites; reference ext-ABIDE-I_schaefer200tian32_tangent-confounds_logreg_u18
+  ext-ABIDE-I_schaefer200tian32_tangent-confounds_logreg_u18 AUC 0.768 [0.720, 0.812]
+  ext-ABIDE-I_schaefer400tian32_tangent-confounds_logreg_u18atl AUC 0.754 [0.705, 0.800]  diff -0.015 [-0.039, +0.009]  DeLong p 0.240
+  ext-ABIDE-I_difumo256_tangent-confounds_logreg_u18atl AUC 0.725 [0.672, 0.772]  diff -0.044 [-0.081, -0.009]  DeLong p 0.018
+  ext-ABIDE-I_schaefer200tian32_rtangent-confounds_logreg_u18rt AUC 0.785 [0.738, 0.827]  diff +0.017 [-0.013, +0.047]  DeLong p 0.274
+  ext-ABIDE-I_schaefer200tian32_wbag_milattn_u18milattn AUC 0.732 [0.683, 0.781]  diff -0.036 [-0.080, +0.010]  DeLong p 0.127
+  ext-ABIDE-I_schaefer200tian32_tangent-confounds_logreg_u18 + ext-ABIDE-I_schaefer400tian32_tangent-confounds_logreg_u18atl + ext-ABIDE-I_difumo256_tangent-confounds_logreg_u18atl + ext-ABIDE-I_schaefer200tian32_rtangent-confounds_logreg_u18rt AUC 0.766 [0.717, 0.809]  diff -0.003 [-0.022, +0.016]  DeLong p 0.774
+  ext-ABIDE-I_schaefer200tian32_tangent-confounds_logreg_u18 + ext-ABIDE-I_schaefer400tian32_tangent-confounds_logreg_u18atl + ext-ABIDE-I_difumo256_tangent-confounds_logreg_u18atl + ext-ABIDE-I_schaefer200tian32_rtangent-confounds_logreg_u18rt + ext-ABIDE-I_schaefer200tian32_wbag_milattn_u18milattn AUC 0.770 [0.723, 0.812]  diff +0.002 [-0.017, +0.021]  DeLong p 0.837
+
+Summary (scripts/external_site_disjoint.sh; "new" = institution with no sessions in the training data used):
+- I->II: new sites (8, incl. OHSU, 392 sessions) fusion 4-way + MIL 0.778 vs S200 0.754 (+0.024, DeLong p 0.002);
+  shared sites 0.761 vs 0.747 (+0.015, p 0.059). No drop on new sites in this direction.
+- II->I: new sites (8, 238 sessions) 0.703 vs 0.661 (+0.042, p 0.005); shared sites 0.770 vs 0.768 (+0.002, p 0.84).
+- The fusion gain is significant on new sites in both directions and not on shared sites. Post-hoc subgroup
+  analysis; sites also differ in age, size and repeated sessions, so differences are not only scanner effects.
