@@ -1,0 +1,21 @@
+combine=prob; 18 models, 262143 candidate subsets; CV 1414 / LSO 1402 (28 sites) / external 788 sessions
+rank    LSO     CV    ext  models
+   1  0.822  0.808  0.766  S200tian32_logreg_u18 + difumo256_logreg_u18atl + S200tian32_rlogreg_u18rt + S200tian32_wbag_milattn_u18milattn + basc122_logreg_u18atl + S200tian32_enet_u18enet + S200tian32_enetgrid_u18enetgrid + S200tian32_tangentnode-confounds_logreg_u18node
+   2  0.822  0.808  0.766  S200tian32_logreg_u18 + difumo256_logreg_u18atl + S200tian32_rlogreg_u18rt + S200tian32_wbag_milmean_u18milmean + basc122_logreg_u18atl + S200tian32_enet_u18enet + S200tian32_enetgrid_u18enetgrid + S200tian32_tangentnode-confounds_logreg_u18node
+   3  0.822  0.807  0.767  difumo256_logreg_u18atl + S200tian32_rlogreg_u18rt + S200tian32_wbag_milmean_u18milmean + basc122_logreg_u18atl + S200tian32_enet_u18enet + S200tian32_tangentnode-confounds_logreg_u18node + S200tian32_tangent_logreg_u18n
+   4  0.822  0.807  0.766  difumo256_logreg_u18atl + S200tian32_rlogreg_u18rt + S200tian32_wbag_milattn_u18milattn + S200tian32_wbag_milmean_u18milmean + basc122_logreg_u18atl + S200tian32_enet_u18enet + S200tian32_enetgrid_u18enetgrid + S200tian32_tangent_logreg_u18n
+   5  0.822  0.807  0.766  difumo256_logreg_u18atl + S200tian32_rlogreg_u18rt + S200tian32_wbag_milmean_u18milmean + basc122_logreg_u18atl + S200tian32_enet_u18enet + S200tian32_logregsite_u18logregsite
+   6  0.822  0.806  0.767  S200tian32_logreg_u18 + difumo256_logreg_u18atl + S200tian32_wbag_milmean_u18milmean + S200tian32_enet_u18enet + S200tian32_tangentnode-confounds_logreg_u18node
+   7  0.822  0.806  0.767  S200tian32_logreg_u18 + difumo256_logreg_u18atl + S200tian32_wbag_milattn_u18milattn + S200tian32_enet_u18enet + S200tian32_tangentnode-confounds_logreg_u18node
+   8  0.822  0.806  0.767  difumo256_logreg_u18atl + S200tian32_wbag_milmean_u18milmean + S200tian32_enet_u18enet + S200tian32_tangentnode-confounds_logreg_u18node + S200tian32_tangent_logreg_u18n
+   9  0.821  0.809  0.767  S200tian32_logreg_u18 + difumo256_logreg_u18atl + S200tian32_rlogreg_u18rt + S200tian32_wbag_milmean_u18milmean + S200tian32_enet_u18enet + S200tian32_tangentnode-confounds_logreg_u18node
+  10  0.821  0.809  0.767  difumo256_logreg_u18atl + S200tian32_rlogreg_u18rt + S200tian32_wbag_milmean_u18milmean + S200tian32_enet_u18enet + S200tian32_tangentnode-confounds_logreg_u18node + S200tian32_tangent_logreg_u18n
+reference S200tian32_logreg_u18 (subset 0) is rank 241404: LSO 0.784 CV 0.794 ext 0.749
+0+1+2+3 is rank 72763: LSO 0.808 CV 0.801 ext 0.762  S200tian32_logreg_u18 + S400tian32_logreg_u18atl + difumo256_logreg_u18atl + S200tian32_rlogreg_u18rt
+0+1+2+3+4 is rank 9228: LSO 0.815 CV 0.804 ext 0.767  S200tian32_logreg_u18 + S400tian32_logreg_u18atl + difumo256_logreg_u18atl + S200tian32_rlogreg_u18rt + S200tian32_wbag_milattn_u18milattn
+0+4 is rank 171375: LSO 0.801 CV 0.800 ext 0.758  S200tian32_logreg_u18 + S200tian32_wbag_milattn_u18milattn
+0+1+2 is rank 225326: LSO 0.794 CV 0.797 ext 0.762  S200tian32_logreg_u18 + S400tian32_logreg_u18atl + difumo256_logreg_u18atl
+0+8 is rank 114803: LSO 0.805 CV 0.802 ext 0.748  S200tian32_logreg_u18 + S200tian32_enet_u18enet
+external AUC over the top 10: median 0.767, range 0.766-0.767; over all subsets median 0.760
+WINNER S200tian32_logreg_u18 + difumo256_logreg_u18atl + S200tian32_rlogreg_u18rt + S200tian32_wbag_milattn_u18milattn + basc122_logreg_u18atl + S200tian32_enet_u18enet + S200tian32_enetgrid_u18enetgrid + S200tian32_tangentnode-confounds_logreg_u18node
+  external AUC 0.766 vs reference 0.749: diff +0.017, DeLong p 0.0019
