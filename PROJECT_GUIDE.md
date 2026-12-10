@@ -104,10 +104,10 @@ Fusion scripts find runs by glob on this id (the latest matching run wins). Main
 | ridge DiFuMo-256 | 0.768 | 0.725 | 0.742 |
 | ridge, per-site re-centred tangent | 0.789 | 0.795 | 0.739 |
 | elastic net (alone) | 0.794 | 0.793 | 0.708 |
-| MIL attention / MIL mean (alone, CV 5x2) | 0.747 / 0.753 | 0.714 / 0.723 | 0.721 / 0.722 |
+| MIL attention (alone, CV 5x10) / MIL mean (CV 5x2) | 0.753 / 0.753 | 0.714 / 0.723 | 0.721 / 0.722 |
 | fusion S200+S400+DiFuMo | 0.797 | 0.794 | 0.762 |
 | fusion + re-centred (4-way) | 0.801 | 0.808 | 0.762 (p 0.010) |
-| **fusion 4-way + MIL attention** | **0.804** | **0.815** | **0.767** (+0.018, DeLong p 0.001) |
+| **fusion 4-way + MIL attention** | **0.803** | **0.815** | **0.767** (+0.018, DeLong p 0.001) |
 
 - **Fusion selection without the external test** (`select_fusion.py`, all 262,143 subsets of 18 models):
   the winner (8 models) has LSO 0.822 / CV 0.808 / external 0.766 (p 0.002); the top 25 subsets all give
@@ -126,8 +126,18 @@ Fusion scripts find runs by glob on this id (the latest matching run wins). Main
   0.612), elastic net alone on the external test. Other explorations (ComBat, GSR, CSF regressors, LEiDA,
   Brain-JEPA, SVM, MLP, low-rank, prototypes, IQ- and motion-matched subsamples) are recorded in
   `reports/runs/*/metrics.json`; check those files rather than assuming a result.
-- **Reverse external test ABIDE II -> I:** reference 0.724 (training on ABIDE II only: fewer subjects and
-  sites); other models of the fusion pending.
+- **Reverse external test ABIDE II -> I** (`reports/external_II_to_I/summary.txt`; training on ABIDE II only,
+  12 sites; test 626 ABIDE I sessions): reference 0.724; S400 0.711; DiFuMo 0.685; per-site re-centred
+  tangent **0.760** (+0.036, p 0.013); MIL attention 0.715; fusion 3-way 0.714, 4-way 0.733, 4-way + MIL
+  **0.739** (+0.015, p 0.054). Re-centring helps in this direction and hurts in I -> II (-0.010); the
+  4-way + MIL fusion is the only option above the reference in both directions.
+- **Fusion averaging mode** (`reports/fusion_selection/`): mean probability, mean rank and mean
+  standardised logit give the same picture (4-way + MIL external 0.767 in all three); probability
+  averaging has the best LSO and is kept.
+- **Calibration** (`reports/calibration/`): the ridge reference is over-confident (slope 0.54 CV, 0.34 LSO,
+  0.74 external); the 4-way + MIL fusion is well calibrated internally (slope 1.1 CV, 1.0 LSO) and
+  under-confident externally (1.58). All models over-predict ASD at unseen sites (calibration-in-the-large
+  < 0), driven by site differences in ASD prevalence (e.g. KKI 25%, NYU 60%).
 
 ## 6. Rules
 
@@ -185,7 +195,9 @@ Tests: `pytest -q` (adni3val env, no torch) and `python tests/run_mil_selfcheck.
 - The code was extracted from a multi-dataset repository (`adni3-rsfmri-validation`, ADNI3 + ABIDE); the
   package was renamed `adni3val` -> `abidefc`. Some `run_metadata.json` files and summaries still show the
   old repository path, and the C-PAC output folder on disk is named `pipeline_cpac-adni-...`.
-- Pending: MIL attention CV with 10 repeats (`u18milattn10`) and the fusion selection re-run with it; the
-  rest of the reverse external test II -> I.
+- Done: MIL attention CV 5x10 (`u18milattn10`; fusion selection unchanged, `u18_prob_mil10.txt`) and the
+  reverse external test. Running: site-invariant projection `siteproj:` (`scripts/siteproj_u18.sh`).
+- Queued ideas, in order: site-balanced sample weights (1/n per site); sub-band tangent views
+  (`tangent_s4`, `tangent_s5`) in the u18 protocol; OAS covariance / partial-correlation view for Schaefer400.
 - Ideas not yet tried: site counterfactual augmentation; graph neural networks with interventional
   training across sites.

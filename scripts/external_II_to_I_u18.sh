@@ -1,7 +1,7 @@
 #!/bin/bash
 # Reverse external test: train on ABIDE II, test on ABIDE I (under-18), same models as the I->II fusion.
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 PYTHONWARNINGS=ignore
-cd ~/adni3-rsfmri-validation; LOG=~/ext21.log
+cd ~/abide-rsfmri-asd; LOG=~/ext21.log
 A=~/miniconda3/envs/adni3val/bin/python; T=~/miniconda3/envs/brainjepa/bin/python
 D1=/data/datasets/vmiguel/abide_ts_v2; D2=/data/datasets/vmiguel/abide2_ts_v2
 F1=/data/datasets/vmiguel/abide_ts_difumo; F2=/data/datasets/vmiguel/abide2_ts_difumo
@@ -18,6 +18,7 @@ run() {
   done
 }
 {
+run $A -u scripts/run_experiment.py --abide-dir $D1 $D2 --atlas schaefer200tian32 --features tangent+confounds --model logreg --tag u18 --repeats 10
 JOBS=1 run $A -u scripts/run_experiment.py --abide-dir $D1 $D2 --atlas schaefer400tian32 --features tangent+confounds --model logreg --tag u18atl --repeats 3
 run $A -u scripts/run_experiment.py --abide-dir $F1 $F2 --atlas difumo256 --features tangent+confounds --model logreg --tag u18atl --repeats 3
 run $A -u scripts/run_experiment.py --abide-dir $D1 $D2 --atlas schaefer200tian32 --features rtangent+confounds --model logreg --tag u18rt --repeats 3
@@ -27,5 +28,5 @@ echo "### external II->I, paired vs S200 (0=S200 1=S400 2=DiFuMo 3=recentred 4=M
 $A scripts/compare_auc.py "${E}schaefer200tian32_${O}_tangent-confounds_logreg_bp_u18" "${E}schaefer400tian32_${O}_tangent-confounds_logreg_bp_u18atl" \
   "${E}difumo256_${O}_tangent-confounds_logreg_bp_u18atl" "${E}schaefer200tian32_${O}_rtangent-confounds_logreg_bp_u18rt" \
   "${E}schaefer200tian32_${O}_wbag_milattn_bp_u18milattn" --fuse 0+1+2 0+1+2+3 0+1+2+3+4 2>&1
-} >> $LOG 2>&1
+} > $LOG 2>&1
 echo "EXT21_DONE $(date -u +%H:%M)" >> $LOG
