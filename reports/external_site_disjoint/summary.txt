@@ -41,3 +41,18 @@ Summary (scripts/external_site_disjoint.sh; "new" = institution with no sessions
 - II->I: new sites (8, 238 sessions) 0.703 vs 0.661 (+0.042, p 0.005); shared sites 0.770 vs 0.768 (+0.002, p 0.84).
 - The fusion gain is significant on new sites in both directions and not on shared sites. Post-hoc subgroup
   analysis; sites also differ in age, size and repeated sessions, so differences are not only scanner effects.
+
+
+Institution check (ABIDE II page, http://fcon_1000.projects.nitrc.org/indi/abide/abide_II.html, read 11 Dec 2026):
+- KUL_3: "This site participated in ABIDE I" (KU Leuven); ABIDE I Leuven 1/2 and KUL_3 "should be considered
+  independent" (different criteria, design, protocol). u18 KUL_3 is all ASD (one class). Kept as shared.
+- TCD_1: "This site participated in ABIDE I ... can be merged with the TCD ABIDE I collection ... overlaps in
+  ... scan parameters". Shared: confirmed.
+- ONRC_2 (Olin, Hartford): participated in ABIDE I (OLIN); "different scanners with different scan parameters;
+  as such the two collections should be considered independent". Was counted as new.
+- ETHZ_1: "a new independent site", but controls recruited at Trinity College Dublin and, per the page,
+  scanned on the TCD 3T Philips Achieva. Was counted as new.
+Strict sensitivity (ONRC, ETHZ removed from new I->II; OLIN removed from new II->I), 4-way+MIL vs reference:
+  I->II new 386 sessions, 6 sites: 0.779 vs 0.757, diff +0.022, DeLong p 0.004 (lenient: 0.778 vs 0.754)
+  II->I new 215 sessions, 7 sites: 0.704 vs 0.661, diff +0.043, DeLong p 0.009 (lenient: 0.703 vs 0.661)
+Conclusion: institution matching confirmed; results unchanged under the strict definition.

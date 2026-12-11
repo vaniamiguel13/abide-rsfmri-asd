@@ -251,8 +251,9 @@ external test must be added to `scripts/holm_external.py` and reported as post h
 - Paper to-dos: report LSO both pooled and per-site mean for every model; report the full and the
   site-disjoint external tests (from `reports/holm_external/holm_external.csv`, with primary and all-test
   Holm columns; say the family was fixed in-session, not formally pre-registered); state that the
-  LSO-selected fusion transfers worse II->I; confirm the ABIDE I/II institution matching (Leuven = KUL,
-  Trinity = TCD) in the ABIDE II docs. Done: Holm set including the post hoc tests.
+  LSO-selected fusion transfers worse II->I; report the strict site-disjoint sensitivity. Done: Holm set
+  including the post hoc tests; institution matching checked (KUL/TCD confirmed; ONRC and ETHZ borderline, strict
+  definition gives the same result, `reports/external_site_disjoint/summary.txt`).
 - Infrastructure (scorpion): the NVIDIA kernel module (580.178.04) does not match the installed libraries
   (580.196.07) until the admin reboots; `~/nvidia-user/env.sh` puts matching user-space libs on
   LD_LIBRARY_PATH and selects GPU 1 (GPU 0 is used by others). Remove after the reboot. systemd-oomd kills
