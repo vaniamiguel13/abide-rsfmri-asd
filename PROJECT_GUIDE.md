@@ -229,8 +229,8 @@ Tests: `pytest -q` (adni3val env, no torch) and `python tests/run_mil_selfcheck.
   (`reports/subbands/summary.txt`); not in the fusion pool.
 - Shrunk re-centring (`rtangent<lam>`, `u18rs`): +0.01 per-site LSO, -0.008 CV, no external gain
   (`reports/rtangent_shrink/summary.txt`).
-- Running (11 Dec 2026): OAS partial correlation on S400+Tian32 (`pcorroas`, tag `u18pc`), second half of
-  `scripts/rtshrink_u18.sh`, log `~/rtshrink.log`.
+- OAS partial correlation on S400 (`pcorroas`, `u18pc`): below tangent on every protocol, no fusion gain
+  (`reports/pcorr_oas/summary.txt`). Queue empty; next step is freezing the fusion pool.
 - Paper to-dos from the review: report LSO both pooled and per-site mean (ridge 0.777 vs 0.784) for every model;
   report the full and the site-disjoint external tests; put the Holm set together including the new post-hoc
   tests; confirm the ABIDE I/II institution matching (Leuven = KUL, Trinity = TCD) in the ABIDE II docs.

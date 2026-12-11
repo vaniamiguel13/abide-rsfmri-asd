@@ -1,0 +1,12 @@
+OAS partial correlation (pcorroas, Fisher z) on Schaefer400+Tian32 + confounds, ridge, under 18.
+scripts/rtshrink_u18.sh (second half), tag u18pc, 11 Dec 2026. AUC; p = DeLong vs S200 reference.
+
+                         CV 5x10   LSO pooled / per-site   ext I->II          ext II->I
+S200 tangent (reference) 0.794     0.777 / 0.784           0.749              0.724
+S400 tangent             0.784     0.772 / 0.802           0.754 (p 0.53)     0.711 (p 0.19)
+S400 pcorroas            0.765     0.735 / 0.776           0.738 (p 0.35)     0.693 (p 0.015)
+ref + pcorroas                                             0.754 (p 0.28)     0.718 (p 0.33)
+ref + S400 + pcorroas    0.791     0.778 / 0.804           0.756 (p 0.22)     0.719 (p 0.40)
+
+Conclusion: partial correlation is weaker than tangent on every protocol and adds nothing in fusion
+(ref+S400 alone is already in the pool). Not added to the fusion pool.
