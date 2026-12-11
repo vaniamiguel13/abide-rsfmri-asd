@@ -220,11 +220,17 @@ Tests: `pytest -q` (adni3val env, no torch) and `python tests/run_mil_selfcheck.
 
 ## 9. History and open items
 
+**State on 11 Dec 2026 (handover):** nothing is running on scorpion. The experimental phase is closed:
+the fusion pool is frozen, the Holm table is done and the main model is decided (4-way+MIL, see below).
+Next work is writing the paper; new experiments should only answer reviewer-type questions, and any new
+external test must be added to `scripts/holm_external.py` and reported as post hoc.
+
 - The code was extracted from a multi-dataset repository (`adni3-rsfmri-validation`, ADNI3 + ABIDE); the
   package was renamed `adni3val` -> `abidefc`. Some `run_metadata.json` files and summaries still show the
   old repository path, and the C-PAC output folder on disk is named `pipeline_cpac-adni-...`.
 - Done (see section 5): MIL attention CV 5x10; reverse external test; site projection; site-disjoint external
-  test; BNT; Brain-JEPA; literature review; site weights; linear V-REx; sub-bands.
+  test; BNT; Brain-JEPA; literature review; site weights; linear V-REx; sub-bands; shrunk re-centring;
+  OAS partial correlation; frozen fusion selection; Holm table; age test.
 - Sub-band views (slow-4/slow-5, `u18sb`): below the full band on every protocol and no gain in fusion
   (`reports/subbands/summary.txt`); not in the fusion pool.
 - Shrunk re-centring (`rtangent<lam>`, `u18rs`): +0.01 per-site LSO, -0.008 CV, no external gain
@@ -239,9 +245,14 @@ Tests: `pytest -q` (adni3val env, no torch) and `python tests/run_mil_selfcheck.
   secondary analysis, reported with its weaker II->I transfer.
 - Age: AUC does not depend on age within sites (`scripts/age_auc_test.py`, `reports/age_auc/summary.txt`,
   within-site permutation of subject ages); a 13-15 y advantage is a post hoc trend only.
-- Paper to-dos from the review: report LSO both pooled and per-site mean (ridge 0.777 vs 0.784) for every model;
-  report the full and the site-disjoint external tests; put the Holm set together including the new post-hoc
-  tests; confirm the ABIDE I/II institution matching (Leuven = KUL, Trinity = TCD) in the ABIDE II docs.
+- Scan duration (descriptive, not committed as a script): all u18 scans are 5-10 min (median 6); >= 8 min
+  are almost all ABIDE I (UM_1/2, MAX_MUN, USM, STANFORD). AUC by duration follows site, not length
+  (longest scans, UM/USM, are among the hardest). A clean test would truncate every scan to 5 min.
+- Paper to-dos: report LSO both pooled and per-site mean for every model; report the full and the
+  site-disjoint external tests (from `reports/holm_external/holm_external.csv`, with primary and all-test
+  Holm columns; say the family was fixed in-session, not formally pre-registered); state that the
+  LSO-selected fusion transfers worse II->I; confirm the ABIDE I/II institution matching (Leuven = KUL,
+  Trinity = TCD) in the ABIDE II docs. Done: Holm set including the post hoc tests.
 - Infrastructure (scorpion): the NVIDIA kernel module (580.178.04) does not match the installed libraries
   (580.196.07) until the admin reboots; `~/nvidia-user/env.sh` puts matching user-space libs on
   LD_LIBRARY_PATH and selects GPU 1 (GPU 0 is used by others). Remove after the reboot. systemd-oomd kills
