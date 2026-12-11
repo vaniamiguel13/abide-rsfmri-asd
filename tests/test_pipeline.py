@@ -673,3 +673,29 @@ def test_fold_feature_cache_reuses_features(tmp_path, monkeypatch):
     assert len(list((tmp_path / "c").glob("*.npz"))) == 1
     _, p2 = _fold([a * 0 for a in arrs], *args)  # series ignored on a cache hit
     assert np.allclose(p1, p2)
+
+
+def test_rtangent_shrinkage_interpolates_between_global_and_site_mean():
+    import pandas as pd
+    from abidefc.features import SiteRecenteredTangent, make_features
+    rng = np.random.default_rng(0)
+    series = [rng.standard_normal((6, 80)) * (1 + 2 * (i >= 8)) for i in range(16)]
+    meta = pd.DataFrame({"scanner_manufacturer": ["A"] * 8 + ["B"] * 8})
+    plain = SiteRecenteredTangent().fit(series, meta)
+    tiny = SiteRecenteredTangent(lam=1e-9).fit(series, meta)
+    huge = SiteRecenteredTangent(lam=1e9).fit(series, meta)
+    for s in "AB":
+        assert np.allclose(tiny.means_[s], plain.means_[s], atol=1e-6)
+        assert np.allclose(huge.means_[s], huge.gsq_ @ huge.gsq_, atol=1e-6)
+    assert make_features("rtangent20").lam == 20 and make_features("rtangent").lam is None
+
+
+def test_pcorroas_matches_inverse_covariance():
+    from sklearn.covariance import OAS
+    from abidefc.features import make_features
+    rng = np.random.default_rng(1)
+    ts = rng.standard_normal((5, 200))
+    v = make_features("pcorroas").fit([ts], None).transform([ts], None)[0]
+    P = np.linalg.inv(OAS().fit(ts.T).covariance_)
+    pc = -P[0, 1] / np.sqrt(P[0, 0] * P[1, 1])
+    assert v.shape == (10,) and np.isclose(np.tanh(v[0]), pc, atol=1e-6)

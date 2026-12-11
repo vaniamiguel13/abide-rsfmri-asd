@@ -53,7 +53,8 @@ data/                   git-ignored; on scorpion a symlink to the per-session pr
 | token | meaning |
 |---|---|
 | `tangent` | tangent-space FC (nilearn `ConnectivityMeasure(kind="tangent")`, reference = training geometric mean; vectorised lower triangle) |
-| `rtangent` | tangent space re-centred per site (each site's own geometric mean; unseen sites use their own batch mean) |
+| `rtangent` | tangent space re-centred per site (each site's own geometric mean; unseen sites use their own batch mean); `rtangent<lam>` shrinks each site mean toward the global one, w = n/(n+lam) |
+| `pcorroas` | partial correlation from OAS covariances, Fisher z |
 | `fc` | correlation FC |
 | `confounds` | age, sex, site (one-hot), mean FD (Power) |
 | `tangentnode`, `tangentnet` | node strength / network-pair summaries of the tangent matrix |
@@ -88,7 +89,7 @@ The run id is `<UTC stamp>_abide_<cohorts>_[ext-<cohort>_]<atlas>_over18_asd_vs_
 Fusion scripts find runs by glob on this id (the latest matching run wins). Main tags: `u18` (reference),
 `u18atl` (other atlases), `u18rt` (re-centred), `u18milattn` / `u18milmean` / `u18milattn10` (MIL),
 `u18enet`, `u18svm`, `u18pl25` / `u18pl40` (pseudo-labels), `u18sp` (site projection), `u18sw` (site weights),
-`u18bnt*` (BNT, CV 5x2), `u18sb` (sub-bands), `u18logregvrex*` (linear V-REx), `u18r2` (reference on the same 2 CV repeats as smoke runs).
+`u18bnt*` (BNT, CV 5x2), `u18sb` (sub-bands), `u18logregvrex*` (linear V-REx), `u18rs` (shrunk re-centring), `u18pc` (OAS partial correlation), `u18r2` (reference on the same 2 CV repeats as smoke runs).
 
 ## 4. Validation protocol and decision rule
 
@@ -226,7 +227,10 @@ Tests: `pytest -q` (adni3val env, no torch) and `python tests/run_mil_selfcheck.
   test; BNT; Brain-JEPA; literature review; site weights; linear V-REx; sub-bands.
 - Sub-band views (slow-4/slow-5, `u18sb`): below the full band on every protocol and no gain in fusion
   (`reports/subbands/summary.txt`); not in the fusion pool.
-- Queued: OAS covariance / partial-correlation view for Schaefer400; shrinkage for the re-centred tangent.
+- Shrunk re-centring (`rtangent<lam>`, `u18rs`): +0.01 per-site LSO, -0.008 CV, no external gain
+  (`reports/rtangent_shrink/summary.txt`).
+- Running (11 Dec 2026): OAS partial correlation on S400+Tian32 (`pcorroas`, tag `u18pc`), second half of
+  `scripts/rtshrink_u18.sh`, log `~/rtshrink.log`.
 - Paper to-dos from the review: report LSO both pooled and per-site mean (ridge 0.777 vs 0.784) for every model;
   report the full and the site-disjoint external tests; put the Holm set together including the new post-hoc
   tests; confirm the ABIDE I/II institution matching (Leuven = KUL, Trinity = TCD) in the ABIDE II docs.

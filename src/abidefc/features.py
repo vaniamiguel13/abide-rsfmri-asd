@@ -196,6 +196,23 @@ class TangentFC:
 
 
 
+class PartialCorrOAS:
+    """Partial correlation from OAS-shrunk covariances (Chen et al. 2010 IEEE TSP), Fisher z of the
+    upper triangle. Per session, no fitted state, so no leakage across folds."""
+
+    name = "pcorroas"
+
+    def fit(self, series, meta):
+        return self
+
+    def transform(self, series, meta):
+        from nilearn.connectome import ConnectivityMeasure
+        from sklearn.covariance import OAS
+        cm = ConnectivityMeasure(cov_estimator=OAS(), kind="partial correlation", vectorize=True,
+                                 discard_diagonal=True)
+        return np.arctanh(np.clip(cm.fit_transform([ts.T for ts in series]), -0.999999, 0.999999))
+
+
 class TangentNodeStrength(TangentFC):
     """Region-level summary of the tangent matrix: per ROI, the mean and the mean absolute value of
     its tangent connections to all other ROIs (2 x n_rois features; interpretable region weights)."""
@@ -217,12 +234,22 @@ class SiteRecenteredTangent:
     site-wide distortion of connectivity is removed before the classifier. No labels are used.
     Sites in the training fold use their training mean; a site absent from it (leave-site-out,
     external) uses the mean of its own sessions in the batch being transformed (transductive,
-    unsupervised, like ComBat for unseen sites). Same covariance estimator as TangentFC."""
+    unsupervised, like ComBat for unseen sites). Same covariance estimator as TangentFC.
+    lam (token rtangent<lam>, e.g. rtangent20): shrink each site mean toward the geometric mean G of
+    all training covariances along the SPD geodesic, M = G^1/2 (G^-1/2 M_s G^-1/2)^w G^1/2 with
+    w = n_s / (n_s + lam), n_s = that site's sessions (training fold, or the batch for unseen sites)."""
 
     name = "rtangent"
 
-    def __init__(self, site_col="scanner_manufacturer"):
-        self.site_col = site_col
+    def __init__(self, site_col="scanner_manufacturer", lam=None):
+        self.site_col, self.lam = site_col, lam
+
+    def _shrink(self, M, n):
+        if not self.lam:
+            return M
+        w = n / (n + self.lam)
+        e, v = np.linalg.eigh(self.gisq_ @ M @ self.gisq_)
+        return self.gsq_ @ ((v * np.maximum(e, 1e-12) ** w) @ v.T) @ self.gsq_
 
     @staticmethod
     def _covs(series):
@@ -246,7 +273,10 @@ class SiteRecenteredTangent:
 
     def fit(self, series, meta):
         covs, sites = self._covs(series), meta[self.site_col].to_numpy()
-        self.means_ = {s: self._mean(covs[sites == s]) for s in set(sites)}
+        if self.lam:
+            w, v = np.linalg.eigh(self._mean(covs))
+            self.gsq_, self.gisq_ = (v * np.sqrt(w)) @ v.T, (v / np.sqrt(w)) @ v.T
+        self.means_ = {s: self._shrink(self._mean(covs[sites == s]), (sites == s).sum()) for s in set(sites)}
         return self
 
     def transform(self, series, meta):
@@ -255,7 +285,7 @@ class SiteRecenteredTangent:
         out = np.empty_like(covs)
         for s in set(sites):
             rows = sites == s
-            M = self.means_[s] if s in self.means_ else self._mean(covs[rows])
+            M = self.means_[s] if s in self.means_ else self._shrink(self._mean(covs[rows]), rows.sum())
             out[rows] = self._log_at(covs[rows], M)
         return sym_matrix_to_vec(out, discard_diagonal=True)
 
@@ -1007,12 +1037,14 @@ def make_features(spec: str, tr: float = 3.0, seed: int = 0):
             parts.append(VentricleROI(make_features(rest, tr=tr, seed=seed), thr=int(pct or 50) / 100))
         elif tok == "tangent":
             parts.append(TangentFC())
+        elif tok == "pcorroas":
+            parts.append(PartialCorrOAS())
         elif tok == "tangentnode":
             parts.append(TangentNodeStrength())
         elif tok == "wbag":
             parts.append(WindowTangentBags(seed=seed))
-        elif tok == "rtangent":
-            parts.append(SiteRecenteredTangent())
+        elif re.fullmatch(r"rtangent\d*", tok):
+            parts.append(SiteRecenteredTangent(lam=int(tok[8:]) if tok[8:] else None))
         elif tok == "tangentnet":
             parts.append(TangentNetwork())
         elif tok == "fiq":

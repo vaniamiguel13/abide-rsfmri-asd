@@ -1,0 +1,17 @@
+Shrunk site re-centring (rtangent<lam>), S200+Tian32 + confounds, ridge, under 18. scripts/rtshrink_u18.sh,
+tag u18rs, 11 Dec 2026. Site mean pulled toward the global training geometric mean along the SPD geodesic,
+w = n_site / (n_site + lam). lam* chosen by per-site LSO only (before the external tests). AUC.
+
+                   CV 5x10   LSO pooled / per-site   ext I->II          ext II->I
+reference tangent  0.794     0.777 / 0.784           0.749              0.724
+rtangent (no shr)  0.789     0.773 / 0.795           0.739 (p 0.32)     0.760 (p 0.013)
+rtangent20         0.781     0.775 / 0.804           -                  -
+rtangent10 (lam*)  0.780     0.774 / 0.805           0.733 (p 0.044)    0.754 (p 0.010)
+rtangent30         0.782     0.776 / 0.797           -                  -
+ref + rtangent                                       0.751              0.749 (p <0.001)
+ref + rtangent10                                     0.748              0.743 (p <0.001)
+p = DeLong vs reference tangent.
+
+Conclusion: shrinkage raises per-site LSO by ~0.01 but lowers CV by ~0.008, leaves pooled LSO unchanged and
+does not fix the I->II drop (0.733 vs 0.739 unshrunk); II->I gain is kept but slightly smaller. No improvement
+over plain rtangent; rtangent stays in the fusion pool as is.
