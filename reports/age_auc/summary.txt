@@ -1,0 +1,49 @@
+  age 5.22-18.00, n >= 18: 20
+### CV 5x10: 1414 sessions, 1258 subjects, 33 sites
+  bin     n   %ASD  meanFD  sites
+  <9      240    47  0.222   16
+  9-11    366    34  0.204   19
+  11-13   347    42  0.212   23
+  13-15   241    48  0.193   22
+  15-18   220    53  0.169   27
+  reference  AUC by bin 0.783 0.793 0.765 0.848 0.772
+             H (SD of bin AUCs) 0.030 p 0.3635 | D (13-15 vs rest, post hoc) +0.066 p 0.0354 | Q (score x age, age^2; 2 df) 0.27 p 0.8894
+  4-way+MIL  AUC by bin 0.787 0.806 0.764 0.848 0.807
+             H (SD of bin AUCs) 0.028 p 0.4043 | D (13-15 vs rest, post hoc) +0.054 p 0.0928 | Q (score x age, age^2; 2 df) 1.42 p 0.5951
+  age 5.22-18.00, n >= 18: 13
+### LSO: 1402 sessions, 1246 subjects, 28 sites
+  bin     n   %ASD  meanFD  sites
+  <9      237    46  0.224   15
+  9-11    366    34  0.204   19
+  11-13   347    42  0.212   23
+  13-15   241    48  0.193   22
+  15-18   211    52  0.172   23
+  reference  AUC by bin 0.766 0.765 0.764 0.833 0.763
+             H (SD of bin AUCs) 0.028 p 0.3149 | D (13-15 vs rest, post hoc) +0.068 p 0.0346 | Q (score x age, age^2; 2 df) 2.28 p 0.5069
+  4-way+MIL  AUC by bin 0.777 0.790 0.758 0.841 0.811
+             H (SD of bin AUCs) 0.029 p 0.2511 | D (13-15 vs rest, post hoc) +0.058 p 0.0640 | Q (score x age, age^2; 2 df) 2.61 p 0.4637
+  age 5.22-18.00, n >= 18: 13
+### ext I->II: 788 sessions, 632 subjects, 16 sites
+  bin     n   %ASD  meanFD  sites
+  <9      172    45  0.237    8
+  9-11    253    29  0.200    8
+  11-13   199    37  0.205    9
+  13-15    97    56  0.205    9
+  15-18    67    63  0.189   12
+  reference  AUC by bin 0.728 0.745 0.740 0.829 0.741
+             H (SD of bin AUCs) 0.036 p 0.7606 | D (13-15 vs rest, post hoc) +0.092 p 0.1236 | Q (score x age, age^2; 2 df) 6.53 p 0.1828
+  4-way+MIL  AUC by bin 0.743 0.770 0.750 0.855 0.769
+             H (SD of bin AUCs) 0.040 p 0.6677 | D (13-15 vs rest, post hoc) +0.100 p 0.0878 | Q (score x age, age^2; 2 df) 6.61 p 0.2416
+  age 6.47-18.00, n >= 18: 7
+### ext II->I: 626 sessions, 626 subjects, 17 sites
+  bin     n   %ASD  meanFD  sites
+  <9       68    50  0.185    8
+  9-11    113    46  0.213   11
+  11-13   148    50  0.221   14
+  13-15   144    42  0.185   13
+  15-18   153    49  0.160   15
+  reference  AUC by bin 0.756 0.694 0.701 0.761 0.720
+             H (SD of bin AUCs) 0.028 p 0.8188 | D (13-15 vs rest, post hoc) +0.049 p 0.3035 | Q (score x age, age^2; 2 df) 1.58 p 0.6301
+  4-way+MIL  AUC by bin 0.726 0.704 0.713 0.785 0.754
+             H (SD of bin AUCs) 0.030 p 0.6839 | D (13-15 vs rest, post hoc) +0.060 p 0.1850 | Q (score x age, age^2; 2 df) 0.23 p 0.9166
+AGEDONE

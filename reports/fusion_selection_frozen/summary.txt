@@ -1,0 +1,22 @@
+Frozen fusion pool (11 Dec 2026): 24 models = the 18 of reports/fusion_selection + siteproj, logregsw, slow-4,
+slow-5, rtangent10, S400 pcorroas. Rule unchanged: highest per-site LSO (3 decimals), ties by CV; external
+read only afterwards. Files u18_{prob,rank,zlogit}.txt; select_fusion.py now builds subsets per batch
+(output identical to the old version on the 18-model pool).
+
+combine  winner                                                                LSO    CV     ext I->II
+prob *   DiFuMo + rtangent + MIL-mean + BASC122 + enet + node + siteproj + rt10  0.824  0.809  0.766 (p 0.0036)
+rank     S400 + rtangent + MIL-attn + enet + siteproj                            0.821  0.810  0.763 (p 0.013)
+zlogit   same as rank                                                            0.822  0.811  0.765 (p 0.006)
+4-way+MIL (pre-specified)                                                        0.815  0.803  0.767
+Top-10 subsets in every mode: external I->II 0.760-0.768. * prob is the primary mode (as before).
+
+Holm table (reports/holm_external/holm_external.csv, scripts/holm_external.py), DeLong vs S200 reference:
+                              I->II                       II->I
+selected fusion (prob)        0.766, p 0.0036, Holm 0.011   0.732, p 0.23,  Holm 0.23
+4-way+MIL (pre-specified)     0.767, p 0.0009, Holm 0.004   0.739, p 0.054, Holm 0.11
+(Holm within the 4 primary tests; over all 35 tests the I->II 4-way+MIL stays < 0.05.)
+Site-disjoint: selected I->II 0.782 vs 0.754 (p 0.0015); 4-way+MIL II->I 0.703 vs 0.661 (p 0.0054).
+
+Conclusion: both fusions beat the reference on ABIDE I->II after Holm; neither does on II->I. The selected
+fusion transfers worse in reverse than the pre-specified 4-way+MIL, because the members the LSO rule adds
+(elastic net 0.677, BASC122 0.676, node strength 0.609 on II->I) are weak when trained on ABIDE II.

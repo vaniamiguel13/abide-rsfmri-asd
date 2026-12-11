@@ -1,0 +1,39 @@
+### Holm table
+35 tests (4 primary); DeLong vs reference S200 tangent ridge; Holm within primary and over all
+direction                       subset                     model    auc  ref_auc    diff      p  primary  p_holm_all  p_holm_primary
+    I->II               all test sites 4-way+MIL (pre-specified) 0.7668   0.7487  0.0181 0.0009     True      0.0301          0.0038
+    I->II               all test sites    selected fusion (prob) 0.7661   0.7487  0.0174 0.0036     True      0.0977          0.0109
+    II->I               all test sites 4-way+MIL (pre-specified) 0.7392   0.7237  0.0155 0.0535     True      0.9097          0.1070
+    II->I               all test sites    selected fusion (prob) 0.7323   0.7237  0.0086 0.2312     True      1.0000          0.2312
+    I->II               all test sites             node strength 0.6477   0.7487 -0.1010 0.0000    False      0.0000             NaN
+    I->II site-disjoint (392 sessions)    selected fusion (prob) 0.7815   0.7538  0.0277 0.0015    False      0.0480             NaN
+    I->II               all test sites                    slow-5 0.7100   0.7487 -0.0387 0.0017    False      0.0509             NaN
+    I->II site-disjoint (392 sessions) 4-way+MIL (pre-specified) 0.7776   0.7538  0.0239 0.0022    False      0.0646             NaN
+    I->II               all test sites               elastic net 0.7075   0.7487 -0.0412 0.0038    False      0.0997             NaN
+    I->II               all test sites           BASC122 tangent 0.7218   0.7487 -0.0269 0.0345    False      0.6904             NaN
+    I->II               all test sites  re-centred, shrunk lam10 0.7334   0.7487 -0.0153 0.0443    False      0.8413             NaN
+    I->II               all test sites             MIL attention 0.7213   0.7487 -0.0274 0.0820    False      1.0000             NaN
+    I->II               all test sites                  MIL mean 0.7222   0.7487 -0.0265 0.0891    False      1.0000             NaN
+    I->II               all test sites                    slow-4 0.7381   0.7487 -0.0106 0.0965    False      1.0000             NaN
+    I->II               all test sites        re-centred tangent 0.7391   0.7487 -0.0096 0.3155    False      1.0000             NaN
+    I->II               all test sites     S400 OAS partial corr 0.7383   0.7487 -0.0104 0.3475    False      1.0000             NaN
+    I->II               all test sites              S400 tangent 0.7539   0.7487  0.0052 0.5326    False      1.0000             NaN
+    I->II               all test sites            DiFuMo tangent 0.7418   0.7487 -0.0069 0.6037    False      1.0000             NaN
+    I->II               all test sites          site weights 1/n 0.7480   0.7487 -0.0007 0.7864    False      1.0000             NaN
+    I->II               all test sites           site projection 0.7491   0.7487  0.0004 0.8057    False      1.0000             NaN
+    II->I               all test sites             node strength 0.6093   0.7237 -0.1144 0.0000    False      0.0000             NaN
+    II->I               all test sites               elastic net 0.6769   0.7237 -0.0469 0.0007    False      0.0225             NaN
+    II->I               all test sites           BASC122 tangent 0.6756   0.7237 -0.0481 0.0024    False      0.0672             NaN
+    II->I site-disjoint (238 sessions) 4-way+MIL (pre-specified) 0.7026   0.6607  0.0419 0.0054    False      0.1340             NaN
+    II->I               all test sites            DiFuMo tangent 0.6845   0.7237 -0.0392 0.0079    False      0.1903             NaN
+    II->I               all test sites  re-centred, shrunk lam10 0.7541   0.7237  0.0304 0.0104    False      0.2382             NaN
+    II->I               all test sites        re-centred tangent 0.7600   0.7237  0.0363 0.0126    False      0.2781             NaN
+    II->I               all test sites     S400 OAS partial corr 0.6934   0.7237 -0.0303 0.0146    False      0.3060             NaN
+    II->I               all test sites                    slow-5 0.6966   0.7237 -0.0271 0.0455    False      0.8413             NaN
+    II->I site-disjoint (238 sessions)    selected fusion (prob) 0.6809   0.6607  0.0201 0.1038    False      1.0000             NaN
+    II->I               all test sites              S400 tangent 0.7108   0.7237 -0.0130 0.1944    False      1.0000             NaN
+    II->I               all test sites                    slow-4 0.7186   0.7237 -0.0051 0.4261    False      1.0000             NaN
+    II->I               all test sites             MIL attention 0.7151   0.7237 -0.0087 0.6329    False      1.0000             NaN
+    II->I               all test sites                  MIL mean 0.7176   0.7237 -0.0061 0.7281    False      1.0000             NaN
+    II->I               all test sites           site projection 0.7229   0.7237 -0.0009 0.8269    False      1.0000             NaN
+EXT21SEL_DONE 22:34

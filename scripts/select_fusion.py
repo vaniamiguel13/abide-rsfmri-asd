@@ -97,20 +97,26 @@ def main():
     Pcv, Plso, Pext = scale(Pcv, a.combine), scale(Plso, a.combine, site), scale(Pext, a.combine)
 
     M = len(names)
-    masks = np.array([[(k >> i) & 1 for i in range(M)] for k in range(1, 2 ** M)], float)  # all subsets
-    W = masks / masks.sum(1, keepdims=True)
-    res_cv, res_lso, res_ext = [], [], []
-    for B in np.array_split(np.arange(len(W)), max(1, len(W) // 4096)):
-        res_cv.append(aucs(ycv, Pcv @ W[B].T))
-        res_lso.append(np.mean([aucs(ylso[site == s], Plso[site == s] @ W[B].T) for s in sites], axis=0))
-        res_ext.append(aucs(yext, Pext @ W[B].T))
-    cvA, lsoA, extA = (np.concatenate(r) for r in (res_cv, res_lso, res_ext))
+    N = 2 ** M - 1  # subset index k is the bit mask k + 1
+    bits = 1 << np.arange(M)
+
+    def weights(ks):  # equal weights over the members of each subset; built per batch to keep memory flat
+        m = ((np.asarray(ks)[:, None] + 1) & bits > 0).astype(float)
+        return m / m.sum(1, keepdims=True)
+
+    cvA, lsoA, extA = np.empty(N), np.empty(N), np.empty(N)
+    for s0 in range(0, N, 4096):
+        B = np.arange(s0, min(s0 + 4096, N))
+        WB = weights(B).T
+        cvA[B] = aucs(ycv, Pcv @ WB)
+        lsoA[B] = np.mean([aucs(ylso[site == s], Plso[site == s] @ WB) for s in sites], axis=0)
+        extA[B] = aucs(yext, Pext @ WB)
     # self-check of the vectorised AUC against sklearn on the full ensemble
-    assert abs(cvA[-1] - roc_auc_score(ycv, np.round(Pcv @ W[-1], 10))) < 1e-9
+    assert abs(cvA[-1] - roc_auc_score(ycv, np.round(Pcv @ weights([N - 1])[0], 10))) < 1e-9
 
     order = np.lexsort((-cvA, -np.round(lsoA, 3)))  # primary: LSO (3 decimals), then CV
-    label = lambda k: " + ".join(n for n, on in zip(names, masks[k]) if on)  # noqa: E731
-    print(f"combine={a.combine}; {M} models, {len(W)} candidate subsets; CV {len(ycv)} / LSO {len(ylso)} ({len(sites)} sites) / "
+    label = lambda k: " + ".join(n for i, n in enumerate(names) if (k + 1) >> i & 1)  # noqa: E731
+    print(f"combine={a.combine}; {M} models, {N} candidate subsets; CV {len(ycv)} / LSO {len(ylso)} ({len(sites)} sites) / "
           f"external {len(yext)} sessions")
     print(f"{'rank':>4} {'LSO':>6} {'CV':>6} {'ext':>6}  models")
     for i, k in enumerate(order[:a.top], 1):
@@ -125,7 +131,7 @@ def main():
     print(f"external AUC over the top {a.top}: median {np.median(extA[top]):.3f}, "
           f"range {extA[top].min():.3f}-{extA[top].max():.3f}; over all subsets median {np.median(extA):.3f}")
     win = order[0]
-    d, p = delong(yext, Pext @ W[win], Pext[:, 0])
+    d, p = delong(yext, Pext @ weights([win])[0], Pext[:, 0])
     print(f"WINNER {label(win)}\n  external AUC {extA[win]:.3f} vs reference {extA[0]:.3f}: "
           f"diff {d:+.3f}, DeLong p {p:.4f}")
 

@@ -230,7 +230,12 @@ Tests: `pytest -q` (adni3val env, no torch) and `python tests/run_mil_selfcheck.
 - Shrunk re-centring (`rtangent<lam>`, `u18rs`): +0.01 per-site LSO, -0.008 CV, no external gain
   (`reports/rtangent_shrink/summary.txt`).
 - OAS partial correlation on S400 (`pcorroas`, `u18pc`): below tangent on every protocol, no fusion gain
-  (`reports/pcorr_oas/summary.txt`). Queue empty; next step is freezing the fusion pool.
+  (`reports/pcorr_oas/summary.txt`).
+- Fusion pool FROZEN (24 models) and Holm table done: `reports/fusion_selection_frozen/summary.txt`,
+  `reports/holm_external/`. Selected (prob) LSO 0.824 / CV 0.809 / I->II 0.766 (Holm 0.011) / II->I 0.732
+  (n.s.); pre-specified 4-way+MIL I->II 0.767 (Holm 0.004) / II->I 0.739 (Holm 0.11).
+- Age: AUC does not depend on age within sites (`scripts/age_auc_test.py`, `reports/age_auc/summary.txt`,
+  within-site permutation of subject ages); a 13-15 y advantage is a post hoc trend only.
 - Paper to-dos from the review: report LSO both pooled and per-site mean (ridge 0.777 vs 0.784) for every model;
   report the full and the site-disjoint external tests; put the Holm set together including the new post-hoc
   tests; confirm the ABIDE I/II institution matching (Leuven = KUL, Trinity = TCD) in the ABIDE II docs.
