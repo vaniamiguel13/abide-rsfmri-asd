@@ -234,6 +234,9 @@ Tests: `pytest -q` (adni3val env, no torch) and `python tests/run_mil_selfcheck.
 - Fusion pool FROZEN (24 models) and Holm table done: `reports/fusion_selection_frozen/summary.txt`,
   `reports/holm_external/`. Selected (prob) LSO 0.824 / CV 0.809 / I->II 0.766 (Holm 0.011) / II->I 0.732
   (n.s.); pre-specified 4-way+MIL I->II 0.767 (Holm 0.004) / II->I 0.739 (Holm 0.11).
+- DECISION (11 Dec 2026, user): the paper's main model is the pre-specified 4-way+MIL fusion (S200 + S400 +
+  DiFuMo + re-centred tangent + MIL attention, equal-weight mean probability). The LSO-selected fusion is a
+  secondary analysis, reported with its weaker II->I transfer.
 - Age: AUC does not depend on age within sites (`scripts/age_auc_test.py`, `reports/age_auc/summary.txt`,
   within-site permutation of subject ages); a 13-15 y advantage is a post hoc trend only.
 - Paper to-dos from the review: report LSO both pooled and per-site mean (ridge 0.777 vs 0.784) for every model;
