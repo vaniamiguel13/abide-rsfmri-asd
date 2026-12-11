@@ -223,10 +223,9 @@ Tests: `pytest -q` (adni3val env, no torch) and `python tests/run_mil_selfcheck.
   package was renamed `adni3val` -> `abidefc`. Some `run_metadata.json` files and summaries still show the
   old repository path, and the C-PAC output folder on disk is named `pipeline_cpac-adni-...`.
 - Done (see section 5): MIL attention CV 5x10; reverse external test; site projection; site-disjoint external
-  test; BNT; Brain-JEPA; literature review.
-- Running on scorpion (10 Dec 2026): sub-band views `tangent_s4+confounds` / `tangent_s5+confounds`
-  (`scripts/subbands_u18.sh`, log `~/subbands.log`, CV 5x10 + LSO + both external directions). A view enters
-  `select_fusion_u18.sh` only via LSO/CV; the external test is evaluated afterwards.
+  test; BNT; Brain-JEPA; literature review; site weights; linear V-REx; sub-bands.
+- Sub-band views (slow-4/slow-5, `u18sb`): below the full band on every protocol and no gain in fusion
+  (`reports/subbands/summary.txt`); not in the fusion pool.
 - Queued: OAS covariance / partial-correlation view for Schaefer400; shrinkage for the re-centred tangent.
 - Paper to-dos from the review: report LSO both pooled and per-site mean (ridge 0.777 vs 0.784) for every model;
   report the full and the site-disjoint external tests; put the Holm set together including the new post-hoc

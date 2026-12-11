@@ -1,0 +1,31 @@
+{
+  "run_date": "2026-12-11T02:17:18.337103+00:00",
+  "command": "scripts/run_experiment.py --dataset abide --abide-dir /data/datasets/vmiguel/abide_ts_v2 /data/datasets/vmiguel/abide2_ts_v2 --abide-participants /home/vmiguel/Desktop/ABIDE/participants.tsv /data/datasets/vmiguel/ABIDE2/participants_merged.tsv --cohorts ABIDE-I ABIDE-II --atlas schaefer200tian32 --exclude-sessions /data/datasets/vmiguel/regqc_lists/over18.txt --task asd_vs_tdc --model logreg --tag u18sb --threads-per-job 3 --jobs 3 --features tangent_s5+confounds --repeats 10 --external-test ABIDE-II",
+  "repo_commit": "21e302345fdb043f0608556d66ba24cfe06f0732",
+  "repo_dirty": true,
+  "host": "scorpion",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.15.3",
+  "scikit_learn": "1.9.1",
+  "run_id": "20261211T020006Z_abide_ABIDE-I+ABIDE-II_ext-ABIDE-II_schaefer200tian32_over18_asd_vs_tdc_tangent_s5-confounds_logreg_bp_u18sb",
+  "data_package": "abide_cpac_wm_schaefer200tian32_ABIDE-I+ABIDE-II",
+  "ts_variant": "bp",
+  "task": "asd_vs_tdc",
+  "features": "tangent_s5+confounds",
+  "model": "logreg",
+  "atlas": "schaefer200tian32",
+  "gsr": false,
+  "cv": {
+    "splitter": "StratifiedGroupKFold by subject",
+    "splits": 5,
+    "repeats": 10,
+    "seed": 0,
+    "cohorts": [
+      "ABIDE-I",
+      "ABIDE-II"
+    ],
+    "external_test": "ABIDE-II"
+  },
+  "exclude_motion_sensitivity": false
+}
