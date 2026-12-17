@@ -1,0 +1,13 @@
+Learned per-session weights (logreglw; after Barata et al., LOW, Pattern Recognit 2021, doi
+10.1016/j.patcog.2020.107585), S200+Tian32 tangent+confounds, under 18. scripts/lw_u18.sh, tag u18lw. Post hoc.
+Weights: out-of-site probability of the true class inside the training data (GroupKFold over sites, 5 folds x 2),
+w = max(0.2, 2p) when p < 0.5; thresholds fixed in advance.
+
+                              CV 5x10   LSO pooled / per-site   ext I->II          ext II->I
+reference ridge               0.794     0.777 / 0.784           0.749              0.724
+learned weights               0.793     0.779 / 0.788           0.747 (p 0.31)     0.726 (p 0.35)
+4-way+MIL                                                       0.767 (p 0.001)    0.739 (p 0.054)
+4-way+MIL, lw instead of ref                                    0.766 (p 0.002)    0.740 (p 0.044)
+
+Conclusion: no gain on any protocol (all differences <= 0.004). Down-weighting sessions that unseen sites
+misclassify does not help: errors are not driven by a small set of noisy or atypical sessions.

@@ -245,6 +245,12 @@ external test must be added to `scripts/holm_external.py` and reported as post h
   secondary analysis, reported with its weaker II->I transfer.
 - Age: AUC does not depend on age within sites (`scripts/age_auc_test.py`, `reports/age_auc/summary.txt`,
   within-site permutation of subject ages); a 13-15 y advantage is a post hoc trend only.
+- Learning curve (`reports/learning_curve_u18/summary.txt`): CV AUC flat from ~750 to ~1000 under-18 subjects;
+  adding the 437 adult sessions to training hurts slightly. More same-kind data is not the lever.
+- Learned per-session weights (`logreglw`, `u18lw`, after Barata et al. 2021): no gain on any protocol
+  (`reports/learned_weights/summary.txt`).
+- Running (17 Dec 2026): site-shortcut diagnostic (`scripts/site_bias.py`, after Bissoto, Barata et al. 2024),
+  output `reports/site_bias/summary.txt`.
 - Scan duration (descriptive, not committed as a script): all u18 scans are 5-10 min (median 6); >= 8 min
   are almost all ABIDE I (UM_1/2, MAX_MUN, USM, STANFORD). AUC by duration follows site, not length
   (longest scans, UM/USM, are among the hardest). A clean test would truncate every scan to 5 min.

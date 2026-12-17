@@ -1,0 +1,13 @@
+Learning curve of the reference (S200+Tian32 tangent+confounds, ridge), evaluated on the 1414 under-18 sessions,
+subject-grouped CV 5x3 (mean AUC over repeats; single-repeat AUCs, so below the 0.794 of the 10-repeat pooled
+reference). scripts/learning_curve.py, scripts/learning_curve_u18.sh, tag u18lc, 17 Dec 2026.
+
+fraction  u18 train subjects  (a) u18 only      (b) u18 + 437 adult sessions (always in training)
+0.25      ~251                0.694 +- 0.007    0.714 +- 0.007
+0.50      ~503                0.754 +- 0.017    0.737 +- 0.009
+0.75      ~755                0.782 +- 0.008    0.764 +- 0.002
+1.00      ~1006               0.777 +- 0.010    0.771 +- 0.006
+
+Conclusion: (a) AUC rises steeply up to ~750 subjects and is flat from 75% to 100%: more under-18 data of the
+same kind should add little. (b) Adults help only when under-18 data are scarce (25%) and slightly hurt from
+50% on: adult ABIDE data are a different population for this task, not a lever. CV only (no LSO/external).

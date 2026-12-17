@@ -368,6 +368,8 @@ def make_model(name: str, seed: int):
         return MILClassifier(pool=name[3:], seed=seed)
     if name in ("bnt", "bntvrex"):
         return BNTClassifier(beta=10.0 if name == "bntvrex" else 0.0, seed=seed)
+    if name == "logreglw":
+        return LogRegLW(seed=seed)
     if name.startswith("logregvrex"):  # logregvrex1 / logregvrex10 / logregvrex100: beta in the name
         return LogRegVREx(beta=float(name[len("logregvrex"):]), seed=seed)
     if name in ("bnt2", "bnt2vrex"):
@@ -720,6 +722,51 @@ class LogRegVREx(ClassifierMixin, BaseEstimator):
         return self.classes_[(self.decision_function(X) > 0).astype(int)]
 
 
+class LogRegLW(ClassifierMixin, BaseEstimator):
+    """Ridge logistic regression with learned per-session weights (after Barata et al.'s learned sample
+    weights, LOW, Pattern Recognit 2021, doi 10.1016/j.patcog.2020.107585, adapted to a linear model).
+    C is chosen exactly as for the ridge reference. Then, inside the TRAINING data only, out-of-site
+    predictions are made with that C (GroupKFold over sites, n_splits folds, n_rep shuffles of the site
+    assignment); a session whose true class gets an average out-of-site probability p < 0.5 is down-weighted
+    to max(w_min, 2p) (consistently misclassified on unseen sites: likely label noise or atypical session).
+    The final model is refit on all training sessions with these weights. Thresholds are fixed, not tuned."""
+
+    def __init__(self, n_splits=5, n_rep=2, w_min=0.2, seed=0):
+        self.n_splits, self.n_rep, self.w_min, self.seed = n_splits, n_rep, w_min, seed
+
+    def fit(self, X, y, groups=None, sites=None):
+        from sklearn.base import clone
+        from sklearn.model_selection import GroupKFold
+        y = np.asarray(y)
+        self.classes_ = np.unique(y)
+        gs = make_model("logreg", self.seed).fit(X, y, groups=groups)
+        base = gs.best_estimator_
+        site = np.zeros(len(y)) if sites is None else np.asarray(sites)
+        us = np.unique(site)
+        pt = np.zeros(len(y))
+        rng = np.random.default_rng(self.seed)
+        for _ in range(self.n_rep):
+            code = dict(zip(us, rng.permutation(len(us))))  # shuffles which sites share a fold
+            g = np.array([code[s] for s in site])
+            for tr, te in GroupKFold(n_splits=min(self.n_splits, len(us))).split(X, y, g):
+                m = clone(base).fit(X[tr], y[tr])
+                pt[te] += m.predict_proba(X[te])[np.arange(len(te)), np.searchsorted(m.classes_, y[te])]
+        pt /= self.n_rep
+        self.p_true_ = pt
+        self.weights_ = np.clip(2 * pt, self.w_min, 1.0)
+        self.model_ = clone(base).fit(X, y, logisticregression__sample_weight=self.weights_ / self.weights_.mean())
+        return self
+
+    def predict_proba(self, X):
+        return self.model_.predict_proba(X)
+
+    def decision_function(self, X):
+        return self.model_.decision_function(X)
+
+    def predict(self, X):
+        return self.model_.predict(X)
+
+
 def site_weights(site):
     """1/n per site, scaled to mean 1, so every site counts equally in the loss (logregsw)."""
     _, inv, n = np.unique(site, return_inverse=True, return_counts=True)
@@ -728,7 +775,7 @@ def site_weights(site):
 
 
 def _fit(model, X, y, groups, **fit_params):
-    if isinstance(model, (GridSearchCV, LogRegVREx)):  # these run an inner CV grouped by subject
+    if isinstance(model, (GridSearchCV, LogRegVREx, LogRegLW)):  # these run an inner CV grouped by subject
         return model.fit(X, y, groups=groups, **fit_params)
     return model.fit(X, y, **fit_params)
 
@@ -787,7 +834,7 @@ def _fold(series, meta, y, groups, train, test, feature_spec, model_name, seed, 
                         else groups[train])
         site_tr = meta["scanner_manufacturer"].to_numpy()[train]
         fp = ({"logisticregression__sample_weight": site_weights(site_tr)} if model_name == "logregsw"
-              else {"sites": site_tr} if model_name.startswith(("bnt", "logregvrex")) else {})
+              else {"sites": site_tr} if model_name.startswith(("bnt", "logregvrex", "logreglw")) else {})
         model = _fit(make_model(model_name, seed), X_tr, y[train], inner_groups, **fp)
         return test, model.predict_proba(X_te)
 

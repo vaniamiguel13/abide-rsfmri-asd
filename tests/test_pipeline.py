@@ -699,3 +699,18 @@ def test_pcorroas_matches_inverse_covariance():
     P = np.linalg.inv(OAS().fit(ts.T).covariance_)
     pc = -P[0, 1] / np.sqrt(P[0, 0] * P[1, 1])
     assert v.shape == (10,) and np.isclose(np.tanh(v[0]), pc, atol=1e-6)
+
+
+def test_logreglw_downweights_flipped_labels():
+    from abidefc.evaluation import make_model
+    rng = np.random.default_rng(0)
+    n, p = 240, 20
+    X = rng.standard_normal((n, p))
+    y = (X[:, 0] + 0.3 * rng.standard_normal(n) > 0).astype(int)
+    flip = rng.choice(n, 24, replace=False)
+    y[flip] = 1 - y[flip]
+    sites = np.repeat(np.arange(8), n // 8)
+    m = make_model("logreglw", 0).fit(X, y, groups=np.arange(n), sites=sites)
+    clean = np.setdiff1d(np.arange(n), flip)
+    assert m.weights_[flip].mean() < m.weights_[clean].mean() - 0.3
+    assert m.predict_proba(X).shape == (n, 2) and m.weights_.min() >= 0.2

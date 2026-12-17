@@ -1,0 +1,32 @@
+{
+  "task": "asd_vs_tdc",
+  "features": "tangent+confounds",
+  "evaluated_sessions": 1414,
+  "extra_train_sessions": 0,
+  "curve": [
+    {
+      "fraction": 0.25,
+      "train_subjects_mean": 251.4,
+      "auc_mean": 0.6942023945820598,
+      "auc_sd": 0.007048782805483235
+    },
+    {
+      "fraction": 0.5,
+      "train_subjects_mean": 503.4,
+      "auc_mean": 0.7539483218742354,
+      "auc_sd": 0.01656711948806102
+    },
+    {
+      "fraction": 0.75,
+      "train_subjects_mean": 755.0,
+      "auc_mean": 0.7818866942281529,
+      "auc_sd": 0.008415494179006926
+    },
+    {
+      "fraction": 1.0,
+      "train_subjects_mean": 1006.4,
+      "auc_mean": 0.7774494711733019,
+      "auc_sd": 0.009917798775198198
+    }
+  ]
+}
