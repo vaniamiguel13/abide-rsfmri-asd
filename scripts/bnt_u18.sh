@@ -1,13 +1,13 @@
 #!/bin/bash
 # Prototype: light Brain Network Transformer on the S200+Tian32 tangent matrix (+ confounds), on GPU 1
-# (user-space driver libs, see ~/nvidia-user/env.sh). Four models, smoke protocol CV 5x2 + leave-site-out:
+# (GPU 1). Four models, smoke protocol CV 5x2 + leave-site-out:
 #   bnt       flattened node readout, full batch, site-balanced ERM
 #   bntvrex   same + V-REx across sites (beta 10)
 #   bnt2      gated-attention readout, site-balanced minibatches, DropEdge 0.1
 #   bnt2vrex  same + V-REx (beta 10)
 # The tangent features of each fold are computed once (by the first model) and cached for the others.
 # Compared with the ridge reference on the same 2 CV repeats (u18r2) and the same 28 LSO folds (u18).
-source ~/nvidia-user/env.sh
+export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-1}  # GPU 0 is used by others
 export OMP_NUM_THREADS=3 MKL_NUM_THREADS=3 OPENBLAS_NUM_THREADS=3 PYTHONWARNINGS=ignore
 export ABIDEFC_FEATURE_CACHE=/data/datasets/vmiguel/feature_cache/u18_s200tian32_tangent-confounds
 cd ~/abide-rsfmri-asd; LOG=~/bnt.log; B=~/miniconda3/envs/brainjepa/bin/python; A=~/miniconda3/envs/adni3val/bin/python

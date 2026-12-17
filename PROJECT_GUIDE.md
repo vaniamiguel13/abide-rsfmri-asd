@@ -254,9 +254,9 @@ external test must be added to `scripts/holm_external.py` and reported as post h
   LSO-selected fusion transfers worse II->I; report the strict site-disjoint sensitivity. Done: Holm set
   including the post hoc tests; institution matching checked (KUL/TCD confirmed; ONRC and ETHZ borderline, strict
   definition gives the same result, `reports/external_site_disjoint/summary.txt`).
-- Infrastructure (scorpion): the NVIDIA kernel module (580.178.04) does not match the installed libraries
-  (580.196.07) until the admin reboots; `~/nvidia-user/env.sh` puts matching user-space libs on
-  LD_LIBRARY_PATH and selects GPU 1 (GPU 0 is used by others). Remove after the reboot. systemd-oomd kills
+- Infrastructure (scorpion): rebooted 15 Dec 2026; driver 580.196.07 works natively on both GPUs (checked
+  17 Dec, torch 2.11 cu128). The old `~/nvidia-user/env.sh` workaround must NOT be sourced any more. GPU 0 is
+  often used by others: use `CUDA_VISIBLE_DEVICES=1`. systemd-oomd kills
   scopes under server-wide memory pressure: keep <= 3-4 workers and MemoryMax 20-24G per run.
 - Ideas not yet tried: site counterfactual augmentation; graph neural networks with interventional
   training across sites.

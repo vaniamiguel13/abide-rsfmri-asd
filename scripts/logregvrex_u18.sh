@@ -2,7 +2,7 @@
 # Linear logistic regression with V-REx across sites (logregvrex1/10/100 = beta 1, 10, 100), site one-hot
 # confounds dropped, C chosen as for the ridge; full batch on GPU 1. Smoke protocol CV 5x2 + LSO, features from the
 # BNT run cache. Compared with the ridge on the same 2 CV repeats (u18r2), the ridge LSO (u18) and logregsw (u18sw).
-source ~/nvidia-user/env.sh
+export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-1}  # GPU 0 is used by others
 export OMP_NUM_THREADS=3 MKL_NUM_THREADS=3 OPENBLAS_NUM_THREADS=3 PYTHONWARNINGS=ignore
 export ABIDEFC_FEATURE_CACHE=/data/datasets/vmiguel/feature_cache/u18_s200tian32_tangent-confounds
 cd ~/abide-rsfmri-asd; LOG=~/logregvrex.log; B=~/miniconda3/envs/brainjepa/bin/python; A=~/miniconda3/envs/adni3val/bin/python
