@@ -1,0 +1,13 @@
+Motion check (18 Dec 2026), under 18. scripts/motion_matched_auc.py (fd_matched.txt), scripts/motion_u18.sh (tag u18nofd).
+1. FD-matched within site (|dFD| <= 0.02 mm; FD-alone AUC 0.49 on the matched set, 0.61-0.62 on all):
+   4-way+MIL AUC vs random within-site pairs of the same size: CV 0.749 vs 0.777, LSO 0.757 vs 0.783,
+   I->II 0.714 vs 0.761, II->I 0.713 vs 0.738 (all below the 95% range of the random pairs).
+2. Reference ridge S200, AUC:          CV 5x10   ext I->II   ext II->I
+   with FD in confounds (reference)    0.794     0.749       0.724
+   without FD                          0.795     0.749       0.724
+   without FD + FD regressed out of    0.773     0.728       0.691
+   the connectivity in-fold (fdres:)
+   re-centred tangent without FD       0.789     0.739       0.760  (with FD: 0.789 / 0.739 / 0.760)
+Reading: the classifier does not use the FD covariate itself. Part of the discriminative connectivity variance
+(0.02-0.03 AUC) is collinear with motion; since ASD move more, regressing FD across the whole sample also removes
+real group differences, so fdres is a conservative lower bound. Report both. 4-way+MIL without FD: pending.

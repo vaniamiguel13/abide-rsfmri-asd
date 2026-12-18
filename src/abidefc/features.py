@@ -973,6 +973,13 @@ class Confounds:
         return np.hstack([num, sex, scan])
 
 
+class ConfoundsNoFD(Confounds):
+    """Confounds without head motion (age, sex, scanner): motion check, so the classifier cannot use mean FD."""
+
+    name = "confoundsnofd"
+    numeric = ["age_at_scan"]
+
+
 class MotionResidual:
     """Regress head motion (mean FD Power, linear + quadratic) out of every column of the wrapped
     feature block. Betas are estimated on the training fold only and applied to the test fold, so
@@ -1080,6 +1087,8 @@ def make_features(spec: str, tr: float = 3.0, seed: int = 0):
             parts.append(LEiDA(int(tok[5:] or 5), tr=tr, seed=seed))
         elif tok == "confounds":
             parts.append(Confounds())
+        elif tok == "confoundsnofd":
+            parts.append(ConfoundsNoFD())
         else:
             raise ValueError(f"unknown feature block: {tok}")
     return parts[0] if len(parts) == 1 else Combined(parts)

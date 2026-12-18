@@ -1,0 +1,15 @@
+12 eligible sites (>= 15 subjects per class): II-EMC_1, II-GU_1, II-KKI_1, II-NYU_1, II-OHSU_1, II-SDSU_1, KKI, NYU, STANFORD, UCLA_1, UM_1, YALE
+         mean_per_site_auc  sd_over_sites  sites  mean_gain_vs_k0  sites_improved
+k  w                                                                             
+0  1.0               0.773          0.079     12           -0.000               0
+4  1.0               0.773          0.079     12            0.000               5
+   10.0              0.771          0.080     12           -0.002               5
+10 1.0               0.775          0.079     12            0.002               7
+   10.0              0.772          0.080     12           -0.001               5
+20 1.0               0.775          0.076     12            0.002               7
+   10.0              0.769          0.083     12           -0.004               6
+ADAPT_DONE
+
+Interpretation (18 Dec 2026): adding 4-20 labelled subjects of the held-out site to training (weight 1 or 10)
+changes the mean within-site AUC by -0.004 to +0.002 over 12 sites. Unseen-site errors are not a site-specific
+shift that a few local labels can fix; the difficulty is at the level of individual subjects.

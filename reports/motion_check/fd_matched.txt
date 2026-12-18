@@ -1,0 +1,16 @@
+### CV 5x10: all 1414 sessions (FD ASD 0.175 vs TDC 0.137, MWU p 3.1e-13); matched 806 sessions in 25 sites (FD 0.146 vs 0.150, MWU p 0.60)
+  reference  all 0.794   FD-matched 0.740   random within-site pairs of the same size 0.767 [0.751, 0.784]
+  4-way+MIL  all 0.804   FD-matched 0.749   random within-site pairs of the same size 0.777 [0.761, 0.794]
+  FD alone   all 0.613   FD-matched 0.489   random within-site pairs of the same size 0.620 [0.598, 0.642]
+### LSO: all 1402 sessions (FD ASD 0.179 vs TDC 0.137, MWU p 2.2e-14); matched 806 sessions in 25 sites (FD 0.146 vs 0.150, MWU p 0.60)
+  reference  all 0.777   FD-matched 0.747   random within-site pairs of the same size 0.771 [0.757, 0.789]
+  4-way+MIL  all 0.794   FD-matched 0.757   random within-site pairs of the same size 0.783 [0.769, 0.801]
+  FD alone   all 0.619   FD-matched 0.489   random within-site pairs of the same size 0.620 [0.598, 0.642]
+### ext I->II: all 788 sessions (FD ASD 0.188 vs TDC 0.143, MWU p 1.2e-07); matched 426 sessions in 11 sites (FD 0.166 vs 0.170, MWU p 0.73)
+  reference  all 0.749   FD-matched 0.696   random within-site pairs of the same size 0.742 [0.712, 0.767]
+  4-way+MIL  all 0.767   FD-matched 0.714   random within-site pairs of the same size 0.761 [0.732, 0.784]
+  FD alone   all 0.611   FD-matched 0.490   random within-site pairs of the same size 0.634 [0.604, 0.663]
+### ext II->I: all 626 sessions (FD ASD 0.168 vs TDC 0.127, MWU p 1.4e-07); matched 380 sessions in 14 sites (FD 0.134 vs 0.141, MWU p 0.64)
+  reference  all 0.724   FD-matched 0.693   random within-site pairs of the same size 0.719 [0.695, 0.743]
+  4-way+MIL  all 0.739   FD-matched 0.713   random within-site pairs of the same size 0.738 [0.716, 0.761]
+  FD alone   all 0.622   FD-matched 0.486   random within-site pairs of the same size 0.604 [0.574, 0.634]

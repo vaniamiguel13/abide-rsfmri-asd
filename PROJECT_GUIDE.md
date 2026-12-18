@@ -249,8 +249,14 @@ external test must be added to `scripts/holm_external.py` and reported as post h
   adding the 437 adult sessions to training hurts slightly. More same-kind data is not the lever.
 - Learned per-session weights (`logreglw`, `u18lw`, after Barata et al. 2021): no gain on any protocol
   (`reports/learned_weights/summary.txt`).
-- Running (17 Dec 2026): site-shortcut diagnostic (`scripts/site_bias.py`, after Bissoto, Barata et al. 2024),
-  output `reports/site_bias/summary.txt`.
+- Barata-inspired analyses (17-18 Dec 2026), all post hoc, none changes the main model:
+  site-shortcut diagnostic (`reports/site_bias/`, no shortcut); few-label site adaptation (`reports/site_adaptation/`,
+  no gain); test-time T/R selection (`reports/test_time_selection/`, no gain; rtangent helps pooled, not within
+  site); selective prediction and prototypes (`reports/prototypes_selective/`, abstention helps, prototypes weak);
+  abstention profile (`reports/abstain_profile/`, high-FIQ ASD and motion).
+- Motion check (`reports/motion_check/summary.txt`): FD covariate unused; regressing FD out of the connectivity
+  costs 0.02-0.03 AUC (conservative bound). Report both numbers. Still running: 4-way+MIL members without FD,
+  then the clean-label experiment (`scripts/clean_labels.py`, ADOS CSS >= 6 / SRS <= P90).
 - Scan duration (descriptive, not committed as a script): all u18 scans are 5-10 min (median 6); >= 8 min
   are almost all ABIDE I (UM_1/2, MAX_MUN, USM, STANFORD). AUC by duration follows site, not length
   (longest scans, UM/USM, are among the hardest). A clean test would truncate every scan to 5 min.

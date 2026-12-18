@@ -1,0 +1,34 @@
+### LSO: 1402 sessions, 28 sites
+  always T  pooled 0.777  per-site 0.784
+  always R  pooled 0.773  per-site 0.795
+  agree     pooled 0.759  per-site 0.800  (R chosen in 22 sites)
+  conf      pooled 0.777  per-site 0.784  (R chosen in 0 sites)
+  oracle    pooled 0.764  per-site 0.811  (R chosen in 19 sites)
+  4-way+MIL (5 members)          pooled 0.794  per-site 0.815
+  4-way+MIL, agree  T/R (4 members) pooled 0.787  per-site 0.805  vs 5 members diff -0.006 DeLong p 0.016
+  4-way+MIL, conf   T/R (4 members) pooled 0.791  per-site 0.811  vs 5 members diff -0.003 DeLong p 0.000
+  4-way+MIL, oracle T/R (4 members) pooled 0.787  per-site 0.809  vs 5 members diff -0.007 DeLong p 0.009
+### ext I->II: 788 sessions, 16 sites
+  always T  pooled 0.749  per-site 0.746
+  always R  pooled 0.739  per-site 0.741
+  agree     pooled 0.723  per-site 0.745  (R chosen in 7 sites)
+  conf      pooled 0.749  per-site 0.746  (R chosen in 0 sites)
+  oracle    pooled 0.718  per-site 0.754  (R chosen in 6 sites)
+  4-way+MIL (5 members)          pooled 0.767  per-site 0.768
+  4-way+MIL, agree  T/R (4 members) pooled 0.766  per-site 0.756  vs 5 members diff -0.000 DeLong p 0.895
+  4-way+MIL, conf   T/R (4 members) pooled 0.767  per-site 0.755  vs 5 members diff +0.000 DeLong p 0.810
+  4-way+MIL, oracle T/R (4 members) pooled 0.763  per-site 0.759  vs 5 members diff -0.004 DeLong p 0.230
+### ext II->I: 626 sessions, 17 sites
+  always T  pooled 0.724  per-site 0.742
+  always R  pooled 0.760  per-site 0.688
+  agree     pooled 0.734  per-site 0.747  (R chosen in 11 sites)
+  conf      pooled 0.724  per-site 0.742  (R chosen in 0 sites)
+  oracle    pooled 0.755  per-site 0.757  (R chosen in 12 sites)
+  4-way+MIL (5 members)          pooled 0.739  per-site 0.699
+  4-way+MIL, agree  T/R (4 members) pooled 0.730  per-site 0.690  vs 5 members diff -0.009 DeLong p 0.107
+  4-way+MIL, conf   T/R (4 members) pooled 0.728  per-site 0.690  vs 5 members diff -0.011 DeLong p 0.000
+  4-way+MIL, oracle T/R (4 members) pooled 0.735  per-site 0.695  vs 5 members diff -0.004 DeLong p 0.386
+
+Interpretation (18 Dec 2026): no unsupervised per-site choice of T/R beats keeping both in the fusion; even the
+oracle loses. Key finding: on II->I the re-centred tangent wins POOLED (0.760 vs 0.724) but loses WITHIN sites
+(per-site 0.688 vs 0.742): re-centring aligns score scales across sites, it does not discriminate better.

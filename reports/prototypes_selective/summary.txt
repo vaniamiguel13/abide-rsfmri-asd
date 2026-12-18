@@ -1,0 +1,17 @@
+## 1. Selective prediction by confidence of the 4-way+MIL fusion
+  CV 5x10   100%: 0.804 (44% ASD)  90%: 0.819 (43% ASD)  80%: 0.835 (43% ASD)  70%: 0.850 (42% ASD)  60%: 0.865 (41% ASD)  50%: 0.883 (40% ASD)
+  LSO       100%: 0.794 (43% ASD)  90%: 0.808 (43% ASD)  80%: 0.820 (44% ASD)  70%: 0.832 (45% ASD)  60%: 0.845 (45% ASD)  50%: 0.860 (46% ASD)
+  ext I->II 100%: 0.767 (41% ASD)  90%: 0.779 (40% ASD)  80%: 0.792 (40% ASD)  70%: 0.806 (39% ASD)  60%: 0.821 (40% ASD)  50%: 0.831 (39% ASD)
+  ext II->I 100%: 0.739 (47% ASD)  90%: 0.746 (49% ASD)  80%: 0.754 (50% ASD)  70%: 0.770 (51% ASD)  60%: 0.778 (53% ASD)  50%: 0.798 (55% ASD)
+## 2. Prototypes (10 nearest training subjects, PCA-100 of S200+Tian32 tangent), external tests
+  ext ABIDE-II 788 test sessions, 626 training prototypes: kNN AUC 0.603, fusion AUC 0.767, kNN vote agrees with fusion 54%
+    keep nearest     100%: 0.767 (41% ASD)  90%: 0.767 (40% ASD)  80%: 0.757 (38% ASD)  70%: 0.763 (37% ASD)  60%: 0.765 (37% ASD)  50%: 0.776 (37% ASD)
+    keep confident   100%: 0.767 (41% ASD)  90%: 0.779 (40% ASD)  80%: 0.792 (40% ASD)  70%: 0.806 (39% ASD)  60%: 0.821 (40% ASD)  50%: 0.831 (39% ASD)
+  ext ABIDE-I  626 test sessions, 632 training prototypes: kNN AUC 0.623, fusion AUC 0.739, kNN vote agrees with fusion 66%
+    keep nearest     100%: 0.739 (47% ASD)  90%: 0.754 (49% ASD)  80%: 0.752 (49% ASD)  70%: 0.758 (48% ASD)  60%: 0.752 (49% ASD)  50%: 0.748 (50% ASD)
+    keep confident   100%: 0.739 (47% ASD)  90%: 0.746 (49% ASD)  80%: 0.754 (50% ASD)  70%: 0.770 (51% ASD)  60%: 0.778 (53% ASD)  50%: 0.798 (55% ASD)
+PROTO_DONE
+
+Interpretation (18 Dec 2026): abstaining on the least confident sessions raises AUC steadily (4-way+MIL at 50%
+coverage: CV 0.883, LSO 0.860, I->II 0.831, II->I 0.798) without shifting the ASD share much. Prototypes in
+PCA-100 tangent space are weak (kNN AUC 0.60, 54% agreement) and distance-based abstention does not help.

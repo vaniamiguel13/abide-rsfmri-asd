@@ -1,0 +1,18 @@
+1414 sessions, 1258 subjects, 33 sites; Cramer's V site x dx (all) 0.249
+264 fits
+                      auc  auc_sd  per_site      V        N
+protocol condition                                         
+CV       natural    0.767   0.003       NaN  0.274  795.400
+         balanced   0.761   0.002       NaN  0.000  795.400
+         amplified  0.760   0.004       NaN  0.517  791.100
+         fewsites   0.764   0.006       NaN  0.256  795.400
+LSO      natural    0.764   0.002     0.775  0.260  972.000
+         balanced   0.757   0.007     0.776  0.000  972.000
+         amplified  0.751   0.005     0.771  0.498  961.393
+         fewsites   0.764   0.016     0.764  0.258  972.000
+BIAS_DONE 02:53
+
+Interpretation (18 Dec 2026): same N in every condition. Removing the site-diagnosis association (balanced,
+V = 0) changes CV by -0.006 and per-site LSO by +0.001; amplifying it (V ~ 0.5) does not raise CV (-0.007), as a
+site shortcut would. The model does not exploit the site prior. Fewer sites with the same N lowers per-site LSO by
+0.011: site diversity helps generalisation a little.

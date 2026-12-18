@@ -1,0 +1,34 @@
+1402 sessions, abstain = 281 least confident (c <= 0.099); error rate decided 24.3% vs abstained 42.0%
+abstention rate ASD 19.1%, TDC 20.7%
+
+## By site (abstention rate; sites with >= 20 sessions)
+  UCLA_2 35% (n 20.0, 50% ASD)  STANFORD 31% (n 36.0, 50% ASD)  TRINITY 29% (n 28.0, 46% ASD)  LEUVEN_2 27% (n 26.0, 38% ASD)  II-KKI_1 25% (n 201.0, 25% ASD)  II-OHSU_1 25% (n 237.0, 35% ASD)  SDSU 23% (n 31.0, 35% ASD)  II-UCLA_1 21% (n 28.0, 50% ASD)  NYU 20% (n 135.0, 45% ASD)  II-SDSU_1 19% (n 54.0, 54% ASD)  II-TCD_1 19% (n 27.0, 48% ASD)  II-EMC_1 18% (n 45.0, 47% ASD)  KKI 17% (n 52.0, 37% ASD)  II-UCD_1 17% (n 29.0, 55% ASD)  UM_2 17% (n 24.0, 38% ASD)  USM 16% (n 32.0, 59% ASD)  YALE 15% (n 55.0, 49% ASD)  II-GU_1 14% (n 69.0, 48% ASD)  OLIN 13% (n 23.0, 57% ASD)  UCLA_1 13% (n 62.0, 56% ASD)  II-NYU_1 12% (n 67.0, 60% ASD)  UM_1 9% (n 70.0, 46% ASD)
+  chi2 site x abstain p = 0.0707
+
+## Continuous variables, within class: abstained vs decided (median, MWU p) and Spearman with confidence
+   (rho_site = with the within-site rank of confidence; negative rho = higher value -> less confident)
+  ASD ados_css n= 414  abstain   7.00 vs decided   7.00  MWU p 0.722  | rho +0.092 (p 0.060)  rho_site +0.115 (p 0.019)
+  ASD srs      n= 372  abstain  94.50 vs decided  93.00  MWU p 0.506  | rho +0.040 (p 0.443)  rho_site +0.047 (p 0.369)
+  ASD fiq      n= 565  abstain 109.50 vs decided 105.00  MWU p 0.047  | rho -0.180 (p 0.000)  rho_site -0.169 (p 0.000)
+  ASD age      n= 606  abstain  11.37 vs decided  12.00  MWU p 0.526  | rho +0.036 (p 0.370)  rho_site +0.025 (p 0.546)
+  ASD fd       n= 606  abstain   0.15 vs decided   0.18  MWU p 0.033  | rho +0.223 (p 0.000)  rho_site +0.251 (p 0.000)
+  TDC srs      n= 518  abstain  17.00 vs decided  16.00  MWU p 0.853  | rho +0.046 (p 0.292)  rho_site +0.044 (p 0.319)
+  TDC fiq      n= 751  abstain 114.00 vs decided 113.00  MWU p 0.092  | rho -0.069 (p 0.060)  rho_site -0.028 (p 0.444)
+  TDC age      n= 796  abstain  11.20 vs decided  11.00  MWU p 0.755  | rho +0.046 (p 0.195)  rho_site -0.004 (p 0.911)
+  TDC fd       n= 796  abstain   0.14 vs decided   0.13  MWU p 0.323  | rho -0.093 (p 0.008)  rho_site -0.100 (p 0.005)
+
+## ASD only: does the fused score itself follow severity? (Spearman p_ASD vs score; site rank of p)
+  ados_css n= 414  rho +0.141 (p 0.004)  within-site +0.205 (p 0.000)
+  srs      n= 372  rho -0.028 (p 0.594)  within-site +0.004 (p 0.939)
+
+## Categorical variables: abstention rate by level
+  ASD dsm: autism 19% (n 255)  Asperger 22% (n 101)  PDD-NOS 9% (n 55)  chi2 p 0.136
+  ASD med: no medication 18% (n 366)  medication 21% (n 176)  chi2 p 0.525
+  TDC med: no medication 21% (n 685)  medication 18% (n 17)  chi2 p 0.983
+  ASD sex: male 19% (n 507)  female 21% (n 99)  chi2 p 0.665
+  TDC sex: male 21% (n 559)  female 19% (n 237)  chi2 p 0.488
+
+Interpretation (18 Dec 2026): abstained sessions have 42% errors vs 24%. Within ASD, higher FIQ -> less confident
+(rho_site -0.17, p<0.001); within ASD more motion -> more confident and within TDC more motion -> less confident
+(motion pushes towards ASD; see reports/motion_check). ADOS CSS tracks p_ASD within site (rho +0.21, p<0.001).
+~20 uncorrected tests: only FIQ and FD at p<0.001.
