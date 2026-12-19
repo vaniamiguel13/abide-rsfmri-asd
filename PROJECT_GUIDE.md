@@ -255,8 +255,10 @@ external test must be added to `scripts/holm_external.py` and reported as post h
   site); selective prediction and prototypes (`reports/prototypes_selective/`, abstention helps, prototypes weak);
   abstention profile (`reports/abstain_profile/`, high-FIQ ASD and motion).
 - Motion check (`reports/motion_check/summary.txt`): FD covariate unused; regressing FD out of the connectivity
-  costs 0.02-0.03 AUC (conservative bound). Report both numbers. Still running: 4-way+MIL members without FD,
-  then the clean-label experiment (`scripts/clean_labels.py`, ADOS CSS >= 6 / SRS <= P90).
+  costs 0.02-0.03 AUC (conservative bound). Report both numbers. 4-way+MIL without FD is unchanged
+  (CV 0.805, LSO 0.793 pooled / 0.804 per-site, I->II 0.767, II->I 0.740).
+- Clean-label training (`reports/clean_labels/summary.txt`, ADOS CSS >= 6 / SRS <= P90, tested on everyone):
+  no consistent gain over random subsets of the same size; label ambiguity is not the bottleneck.
 - Scan duration (descriptive, not committed as a script): all u18 scans are 5-10 min (median 6); >= 8 min
   are almost all ABIDE I (UM_1/2, MAX_MUN, USM, STANFORD). AUC by duration follows site, not length
   (longest scans, UM/USM, are among the hardest). A clean test would truncate every scan to 5 min.

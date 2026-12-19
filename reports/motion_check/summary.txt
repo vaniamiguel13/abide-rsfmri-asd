@@ -10,4 +10,12 @@ Motion check (18 Dec 2026), under 18. scripts/motion_matched_auc.py (fd_matched.
    re-centred tangent without FD       0.789     0.739       0.760  (with FD: 0.789 / 0.739 / 0.760)
 Reading: the classifier does not use the FD covariate itself. Part of the discriminative connectivity variance
 (0.02-0.03 AUC) is collinear with motion; since ASD move more, regressing FD across the whole sample also removes
-real group differences, so fdres is a conservative lower bound. Report both. 4-way+MIL without FD: pending.
+real group differences, so fdres is a conservative lower bound. Report both.
+3. 4-way+MIL (S200 + S400 + DiFuMo + rtangent + MIL, mean prob), with FD vs without FD in the four ridge members:
+                          CV 5x10   LSO pooled   LSO per-site   ext I->II   ext II->I
+   with FD (main model)   0.804     0.794        0.815          0.767       0.739
+   without FD             0.805     0.793        0.804          0.767       0.740
+   Members without FD: S400 CV 0.786, I->II 0.753, II->I 0.711; DiFuMo CV 0.767, 0.740, 0.684 (all = with FD).
+Reading: the main model does not depend on the FD covariate (externals identical, CV/LSO pooled within 0.001);
+per-site LSO mean drops 0.011, still above the 0.774 rule. fdres was run on the S200 reference only.
+

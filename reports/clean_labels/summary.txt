@@ -1,0 +1,26 @@
+1258 subjects: ASD 564 (CSS available 370, clear 308); TDC 694 (SRS available 434, cut-off SRS raw <= 38, clear 651)
+  ABIDE-I: clear ASD 173/296, clear TDC 313/330
+  ABIDE-II: clear ASD 135/268, clear TDC 338/364
+175 fits
+                       auc  auc_sd  per_site  n_train_subjects
+protocol  condition                                           
+CV        all        0.773     NaN       NaN          1006.400
+          clear      0.777   0.001       NaN           767.200
+          random     0.775   0.006       NaN           767.200
+LSO       all        0.777     NaN     0.784          1213.500
+          clear      0.776   0.000     0.774           924.893
+          random     0.762   0.005     0.766           924.893
+ext I->II all        0.749     NaN       NaN           626.000
+          clear      0.730   0.000       NaN           486.000
+          random     0.738   0.005       NaN           486.000
+ext II->I all        0.724     NaN       NaN           632.000
+          clear      0.734   0.000       NaN           473.000
+          random     0.712   0.008       NaN           473.000
+CLEAN_DONE 03:34
+
+Reading (written 19 Dec 2026). Test sets are always complete; only training changes. 'all' = 1 repeat, clear/random = 2.
+- clear vs random at the same size: CV +0.002, LSO pooled +0.014 / per-site +0.008, I->II -0.008, II->I +0.022.
+  Small and not in the same direction across splits: no consistent gain from dropping ambiguous cases.
+- clear (25% fewer subjects) vs all: about equal (CV +0.004, LSO -0.001, I->II -0.019, II->I +0.010).
+  Label ambiguity is not what limits AUC, in line with the learning-curve plateau.
+- Caveat: 'clear ASD' needs an ADOS CSS, so ASD without CSS (194) are dropped; availability varies by site.
