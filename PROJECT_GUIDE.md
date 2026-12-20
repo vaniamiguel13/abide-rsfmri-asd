@@ -256,7 +256,8 @@ external test must be added to `scripts/holm_external.py` and reported as post h
   abstention profile (`reports/abstain_profile/`, high-FIQ ASD and motion).
 - Motion check (`reports/motion_check/summary.txt`): FD covariate unused; regressing FD out of the connectivity
   costs 0.02-0.03 AUC (conservative bound). Report both numbers. 4-way+MIL without FD is unchanged
-  (CV 0.805, LSO 0.793 pooled / 0.804 per-site, I->II 0.767, II->I 0.740).
+  (CV 0.805, LSO 0.793 pooled / 0.804 per-site, I->II 0.767, II->I 0.740). With all ridge members fdres
+  (worst case, `scripts/fdres4_u18.sh`): CV 0.797, LSO 0.787 / 0.797, I->II 0.750, II->I 0.723.
 - Clean-label training (`reports/clean_labels/summary.txt`, ADOS CSS >= 6 / SRS <= P90, tested on everyone):
   no consistent gain over random subsets of the same size; label ambiguity is not the bottleneck.
 - Scan duration (descriptive, not committed as a script): all u18 scans are 5-10 min (median 6); >= 8 min

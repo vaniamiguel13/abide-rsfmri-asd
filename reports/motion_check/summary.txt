@@ -19,3 +19,13 @@ real group differences, so fdres is a conservative lower bound. Report both.
 Reading: the main model does not depend on the FD covariate (externals identical, CV/LSO pooled within 0.001);
 per-site LSO mean drops 0.011, still above the 0.774 rule. fdres was run on the S200 reference only.
 
+4. 4-way+MIL with every ridge member fdres (FD, FD^2 regressed out of the connectivity in-fold, no FD covariate;
+   MIL member unchanged). scripts/fdres4_u18.sh, 20 Dec 2026.
+                          CV 5x10   LSO pooled   LSO per-site   ext I->II          ext II->I
+   main (FD covariate)    0.804     0.794        0.815          0.767 [.732,.800]  0.739 [.701,.776]
+   without FD             0.805     0.793        0.804          0.767              0.740
+   fdres                  0.797     0.787        0.797          0.750 [.712,.785]  0.723 [.680,.761]
+   fdres members: S400 CV 0.781 / 0.726 / 0.699; DiFuMo 0.745 / 0.717 / 0.654; rtangent 0.771 / 0.722 / 0.715.
+Reading: the fusion absorbs most of the fdres cost (members lose 0.02-0.07, the fusion 0.007 CV / 0.016-0.017
+externally). Worst-case main model still meets CV >= 0.799? no (0.797); LSO >= 0.774 yes. Externals stay at
+the reference level (0.750 vs ridge 0.749; 0.723 vs 0.724). No DeLong main vs fdres fusion was run.
