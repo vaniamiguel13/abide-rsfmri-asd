@@ -1,0 +1,101 @@
+
+##### LEAVE-SITE-OUT
+  all sessions: n=1402 AUC 0.794
+  one per subject: n=1246 (ASD 553)  AUC 0.789 [0.766,0.811]  within-site AUC 0.803
+ Operating points
+  p >= 0.5                   n=1246 sens 0.765 [0.732,0.797]  spec 0.675 [0.645,0.704]  PPV/NPV at prevalence 3%: 7%/99%  20%: 37%/92%  50%: 70%/74%
+  target sens 80%            n=1246 sens 0.799 [0.769,0.830]  spec 0.645 [0.615,0.675]  PPV/NPV at prevalence 3%: 7%/99%  20%: 36%/93%  50%: 69%/76%
+  target sens 90%            n=1246 sens 0.902 [0.881,0.924]  spec 0.431 [0.400,0.466]  PPV/NPV at prevalence 3%: 5%/99%  20%: 28%/95%  50%: 61%/82%
+  target spec 80%            n=1246 sens 0.613 [0.575,0.655]  spec 0.798 [0.771,0.824]  PPV/NPV at prevalence 3%: 9%/99%  20%: 43%/89%  50%: 75%/67%
+  target spec 90%            n=1246 sens 0.425 [0.387,0.463]  spec 0.900 [0.880,0.921]  PPV/NPV at prevalence 3%: 12%/98%  20%: 52%/86%  50%: 81%/61%
+ Abstention at p >= 0.5 (keep the most confident; cut-off from the other sites)
+  target 80%, kept 79%       n= 990 sens 0.815 [0.781,0.847]  spec 0.709 [0.675,0.742]  PPV/NPV at prevalence 3%: 8%/99%  20%: 41%/94%  50%: 74%/79%
+  target 50%, kept 50%       n= 617 sens 0.845 [0.806,0.880]  spec 0.772 [0.733,0.808]  PPV/NPV at prevalence 3%: 10%/99%  20%: 48%/95%  50%: 79%/83%
+ Decision curve: net benefit x1000 at this sample's prevalence (Platt from other sites)
+  threshold 0.1: model +383  refer all +382  model - best default +1 [-3,+4]
+  threshold 0.2: model +321  refer all +305  model - best default +16 [+6,+26]
+  threshold 0.3: model +274  refer all +205  model - best default +68 [+54,+83]
+  threshold 0.4: model +219  refer all +73  model - best default +146 [+128,+164]
+  threshold 0.5: model +156  refer all -112  model - best default +156 [+132,+179]
+  threshold 0.6: model +110  refer all -390  model - best default +110 [+82,+138]
+ Subgroups (within-site AUC; sens/spec at p >= 0.5)
+  male         ASD 468 TDC 511  AUC 0.788 [0.753,0.820]  sens 0.782 spec 0.630
+  female       ASD  85 TDC 182  AUC 0.839 [0.782,0.892]  sens 0.671 spec 0.802
+  age < 10     ASD 155 TDC 212  AUC 0.796 [0.744,0.850]  sens 0.768 spec 0.670
+  age 10-13    ASD 194 TDC 267  AUC 0.785 [0.730,0.834]  sens 0.732 spec 0.655
+  age >= 13    ASD 204 TDC 214  AUC 0.840 [0.796,0.877]  sens 0.794 spec 0.706
+  FIQ < 90     ASD 101 TDC  28  AUC 0.852 [0.741,0.937]  sens 0.901 spec 0.500
+  FIQ 90-109   ASD 203 TDC 252  AUC 0.799 [0.750,0.847]  sens 0.744 spec 0.675
+  FIQ >= 110   ASD 208 TDC 368  AUC 0.796 [0.752,0.836]  sens 0.745 spec 0.685
+  FIQ missing  ASD  41 TDC  45  AUC 0.737 [0.604,0.854]  sens 0.634 spec 0.711
+ Added value over age + sex + FIQ (second-stage logistic, leave-site-out; subjects with FIQ)
+  age+sex+FIQ    n=1160 pooled AUC 0.628  within-site AUC 0.643
+  rs-fMRI score  n=1160 pooled AUC 0.789  within-site AUC 0.807
+  both           n=1160 pooled AUC 0.796  within-site AUC 0.814
+  gain of adding rs-fMRI (within-site AUC): +0.171 [+0.132,+0.217]
+
+##### EXTERNAL I->II
+  all sessions: n=788 AUC 0.767
+  one per subject: n=632 (ASD 268)  AUC 0.764 [0.730,0.797]  within-site AUC 0.784
+ Operating points
+  p >= 0.5                   n= 632 sens 0.623 [0.567,0.672]  spec 0.758 [0.714,0.802]  PPV/NPV at prevalence 3%: 7%/98%  20%: 39%/89%  50%: 72%/67%
+ Abstention at p >= 0.5 (keep the most confident; cut-off = quantile of the test set itself)
+  target 80%, kept 80%       n= 505 sens 0.657 [0.598,0.716]  spec 0.794 [0.751,0.837]  PPV/NPV at prevalence 3%: 9%/99%  20%: 44%/90%  50%: 76%/70%
+  target 50%, kept 50%       n= 316 sens 0.692 [0.617,0.758]  spec 0.862 [0.816,0.903]  PPV/NPV at prevalence 3%: 13%/99%  20%: 56%/92%  50%: 83%/74%
+ Decision curve: net benefit x1000 at this sample's prevalence (raw p)
+  threshold 0.1: model +360  refer all +360  model - best default +0 [+0,+0]
+  threshold 0.2: model +284  refer all +280  model - best default +4 [-1,+8]
+  threshold 0.3: model +225  refer all +177  model - best default +47 [+32,+62]
+  threshold 0.4: model +171  refer all +40  model - best default +131 [+105,+159]
+  threshold 0.5: model +125  refer all -152  model - best default +125 [+93,+157]
+  threshold 0.6: model +91  refer all -440  model - best default +91 [+56,+127]
+ Subgroups (within-site AUC; sens/spec at p >= 0.5)
+  male         ASD 224 TDC 251  AUC 0.772 [0.718,0.818]  sens 0.647 spec 0.729
+  female       ASD  44 TDC 113  AUC 0.797 [0.702,0.880]  sens 0.500 spec 0.823
+  age < 10     ASD  98 TDC 151  AUC 0.761 [0.695,0.825]  sens 0.673 spec 0.682
+  age 10-13    ASD  94 TDC 159  AUC 0.787 [0.713,0.852]  sens 0.606 spec 0.811
+  age >= 13    ASD  76 TDC  54  AUC 0.839 [0.750,0.914]  sens 0.579 spec 0.815
+  FIQ < 90     ASD 41 TDC 6: too few
+  FIQ 90-109   ASD  87 TDC 118  AUC 0.768 [0.694,0.842]  sens 0.540 spec 0.763
+  FIQ >= 110   ASD 111 TDC 213  AUC 0.822 [0.767,0.872]  sens 0.640 spec 0.779
+  FIQ missing  ASD  29 TDC  27  AUC 0.602 [0.431,0.766]  sens 0.621 spec 0.593
+
+##### EXTERNAL II->I
+  all sessions: n=626 AUC 0.739
+  one per subject: n=626 (ASD 296)  AUC 0.739 [0.709,0.770]  within-site AUC 0.769
+ Operating points
+  p >= 0.5                   n= 626 sens 0.872 [0.838,0.902]  spec 0.427 [0.385,0.473]  PPV/NPV at prevalence 3%: 4%/99%  20%: 28%/93%  50%: 60%/77%
+ Abstention at p >= 0.5 (keep the most confident; cut-off = quantile of the test set itself)
+  target 80%, kept 80%       n= 501 sens 0.912 [0.884,0.940]  spec 0.396 [0.348,0.444]  PPV/NPV at prevalence 3%: 4%/99%  20%: 27%/95%  50%: 60%/82%
+  target 50%, kept 50%       n= 313 sens 0.942 [0.912,0.971]  spec 0.458 [0.408,0.507]  PPV/NPV at prevalence 3%: 5%/100%  20%: 30%/97%  50%: 63%/89%
+ Decision curve: net benefit x1000 at this sample's prevalence (raw p)
+  threshold 0.1: model +414  refer all +414  model - best default +0 [+0,+0]
+  threshold 0.2: model +356  refer all +341  model - best default +15 [+8,+22]
+  threshold 0.3: model +283  refer all +247  model - best default +36 [+22,+50]
+  threshold 0.4: model +196  refer all +121  model - best default +75 [+54,+95]
+  threshold 0.5: model +110  refer all -54  model - best default +110 [+83,+137]
+  threshold 0.6: model +0  refer all -318  model - best default +0 [-40,+41]
+ Subgroups (within-site AUC; sens/spec at p >= 0.5)
+  male         ASD 254 TDC 261  AUC 0.739 [0.684,0.790]  sens 0.886 spec 0.375
+  female       ASD  42 TDC  69  AUC 0.862 [0.784,0.934]  sens 0.786 spec 0.623
+  age < 10     ASD  60 TDC  61  AUC 0.823 [0.726,0.905]  sens 0.850 spec 0.475
+  age 10-13    ASD 100 TDC 108  AUC 0.707 [0.628,0.784]  sens 0.840 spec 0.389
+  age >= 13    ASD 136 TDC 161  AUC 0.794 [0.737,0.848]  sens 0.904 spec 0.435
+  FIQ < 90     ASD  61 TDC  22  AUC 0.811 [0.678,0.937]  sens 0.918 spec 0.409
+  FIQ 90-109   ASD 120 TDC 134  AUC 0.787 [0.716,0.849]  sens 0.858 spec 0.396
+  FIQ >= 110   ASD 103 TDC 156  AUC 0.717 [0.636,0.790]  sens 0.854 spec 0.429
+  FIQ missing  ASD 12 TDC 18: too few
+
+Reading (21 Dec 2026; post hoc, stored predictions, one session per subject)
+- The operating point does not transfer. At p >= 0.5: LSO sens/spec 0.77/0.68, I->II 0.62/0.76, II->I 0.87/0.43,
+  with similar AUCs. A new site would need local threshold setting or recalibration before any use.
+- Population screening is excluded (PPV 4-7% at 3% prevalence). At 50% prevalence PPV 60-72%, NPV 67-77%.
+- Abstention (50% kept) raises LSO to 0.85/0.77 and I->II to 0.69/0.86, but not the low specificity of II->I (0.46).
+- Decision curve: net benefit over 'refer all' from a threshold of about 0.3; none in II->I at 0.6. Uses the
+  case-control prevalence of the samples (41-47% ASD), not a clinic's.
+- Subgroups: no consistent AUC difference by age or FIQ across the three tests. Sensitivity is lower in girls in
+  all three (0.67 vs 0.78, 0.50 vs 0.65, 0.79 vs 0.89) with a higher specificity and no lower AUC: a threshold effect,
+  not tested formally. FIQ < 90 has few TDC.
+- rs-fMRI adds +0.171 [0.132, 0.217] within-site AUC to age + sex + FIQ. It was not compared with clinical
+  instruments (SRS, ADOS), which is the comparison that matters in a clinic.
+- Controls are typically developing, not referred children with other diagnoses: PPV and AUC are optimistic for a clinic.

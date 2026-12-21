@@ -260,6 +260,9 @@ external test must be added to `scripts/holm_external.py` and reported as post h
   (worst case, `scripts/fdres4_u18.sh`): CV 0.797, LSO 0.787 / 0.797, I->II 0.750, II->I 0.723.
 - Clean-label training (`reports/clean_labels/summary.txt`, ADOS CSS >= 6 / SRS <= P90, tested on everyone):
   no consistent gain over random subsets of the same size; label ambiguity is not the bottleneck.
+- Clinical evaluation (`scripts/clinical_eval.py`, `reports/clinical_eval/summary.txt`, post hoc): AUC transfers but
+  the p >= 0.5 operating point does not (sens/spec LSO 0.77/0.68, I->II 0.62/0.76, II->I 0.87/0.43); not usable for
+  screening; abstention helps except the II->I specificity; lower sensitivity in girls; controls are not referred children.
 - Scan duration (descriptive, not committed as a script): all u18 scans are 5-10 min (median 6); >= 8 min
   are almost all ABIDE I (UM_1/2, MAX_MUN, USM, STANFORD). AUC by duration follows site, not length
   (longest scans, UM/USM, are among the hardest). A clean test would truncate every scan to 5 min.
