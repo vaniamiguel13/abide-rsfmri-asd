@@ -1,0 +1,58 @@
+
+## LEAVE-SITE-OUT, pool 20: 11 sites, 891 subjects, 671 tested per draw
+  p >= 0.5         sens 0.730  spec 0.662  balanced acc 0.696  |sens-spec| 0.258
+  labelled k=10    sens 0.735  spec 0.689  balanced acc 0.712  |sens-spec| 0.200   change bal.acc +0.016 [-0.003,+0.036]  gap -0.058 [-0.130,+0.005]
+  labelled k=20    sens 0.735  spec 0.695  balanced acc 0.715  |sens-spec| 0.167   change bal.acc +0.019 [-0.002,+0.041]  gap -0.091 [-0.182,-0.012]
+  unlabelled k=10  sens 0.727  spec 0.681  balanced acc 0.704  |sens-spec| 0.253   change bal.acc +0.008 [-0.019,+0.033]  gap -0.005 [-0.128,+0.096]
+  unlabelled k=20  sens 0.730  spec 0.688  balanced acc 0.709  |sens-spec| 0.210   change bal.acc +0.013 [-0.012,+0.039]  gap -0.048 [-0.168,+0.053]
+
+## LEAVE-SITE-OUT, pool 40: 7 sites, 685 subjects, 405 tested per draw
+  p >= 0.5         sens 0.784  spec 0.596  balanced acc 0.690  |sens-spec| 0.275
+  labelled k=10    sens 0.748  spec 0.646  balanced acc 0.697  |sens-spec| 0.215   change bal.acc +0.007 [-0.013,+0.031]  gap -0.060 [-0.160,+0.015]
+  labelled k=20    sens 0.741  spec 0.658  balanced acc 0.700  |sens-spec| 0.178   change bal.acc +0.010 [-0.011,+0.033]  gap -0.098 [-0.230,-0.004]
+  labelled k=40    sens 0.734  spec 0.667  balanced acc 0.701  |sens-spec| 0.152   change bal.acc +0.011 [-0.009,+0.033]  gap -0.124 [-0.283,-0.015]
+  unlabelled k=10  sens 0.722  spec 0.674  balanced acc 0.698  |sens-spec| 0.259   change bal.acc +0.008 [-0.028,+0.045]  gap -0.016 [-0.195,+0.110]
+  unlabelled k=20  sens 0.729  spec 0.681  balanced acc 0.705  |sens-spec| 0.219   change bal.acc +0.015 [-0.022,+0.052]  gap -0.056 [-0.241,+0.075]
+  unlabelled k=40  sens 0.733  spec 0.681  balanced acc 0.707  |sens-spec| 0.190   change bal.acc +0.017 [-0.023,+0.060]  gap -0.086 [-0.269,+0.046]
+
+## EXTERNAL I->II, pool 20: 6 sites, 517 subjects, 397 tested per draw
+  p >= 0.5         sens 0.613  spec 0.725  balanced acc 0.669  |sens-spec| 0.230
+  labelled k=10    sens 0.663  spec 0.716  balanced acc 0.689  |sens-spec| 0.184   change bal.acc +0.020 [+0.000,+0.051]  gap -0.046 [-0.134,+0.021]
+  labelled k=20    sens 0.681  spec 0.713  balanced acc 0.697  |sens-spec| 0.159   change bal.acc +0.028 [+0.006,+0.060]  gap -0.070 [-0.161,+0.004]
+  unlabelled k=10  sens 0.701  spec 0.663  balanced acc 0.682  |sens-spec| 0.261   change bal.acc +0.013 [-0.022,+0.056]  gap +0.031 [-0.076,+0.109]
+  unlabelled k=20  sens 0.712  spec 0.668  balanced acc 0.690  |sens-spec| 0.219   change bal.acc +0.021 [-0.016,+0.067]  gap -0.011 [-0.124,+0.071]
+
+## EXTERNAL I->II, pool 40: 4 sites, 418 subjects, 258 tested per draw
+  p >= 0.5         sens 0.702  spec 0.716  balanced acc 0.709  |sens-spec| 0.197
+  labelled k=10    sens 0.713  spec 0.718  balanced acc 0.715  |sens-spec| 0.176   change bal.acc +0.006 [-0.005,+0.018]  gap -0.020 [-0.051,+0.010]
+  labelled k=20    sens 0.730  spec 0.716  balanced acc 0.723  |sens-spec| 0.154   change bal.acc +0.014 [-0.000,+0.024]  gap -0.043 [-0.100,-0.002]
+  labelled k=40    sens 0.737  spec 0.719  balanced acc 0.728  |sens-spec| 0.141   change bal.acc +0.019 [+0.003,+0.031]  gap -0.055 [-0.121,-0.006]
+  unlabelled k=10  sens 0.739  spec 0.669  balanced acc 0.704  |sens-spec| 0.270   change bal.acc -0.005 [-0.033,+0.032]  gap +0.073 [+0.034,+0.113]
+  unlabelled k=20  sens 0.753  spec 0.667  balanced acc 0.710  |sens-spec| 0.233   change bal.acc +0.001 [-0.029,+0.037]  gap +0.036 [-0.006,+0.078]
+  unlabelled k=40  sens 0.752  spec 0.673  balanced acc 0.713  |sens-spec| 0.205   change bal.acc +0.003 [-0.029,+0.037]  gap +0.008 [-0.031,+0.048]
+
+## EXTERNAL II->I, pool 20: 5 sites, 374 subjects, 274 tested per draw
+  p >= 0.5         sens 0.772  spec 0.501  balanced acc 0.636  |sens-spec| 0.566
+  labelled k=10    sens 0.794  spec 0.577  balanced acc 0.685  |sens-spec| 0.357   change bal.acc +0.049 [+0.014,+0.107]  gap -0.209 [-0.330,-0.094]
+  labelled k=20    sens 0.780  spec 0.600  balanced acc 0.690  |sens-spec| 0.297   change bal.acc +0.054 [+0.012,+0.119]  gap -0.269 [-0.397,-0.132]
+  unlabelled k=10  sens 0.724  spec 0.685  balanced acc 0.705  |sens-spec| 0.252   change bal.acc +0.068 [+0.025,+0.108]  gap -0.314 [-0.530,-0.089]
+  unlabelled k=20  sens 0.734  spec 0.693  balanced acc 0.714  |sens-spec| 0.202   change bal.acc +0.077 [+0.028,+0.117]  gap -0.364 [-0.584,-0.122]
+
+## EXTERNAL II->I, pool 40: 3 sites, 267 subjects, 147 tested per draw
+  p >= 0.5         sens 0.906  spec 0.336  balanced acc 0.621  |sens-spec| 0.576
+  labelled k=10    sens 0.828  spec 0.447  balanced acc 0.638  |sens-spec| 0.408   change bal.acc +0.017 [+0.003,+0.027]  gap -0.168 [-0.306,-0.022]
+  labelled k=20    sens 0.792  spec 0.484  balanced acc 0.638  |sens-spec| 0.333   change bal.acc +0.017 [+0.003,+0.035]  gap -0.243 [-0.357,-0.043]
+  labelled k=40    sens 0.762  spec 0.505  balanced acc 0.633  |sens-spec| 0.286   change bal.acc +0.012 [-0.003,+0.038]  gap -0.290 [-0.424,-0.049]
+  unlabelled k=10  sens 0.669  spec 0.652  balanced acc 0.660  |sens-spec| 0.263   change bal.acc +0.039 [-0.007,+0.093]  gap -0.313 [-0.667,+0.070]
+  unlabelled k=20  sens 0.680  spec 0.662  balanced acc 0.671  |sens-spec| 0.209   change bal.acc +0.050 [-0.004,+0.107]  gap -0.367 [-0.712,+0.019]
+  unlabelled k=40  sens 0.682  spec 0.677  balanced acc 0.680  |sens-spec| 0.172   change bal.acc +0.059 [-0.008,+0.119]  gap -0.404 [-0.744,-0.014]
+
+Reading (21 Dec 2026; post hoc, stored predictions). Pool-20 panels unless stated.
+- 20 diagnosed local cases narrow |sens - spec| in all three tests (0.26->0.17, 0.23->0.16, 0.57->0.30) and raise balanced
+  accuracy by 0.02-0.05 (LSO CI includes 0). Most of it is reached with 10 cases; 40 instead of 20 adds little.
+- The problem is reduced, not solved: II->I stays unbalanced (0.78/0.60; 0.76/0.51 in the 3 sites with 40 local cases).
+- The label-free median rule is better in II->I but gives no reliable gain in I->II, where ASD prevalence varies more;
+  it assumes about half of the local cases are ASD.
+- Part of the remaining |sens - spec| is sampling noise from small test sets. Only 3-11 sites are large enough, so
+  the site-bootstrap CIs are approximate, and the small sites that need it most are not covered.
+- Moving a threshold cannot change the within-site AUC.

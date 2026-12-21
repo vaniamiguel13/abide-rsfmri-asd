@@ -263,6 +263,8 @@ external test must be added to `scripts/holm_external.py` and reported as post h
 - Clinical evaluation (`scripts/clinical_eval.py`, `reports/clinical_eval/summary.txt`, post hoc): AUC transfers but
   the p >= 0.5 operating point does not (sens/spec LSO 0.77/0.68, I->II 0.62/0.76, II->I 0.87/0.43); not usable for
   screening; abstention helps except the II->I specificity; lower sensitivity in girls; controls are not referred children.
+- Local threshold (`scripts/local_threshold.py`, `reports/local_threshold/summary.txt`, post hoc): 20 diagnosed local
+  cases reduce the sens/spec imbalance (II->I |sens-spec| 0.57 -> 0.30) without retraining; 40 adds little; not fully solved.
 - Scan duration (descriptive, not committed as a script): all u18 scans are 5-10 min (median 6); >= 8 min
   are almost all ABIDE I (UM_1/2, MAX_MUN, USM, STANFORD). AUC by duration follows site, not length
   (longest scans, UM/USM, are among the hardest). A clean test would truncate every scan to 5 min.
