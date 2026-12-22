@@ -1,0 +1,18 @@
+
+rtangent S200
+  I->II AUC 0.729 threshold 0.5        t=0.500  pooled sens 0.601 spec 0.731 | per site (12) sens 0.569 spec 0.778 min 0.566 |sens-spec| 0.216
+  I->II AUC 0.729 threshold cohort LSO t=0.472  pooled sens 0.754 spec 0.591 | per site (12) sens 0.742 spec 0.640 min 0.611 |sens-spec| 0.161
+  II->I AUC 0.760 threshold 0.5        t=0.500  pooled sens 0.534 spec 0.824 | per site (16) sens 0.486 spec 0.744 min 0.486 |sens-spec| 0.258
+  II->I AUC 0.760 threshold cohort LSO t=0.478  pooled sens 0.611 spec 0.730 | per site (16) sens 0.557 spec 0.659 min 0.555 |sens-spec| 0.105
+
+4-way+MIL
+  I->II AUC 0.764 threshold 0.5        t=0.500  pooled sens 0.623 spec 0.758 | per site (12) sens 0.590 spec 0.717 min 0.530 |sens-spec| 0.247
+  I->II AUC 0.764 threshold cohort LSO t=0.584  pooled sens 0.448 spec 0.871 | per site (12) sens 0.444 spec 0.863 min 0.444 |sens-spec| 0.419
+  II->I AUC 0.739 threshold 0.5        t=0.500  pooled sens 0.872 spec 0.427 | per site (16) sens 0.872 spec 0.384 min 0.338 |sens-spec| 0.580
+  II->I AUC 0.739 threshold cohort LSO t=0.517  pooled sens 0.848 spec 0.455 | per site (16) sens 0.850 spec 0.410 min 0.363 |sens-spec| 0.534
+
+Per-site min(sens, spec): rtangent S200 at cohort-LSO threshold minus 4-way+MIL (bootstrap over sites, 5000)
+  I->II vs fusion at 0.5        +0.081 [-0.013, +0.208]
+  I->II vs fusion at cohort LSO +0.167 [+0.064, +0.284]
+  II->I vs fusion at 0.5        +0.217 [+0.121, +0.311]
+  II->I vs fusion at cohort LSO +0.193 [+0.093, +0.290]

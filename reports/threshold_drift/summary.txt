@@ -23,3 +23,13 @@ Files: diag.txt (scripts/threshold_diag.py), lso_rules.txt (scripts/local_thresh
    Re-centred S400 (0.782) and DiFuMo (0.735) are weaker alone and their fusion does not beat rtangent S200 alone.
    Priority 1 as specified (all members) is abandoned. The re-centred S200 alone is the only option that improves the
    site balance with a CI above 0, at -0.020 per-site AUC (-0.015 CV). External tests not run for it yet.
+
+External test, run once (2026-12-22): external_once.txt, scripts/external_threshold.py. First session per subject.
+Threshold = equal sens/spec on the LSO predictions of the training cohort sites only (I->II: ABIDE I; II->I: ABIDE II).
+Not blind: the rtangent S200 external AUCs were known before; only sens/spec at this threshold is new.
+Residual leak: those LSO models were trained on 27 sites from both cohorts.
+- rtangent S200, cohort threshold: I->II sens/spec 0.75/0.59, per-site min 0.611; II->I 0.61/0.73, min 0.555.
+- 4-way+MIL at 0.5: I->II min 0.530, II->I min 0.338 (sens 0.87 / spec 0.43). Its cohort threshold does not help (0.444 / 0.363).
+- rtangent minus fusion at 0.5, per-site min: I->II +0.081 [-0.013, +0.208]; II->I +0.217 [+0.121, +0.311].
+Reading: the fusion stays the main model (discrimination); rtangent S200 is the stable-operating-point variant, reported as secondary.
+Priority 2 (TDC-only intercept with shrinkage) was already tested in lso_rules.txt and gave no gain (0.539-0.545 vs 0.541).
