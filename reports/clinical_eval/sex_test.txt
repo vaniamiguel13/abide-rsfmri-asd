@@ -1,0 +1,27 @@
+
+##### LSO
+  all sessions: n=1402 AUC 0.794
+  girls - boys within-site AUC  +0.052 [-0.026, +0.128]
+  girls - boys sensitivity      -0.111 [-0.213, -0.012]
+  girls - boys specificity      +0.172 [+0.101, +0.236]
+  z ~ female + y + age + C(site)   female    -0.400 logit [-0.547, -0.253] p=0.000
+  z ~ female * y + age + C(site)   female    -0.456 logit [-0.623, -0.290] p=0.000
+  z ~ female * y + age + C(site)   female:y  +0.160 logit [-0.159, +0.480] p=0.325
+
+##### I->II
+  all sessions: n=788 AUC 0.767
+  girls - boys within-site AUC  +0.025 [-0.095, +0.123]
+  girls - boys sensitivity      -0.147 [-0.295, +0.004]
+  girls - boys specificity      +0.094 [+0.004, +0.178]
+  z ~ female + y + age + C(site)   female    -0.198 logit [-0.313, -0.084] p=0.001
+  z ~ female * y + age + C(site)   female    -0.191 logit [-0.320, -0.063] p=0.003
+  z ~ female * y + age + C(site)   female:y  -0.021 logit [-0.283, +0.240] p=0.873
+
+##### II->I
+  all sessions: n=626 AUC 0.739
+  girls - boys within-site AUC  +0.123 [+0.015, +0.220]
+  girls - boys sensitivity      -0.100 [-0.230, +0.023]
+  girls - boys specificity      +0.248 [+0.122, +0.376]
+  z ~ female + y + age + C(site)   female    -0.417 logit [-0.616, -0.219] p=0.000
+  z ~ female * y + age + C(site)   female    -0.605 logit [-0.852, -0.359] p=0.000
+  z ~ female * y + age + C(site)   female:y  +0.479 logit [+0.093, +0.866] p=0.015

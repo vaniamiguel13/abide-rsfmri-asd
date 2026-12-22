@@ -268,8 +268,9 @@ external test must be added to `scripts/holm_external.py` and reported as post h
 - Threshold drift (`reports/threshold_drift/summary.txt`, post hoc): the drift is in the connectivity (site one-hot and
   covariates contribute ~0). Few-local-subject corrections do not help on all 28 LSO sites. Re-centring every member
   fails the LSO AUC rule (0.768); re-centred S200 alone with a threshold from other sites balances sens/spec (0.70/0.73)
-  at per-site AUC 0.795. Tested once externally (threshold from the training cohort sites, not blind for AUC):
-  more balanced than the fusion (per-site min 0.61/0.56 vs 0.53/0.34); the fusion stays the main model.
+  at per-site AUC 0.795. Tested once externally with a leak-free threshold (LSO inside the training cohort; not
+  blind for AUC): per-site min(sens, spec) beats the fusion at the same rule by +0.10 (I->II) and +0.14 (II->I), CIs > 0.
+  The fusion stays the main model. Sex (clinical_eval/sex_test.txt): girls get a lower score, not worse discrimination.
 - Scan duration (descriptive, not committed as a script): all u18 scans are 5-10 min (median 6); >= 8 min
   are almost all ABIDE I (UM_1/2, MAX_MUN, USM, STANFORD). AUC by duration follows site, not length
   (longest scans, UM/USM, are among the hardest). A clean test would truncate every scan to 5 min.

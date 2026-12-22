@@ -92,67 +92,68 @@ def pheno():
 
 
 logit = lambda p: np.log(np.clip(p, 1e-4, 1 - 1e-4) / (1 - np.clip(p, 1e-4, 1 - 1e-4)))  # noqa: E731
-ph = pheno()
-for name, prefix, fname in (("LEAVE-SITE-OUT", "", "lso_predictions.csv"), ("EXTERNAL I->II", "ext-ABIDE-II_", "predictions.csv"),
-                            ("EXTERNAL II->I", "ext-ABIDE-I_", "predictions.csv")):
-    print(f"\n##### {name}")
-    s = load(prefix, fname)
-    s = s.join(ph, on=s.subject_id.str.replace("sub-", "").astype(int).rename("k"))
-    assert s.age.notna().mean() > 0.99, s.age.notna().mean()
-    lo, hi = boot(s, lambda b: roc_auc_score(b.y, b.p))
-    print(f"  one per subject: n={len(s)} (ASD {s.y.sum()})  AUC {roc_auc_score(s.y, s.p):.3f} [{lo:.3f},{hi:.3f}]  within-site AUC {within_auc(s):.3f}")
-    s["half"] = s.p >= 0.5
-    s["conf"] = (s.p - 0.5).abs()
-    lso = name.startswith("LEAVE")
-    print(" Operating points")
-    report(s, "half", "p >= 0.5")
-    if lso:
-        for lab, q, cls in (("target sens 80%", 0.2, 1), ("target sens 90%", 0.1, 1), ("target spec 80%", 0.8, 0), ("target spec 90%", 0.9, 0)):
-            s["pos"] = False
-            for site, g in s.groupby("site"):
-                o = s[(s.site != site) & (s.y == cls)]
-                s.loc[g.index, "pos"] = g.p >= o.p.quantile(q)
-            report(s, "pos", lab)
-        for site, g in s.groupby("site"):
-            o = s[s.site != site]
-            m = LogisticRegression(C=1e6).fit(logit(o[["p"]].to_numpy()), o.y)
-            s.loc[g.index, "p_cal"] = m.predict_proba(logit(g[["p"]].to_numpy()))[:, 1]
-    print(" Abstention at p >= 0.5 (keep the most confident" + ("; cut-off from the other sites)" if lso else "; cut-off = quantile of the test set itself)"))
-    for cov in (0.8, 0.5):
+if __name__ == "__main__":
+    ph = pheno()
+    for name, prefix, fname in (("LEAVE-SITE-OUT", "", "lso_predictions.csv"), ("EXTERNAL I->II", "ext-ABIDE-II_", "predictions.csv"),
+                                ("EXTERNAL II->I", "ext-ABIDE-I_", "predictions.csv")):
+        print(f"\n##### {name}")
+        s = load(prefix, fname)
+        s = s.join(ph, on=s.subject_id.str.replace("sub-", "").astype(int).rename("k"))
+        assert s.age.notna().mean() > 0.99, s.age.notna().mean()
+        lo, hi = boot(s, lambda b: roc_auc_score(b.y, b.p))
+        print(f"  one per subject: n={len(s)} (ASD {s.y.sum()})  AUC {roc_auc_score(s.y, s.p):.3f} [{lo:.3f},{hi:.3f}]  within-site AUC {within_auc(s):.3f}")
+        s["half"] = s.p >= 0.5
+        s["conf"] = (s.p - 0.5).abs()
+        lso = name.startswith("LEAVE")
+        print(" Operating points")
+        report(s, "half", "p >= 0.5")
         if lso:
-            keep = pd.Series({i: s.conf[i] >= s.conf[s.site != s.site[i]].quantile(1 - cov) for i in s.index})
-        else:
-            keep = s.conf >= s.conf.quantile(1 - cov)
-        report(s[keep], "half", f"target {cov:.0%}, kept {keep.mean():.0%}")
-    p = s.p_cal if lso else s.p
-    print(" Decision curve: net benefit x1000 at this sample's prevalence (" + ("Platt from other sites)" if lso else "raw p)"))
-    for t in (0.1, 0.2, 0.3, 0.4, 0.5, 0.6):
-        nb, al = net_benefit(s.y, p, t), net_benefit(s.y, np.ones(len(s)), t)
-        d = boot(s.assign(q=p), lambda b: net_benefit(b.y, b.q, t) - max(net_benefit(b.y, np.ones(len(b)), t), 0))
-        print(f"  threshold {t:.1f}: model {1000 * nb:+.0f}  refer all {1000 * al:+.0f}  model - best default {1000 * (nb - max(al, 0)):+.0f} [{1000 * d[0]:+.0f},{1000 * d[1]:+.0f}]")
-    print(" Subgroups (within-site AUC; sens/spec at p >= 0.5)")
-    male = s.sex == 1
-    groups = {"male": male, "female": s.sex == 2, "age < 10": s.age < 10, "age 10-13": s.age.between(10, 13, inclusive="left"),
-              "age >= 13": s.age >= 13, "FIQ < 90": s.fiq < 90, "FIQ 90-109": s.fiq.between(90, 110, inclusive="left"),
-              "FIQ >= 110": s.fiq >= 110, "FIQ missing": s.fiq.isna()}
-    for lab, k in groups.items():
-        g = s[k]
-        if min((g.y == 1).sum(), (g.y == 0).sum()) < 15:
-            print(f"  {lab:12s} ASD {(g.y == 1).sum()} TDC {(g.y == 0).sum()}: too few")
-            continue
-        lo, hi = boot(g, within_auc)
-        print(f"  {lab:12s} ASD {(g.y == 1).sum():3d} TDC {(g.y == 0).sum():3d}  AUC {within_auc(g):.3f} [{lo:.3f},{hi:.3f}]  "
-              "sens {:.3f} spec {:.3f}".format(*se_sp(g.y.to_numpy(), g.half.to_numpy())))
-    if lso:
-        print(" Added value over age + sex + FIQ (second-stage logistic, leave-site-out; subjects with FIQ)")
-        g = s.dropna(subset=["fiq", "age", "sex"]).copy()
-        g["lp"] = logit(g.p)
-        for lab, cols in (("age+sex+FIQ", ["age", "sex", "fiq"]), ("rs-fMRI score", ["lp"]), ("both", ["age", "sex", "fiq", "lp"])):
-            for site, h in g.groupby("site"):
-                o = g[g.site != site]
-                g.loc[h.index, lab] = make_pipeline(StandardScaler(), LogisticRegression()).fit(o[cols], o.y).predict_proba(h[cols])[:, 1]
-            w = within_auc(g.assign(p=g[lab]))
-            print(f"  {lab:14s} n={len(g)} pooled AUC {roc_auc_score(g.y, g[lab]):.3f}  within-site AUC {w:.3f}")
-        f = lambda b, c: within_auc(b.assign(p=b[c]))  # noqa: E731
-        lo, hi = boot(g, lambda b: f(b, "both") - f(b, "age+sex+FIQ"))
-        print(f"  gain of adding rs-fMRI (within-site AUC): {f(g, 'both') - f(g, 'age+sex+FIQ'):+.3f} [{lo:+.3f},{hi:+.3f}]")
+            for lab, q, cls in (("target sens 80%", 0.2, 1), ("target sens 90%", 0.1, 1), ("target spec 80%", 0.8, 0), ("target spec 90%", 0.9, 0)):
+                s["pos"] = False
+                for site, g in s.groupby("site"):
+                    o = s[(s.site != site) & (s.y == cls)]
+                    s.loc[g.index, "pos"] = g.p >= o.p.quantile(q)
+                report(s, "pos", lab)
+            for site, g in s.groupby("site"):
+                o = s[s.site != site]
+                m = LogisticRegression(C=1e6).fit(logit(o[["p"]].to_numpy()), o.y)
+                s.loc[g.index, "p_cal"] = m.predict_proba(logit(g[["p"]].to_numpy()))[:, 1]
+        print(" Abstention at p >= 0.5 (keep the most confident" + ("; cut-off from the other sites)" if lso else "; cut-off = quantile of the test set itself)"))
+        for cov in (0.8, 0.5):
+            if lso:
+                keep = pd.Series({i: s.conf[i] >= s.conf[s.site != s.site[i]].quantile(1 - cov) for i in s.index})
+            else:
+                keep = s.conf >= s.conf.quantile(1 - cov)
+            report(s[keep], "half", f"target {cov:.0%}, kept {keep.mean():.0%}")
+        p = s.p_cal if lso else s.p
+        print(" Decision curve: net benefit x1000 at this sample's prevalence (" + ("Platt from other sites)" if lso else "raw p)"))
+        for t in (0.1, 0.2, 0.3, 0.4, 0.5, 0.6):
+            nb, al = net_benefit(s.y, p, t), net_benefit(s.y, np.ones(len(s)), t)
+            d = boot(s.assign(q=p), lambda b: net_benefit(b.y, b.q, t) - max(net_benefit(b.y, np.ones(len(b)), t), 0))
+            print(f"  threshold {t:.1f}: model {1000 * nb:+.0f}  refer all {1000 * al:+.0f}  model - best default {1000 * (nb - max(al, 0)):+.0f} [{1000 * d[0]:+.0f},{1000 * d[1]:+.0f}]")
+        print(" Subgroups (within-site AUC; sens/spec at p >= 0.5)")
+        male = s.sex == 1
+        groups = {"male": male, "female": s.sex == 2, "age < 10": s.age < 10, "age 10-13": s.age.between(10, 13, inclusive="left"),
+                  "age >= 13": s.age >= 13, "FIQ < 90": s.fiq < 90, "FIQ 90-109": s.fiq.between(90, 110, inclusive="left"),
+                  "FIQ >= 110": s.fiq >= 110, "FIQ missing": s.fiq.isna()}
+        for lab, k in groups.items():
+            g = s[k]
+            if min((g.y == 1).sum(), (g.y == 0).sum()) < 15:
+                print(f"  {lab:12s} ASD {(g.y == 1).sum()} TDC {(g.y == 0).sum()}: too few")
+                continue
+            lo, hi = boot(g, within_auc)
+            print(f"  {lab:12s} ASD {(g.y == 1).sum():3d} TDC {(g.y == 0).sum():3d}  AUC {within_auc(g):.3f} [{lo:.3f},{hi:.3f}]  "
+                  "sens {:.3f} spec {:.3f}".format(*se_sp(g.y.to_numpy(), g.half.to_numpy())))
+        if lso:
+            print(" Added value over age + sex + FIQ (second-stage logistic, leave-site-out; subjects with FIQ)")
+            g = s.dropna(subset=["fiq", "age", "sex"]).copy()
+            g["lp"] = logit(g.p)
+            for lab, cols in (("age+sex+FIQ", ["age", "sex", "fiq"]), ("rs-fMRI score", ["lp"]), ("both", ["age", "sex", "fiq", "lp"])):
+                for site, h in g.groupby("site"):
+                    o = g[g.site != site]
+                    g.loc[h.index, lab] = make_pipeline(StandardScaler(), LogisticRegression()).fit(o[cols], o.y).predict_proba(h[cols])[:, 1]
+                w = within_auc(g.assign(p=g[lab]))
+                print(f"  {lab:14s} n={len(g)} pooled AUC {roc_auc_score(g.y, g[lab]):.3f}  within-site AUC {w:.3f}")
+            f = lambda b, c: within_auc(b.assign(p=b[c]))  # noqa: E731
+            lo, hi = boot(g, lambda b: f(b, "both") - f(b, "age+sex+FIQ"))
+            print(f"  gain of adding rs-fMRI (within-site AUC): {f(g, 'both') - f(g, 'age+sex+FIQ'):+.3f} [{lo:+.3f},{hi:+.3f}]")

@@ -99,3 +99,9 @@ Reading (21 Dec 2026; post hoc, stored predictions, one session per subject)
 - rs-fMRI adds +0.171 [0.132, 0.217] within-site AUC to age + sex + FIQ. It was not compared with clinical
   instruments (SRS, ADOS), which is the comparison that matters in a clinic.
 - Controls are typically developing, not referred children with other diagnoses: PPV and AUC are optimistic for a clinic.
+
+Sex (sex_test.txt, scripts/sex_test.py, post hoc): the girls lower sensitivity is a score shift, not worse discrimination.
+Within class, the fusion logit is lower in girls in all three tests (site, age and diagnosis adjusted): LSO -0.40
+[-0.55, -0.25], I->II -0.20 [-0.31, -0.08], II->I -0.42 [-0.62, -0.22]. Within-site AUC girls - boys: +0.05, +0.03, +0.12
+(II->I CI excludes 0). So at p >= 0.5 girls get lower sens and higher spec. Hypothesis, not tested: training ASD is ~85%
+male vs ~74% in TDC, so male-typical connectivity is partly learned as ASD, even with sex as a covariate.

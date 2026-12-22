@@ -10,6 +10,8 @@ Files: diag.txt (scripts/threshold_diag.py), lso_rules.txt (scripts/local_thresh
    comes from the connectivity block; age, sex, FD and site contribute <= 0.02 logit.
  - Drift (true SD of site offsets / within-class SD), LSO: S200 0.37, S400 0.64, DiFuMo 0.54, MIL 0.37, rtangent 0.00,
    fusion 0.39 (II->I: 0.59 / 0.93 / 0.73 / 0.45 / 0.00 / 0.63).
+   rtangent "0.00": the residual between-site variance is indistinguishable from sampling noise (the estimate is
+   clipped at 0 because the offsets vary no more than chance), not a proven absence of drift. Same for drift 0.00 in recentre_lso.txt.
  - Ridge members without MIL, AUC (all sessions), with FD vs fdres: CV 0.801/0.788, LSO 0.791/0.780, I->II 0.762/0.739,
    II->I 0.733/0.704 (the external-LLM note that MIL was missing from the fdres fusion was wrong: it was in both).
 2. Few local subjects, LSO on all 28 sites (criterion fixed in advance: mean over sites of min(sens, spec)):
@@ -33,3 +35,13 @@ Residual leak: those LSO models were trained on 27 sites from both cohorts.
 - rtangent minus fusion at 0.5, per-site min: I->II +0.081 [-0.013, +0.208]; II->I +0.217 [+0.121, +0.311].
 Reading: the fusion stays the main model (discrimination); rtangent S200 is the stable-operating-point variant, reported as secondary.
 Priority 2 (TDC-only intercept with shrinkage) was already tested in lso_rules.txt and gave no gain (0.539-0.545 vs 0.541).
+
+Leak-free update (2026-12-22): LSO run inside each cohort for all five members (scripts/cohort_lso_u18.sh, tag u18coh);
+the threshold for each external test comes only from the training cohort. external_once.txt now has three thresholds:
+0.5, "pooled LSO" (old, residual leak) and "cohort LSO" (leak-free). Same rule and same subjects for both models.
+- rtangent S200, leak-free: I->II t 0.488, sens/spec 0.68/0.67, per-site min 0.636; II->I t 0.470, 0.66/0.72, min 0.599.
+- 4-way+MIL, leak-free: I->II t 0.499, 0.63/0.76, min 0.533; II->I t 0.712, 0.67/0.65 pooled, but per-site min 0.458
+  (the threshold fixes the pooled imbalance, not the site spread).
+- rtangent minus fusion, per-site min, both leak-free: I->II +0.104 [+0.016, +0.230]; II->I +0.141 [+0.060, +0.238].
+- II threshold without KKI (largest II site, 25% ASD): rtangent 0.470 -> 0.452, fusion 0.712 -> 0.671; conclusions unchanged.
+Supersedes the "External test, run once" numbers above for the threshold comparison.
