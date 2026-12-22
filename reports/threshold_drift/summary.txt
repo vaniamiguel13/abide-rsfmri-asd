@@ -1,0 +1,25 @@
+Threshold drift across sites: diagnosis and fixes (21-22 Dec 2026; post hoc; plan reviewed with an external LLM).
+Files: diag.txt (scripts/threshold_diag.py), lso_rules.txt (scripts/local_threshold_lso.py), recentre_lso.txt
+(scripts/recentre_eval.py, runs scripts/recentre_all_u18.sh, tag u18rtns), site one-hot ablation scripts/site_onehot.py
+(scripts/nosite_u18.sh, tag u18nosite), logit split scripts/logit_blocks.py. First session per subject unless stated.
+
+1. Source of the drift
+ - Site one-hot: removing it changes nothing (S200 LSO per-site 0.784 -> 0.783, CV 5x2 0.779 -> 0.775, I->II 0.749,
+   II->I 0.724; site-shift SD of the logit 1.13 -> 1.11 in LSO).
+ - Logit split of the S200 ridge (external refits): 100% of the between-site variance of the class-balanced site mean
+   comes from the connectivity block; age, sex, FD and site contribute <= 0.02 logit.
+ - Drift (true SD of site offsets / within-class SD), LSO: S200 0.37, S400 0.64, DiFuMo 0.54, MIL 0.37, rtangent 0.00,
+   fusion 0.39 (II->I: 0.59 / 0.93 / 0.73 / 0.45 / 0.00 / 0.63).
+ - Ridge members without MIL, AUC (all sessions), with FD vs fdres: CV 0.801/0.788, LSO 0.791/0.780, I->II 0.762/0.739,
+   II->I 0.733/0.704 (the external-LLM note that MIL was missing from the fdres fusion was wrong: it was in both).
+2. Few local subjects, LSO on all 28 sites (criterion fixed in advance: mean over sites of min(sens, spec)):
+   p >= 0.5 0.541; TDC-only alignment k=5/10/15 0.539/0.541/0.545; labelled shift k=5/10/20 0.548/0.561/0.566 (tau=1),
+   0.540/0.547/0.552 (hierarchical tau). No CI excludes 0. Abandoned (priorities 2 and 3).
+3. Re-centring every member (priority 1), LSO, threshold from the other sites (equal sens/spec):
+   current 4-way+MIL      per-site AUC 0.815  sens/spec 0.707/0.652  min 0.516
+   re-centred 3 ridge+MIL per-site AUC 0.768  sens/spec 0.668/0.715  min 0.600  -> fails the AUC >= 0.774 rule
+   re-centred 3 ridge     per-site AUC 0.784  sens/spec 0.654/0.723  min 0.600  (+0.052 vs current at 0.5, CI -0.014,+0.120)
+   rtangent S200 alone    per-site AUC 0.795  sens/spec 0.701/0.731  min 0.670  (+0.122, CI +0.051,+0.215)
+   Re-centred S400 (0.782) and DiFuMo (0.735) are weaker alone and their fusion does not beat rtangent S200 alone.
+   Priority 1 as specified (all members) is abandoned. The re-centred S200 alone is the only option that improves the
+   site balance with a CI above 0, at -0.020 per-site AUC (-0.015 CV). External tests not run for it yet.

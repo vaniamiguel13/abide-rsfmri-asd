@@ -1,0 +1,13 @@
+28 sites, 1246 subjects; 7 sites with < 10 in a class
+SD over sites of the full-site shift b: 0.48
+lam chosen (times over sites): {5: {5: 1, 10: 21, 20: 6}, 10: {5: 1, 10: 15, 20: 12}, 15: {10: 22, 20: 5, 5: 1}}
+  p >= 0.5             sens 0.783 spec 0.628  min(sens,spec) 0.541  worst quarter 0.269  bal.acc 0.706  |sens-spec| 0.329
+  TDC k=5              sens 0.792 spec 0.610  min(sens,spec) 0.539  worst quarter 0.271  bal.acc 0.701  |sens-spec| 0.325 | change min -0.002 [-0.034,+0.023]  bal.acc -0.004 [-0.020,+0.009]
+  TDC k=10             sens 0.796 spec 0.606  min(sens,spec) 0.541  worst quarter 0.277  bal.acc 0.701  |sens-spec| 0.320 | change min +0.000 [-0.034,+0.029]  bal.acc -0.005 [-0.021,+0.010]
+  TDC k=15             sens 0.798 spec 0.606  min(sens,spec) 0.545  worst quarter 0.284  bal.acc 0.702  |sens-spec| 0.313 | change min +0.004 [-0.031,+0.037]  bal.acc -0.004 [-0.021,+0.011]
+  labelled k=5 tau=1   sens 0.770 spec 0.631  min(sens,spec) 0.548  worst quarter 0.285  bal.acc 0.700  |sens-spec| 0.304 | change min +0.007 [-0.030,+0.038]  bal.acc -0.005 [-0.022,+0.010]
+  labelled k=5 hier    sens 0.782 spec 0.621  min(sens,spec) 0.540  worst quarter 0.267  bal.acc 0.701  |sens-spec| 0.323 | change min -0.001 [-0.026,+0.018]  bal.acc -0.004 [-0.016,+0.006]
+  labelled k=10 tau=1  sens 0.767 spec 0.640  min(sens,spec) 0.561  worst quarter 0.297  bal.acc 0.704  |sens-spec| 0.286 | change min +0.020 [-0.020,+0.056]  bal.acc -0.002 [-0.020,+0.014]
+  labelled k=10 hier   sens 0.779 spec 0.625  min(sens,spec) 0.547  worst quarter 0.277  bal.acc 0.702  |sens-spec| 0.310 | change min +0.006 [-0.020,+0.027]  bal.acc -0.003 [-0.017,+0.008]
+  labelled k=20 tau=1  sens 0.764 spec 0.643  min(sens,spec) 0.566  worst quarter 0.309  bal.acc 0.704  |sens-spec| 0.276 | change min +0.025 [-0.017,+0.065]  bal.acc -0.002 [-0.020,+0.015]
+  labelled k=20 hier   sens 0.776 spec 0.629  min(sens,spec) 0.552  worst quarter 0.284  bal.acc 0.703  |sens-spec| 0.301 | change min +0.012 [-0.016,+0.035]  bal.acc -0.003 [-0.016,+0.010]

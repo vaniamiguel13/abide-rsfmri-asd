@@ -1,0 +1,60 @@
+# Ridge members only (no MIL), all sessions: AUC with FD vs FD regressed out of the connectivity (fdres)
+  CV    5 members 0.804  4 ridge 0.801  4 ridge fdres 0.788  4 fdres + MIL 0.797
+  LSO   5 members 0.794  4 ridge 0.791  4 ridge fdres 0.780  4 fdres + MIL 0.787
+  I->II 5 members 0.767  4 ridge 0.762  4 ridge fdres 0.739  4 fdres + MIL 0.750
+  II->I 5 members 0.739  4 ridge 0.733  4 ridge fdres 0.704  4 fdres + MIL 0.723
+
+# LSO: 1246 subjects
+  S200      drift 0.37  mean offset +0.09  sens 0.734 spec 0.687  Brier 0.219  mean p - prevalence +0.056
+  S400      drift 0.64  mean offset +0.20  sens 0.740 spec 0.671  Brier 0.224  mean p - prevalence +0.078
+  DiFuMo    drift 0.54  mean offset +0.18  sens 0.750 spec 0.623  Brier 0.247  mean p - prevalence +0.101
+  rtangent  drift 0.00  mean offset -0.23  sens 0.615 spec 0.779  Brier 0.207  mean p - prevalence +0.029
+  MIL       drift 0.37  mean offset +0.01  sens 0.675 spec 0.657  Brier 0.212  mean p - prevalence +0.057
+  fusion    drift 0.39  mean offset +0.09  sens 0.765 spec 0.675  Brier 0.190  mean p - prevalence +0.064
+  correlation of the site offsets between members: -0.53 to 0.77
+  lowest / highest sites (offset in within-class SD):
+             S200  S400  DiFuMo  rtangent   MIL  fusion
+   site                                                
+   PITT     -0.85 -0.99   -0.56     -0.28 -0.92   -0.85
+   LEUVEN_2 -0.33 -0.88   -1.06      0.02 -0.69   -0.66
+   KKI      -0.76 -0.92   -1.17     -0.07  0.02   -0.57
+   TRINITY   0.30  1.03    0.31     -0.20 -0.24    0.47
+   II-UCD_1  0.81  0.18    0.44     -0.34  0.48    0.48
+   UM_1      0.64  1.65    1.18     -0.24  0.83    1.03
+  mean offset ABIDE I vs II: {False: 0.09, True: 0.11}
+
+# I->II: 632 subjects
+  S200      drift 0.30  mean offset +0.09  sens 0.672 spec 0.714  Brier 0.206  mean p - prevalence +0.045
+  S400      drift 0.35  mean offset -0.13  sens 0.582 spec 0.777  Brier 0.200  mean p - prevalence +0.016
+  DiFuMo    drift 0.31  mean offset -0.06  sens 0.634 spec 0.750  Brier 0.203  mean p - prevalence +0.030
+  rtangent  drift 0.00  mean offset -0.15  sens 0.601 spec 0.731  Brier 0.224  mean p - prevalence +0.062
+  MIL       drift 0.00  mean offset -0.15  sens 0.563 spec 0.747  Brier 0.215  mean p - prevalence +0.041
+  fusion    drift 0.26  mean offset -0.06  sens 0.623 spec 0.758  Brier 0.199  mean p - prevalence +0.039
+  correlation of the site offsets between members: -0.86 to 0.99
+  lowest / highest sites (offset in within-class SD):
+              S200  S400  DiFuMo  rtangent   MIL  fusion
+   site                                                 
+   II-SDSU_1 -0.45 -0.81   -0.70     -0.20 -0.12   -0.57
+   II-KKI_1  -0.34 -0.52   -0.46      0.06 -0.42   -0.42
+   II-OHSU_1 -0.04 -0.33   -0.27     -0.12 -0.28   -0.23
+   II-GU_1    0.33  0.18    0.22     -0.16 -0.08    0.18
+   II-NYU_1   0.39  0.24    0.33     -0.26  0.11    0.27
+   II-UCLA_1  0.57  0.37    0.13     -0.18 -0.01    0.29
+
+# II->I: 626 subjects
+  S200      drift 0.59  mean offset +0.60  sens 0.861 spec 0.445  Brier 0.275  mean p - prevalence +0.183
+  S400      drift 0.93  mean offset +1.07  sens 0.895 spec 0.345  Brier 0.342  mean p - prevalence +0.277
+  DiFuMo    drift 0.73  mean offset +0.56  sens 0.828 spec 0.415  Brier 0.310  mean p - prevalence +0.195
+  rtangent  drift 0.00  mean offset -0.41  sens 0.534 spec 0.824  Brier 0.215  mean p - prevalence -0.011
+  MIL       drift 0.45  mean offset +0.36  sens 0.797 spec 0.533  Brier 0.221  mean p - prevalence +0.080
+  fusion    drift 0.63  mean offset +0.67  sens 0.872 spec 0.427  Brier 0.233  mean p - prevalence +0.145
+  correlation of the site offsets between members: -0.56 to 0.96
+  lowest / highest sites (offset in within-class SD):
+             S200  S400  DiFuMo  rtangent   MIL  fusion
+   site                                                
+   KKI      -0.76 -1.46   -1.35     -0.26 -0.29   -1.01
+   LEUVEN_2  0.18  0.39   -0.53     -0.25 -0.17   -0.04
+   PITT     -0.24  0.13    0.15     -0.42 -0.29   -0.03
+   MAX_MUN   1.12  1.85    0.77     -0.48  1.20    1.20
+   UM_2      1.10  1.81    1.26     -0.35  0.73    1.23
+   UM_1      1.69  2.48    1.88     -0.44  1.05    1.65

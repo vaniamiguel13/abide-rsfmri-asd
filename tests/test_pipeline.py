@@ -724,3 +724,13 @@ def test_confoundsnofd_drops_motion_only():
     full = make_features("confounds").fit(None, meta).transform(None, meta)
     nofd = make_features("confoundsnofd").fit(None, meta).transform(None, meta)
     assert full.shape[1] == nofd.shape[1] + 1 and np.allclose(np.delete(full, 1, axis=1), nofd)
+
+
+def test_confoundsnosite_drops_site_only():
+    import pandas as pd
+    from abidefc.features import make_features
+    meta = pd.DataFrame({"age_at_scan": [10.0, 12.0], "mean_fd_power": [0.1, 0.5], "sex": ["Male", "Female"],
+                         "scanner_manufacturer": ["A", "B"]})
+    full = make_features("confounds").fit(None, meta).transform(None, meta)
+    nosite = make_features("confoundsnosite").fit(None, meta).transform(None, meta)
+    assert nosite.shape == (2, 3) and np.allclose(full[:, :3], nosite)

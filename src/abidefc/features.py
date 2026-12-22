@@ -980,6 +980,15 @@ class ConfoundsNoFD(Confounds):
     numeric = ["age_at_scan"]
 
 
+class ConfoundsNoSite(Confounds):
+    """Confounds without the site one-hot (age, mean FD, sex): does the site term shift the scores of unseen sites?"""
+
+    name = "confoundsnosite"
+
+    def transform(self, series, meta: pd.DataFrame):
+        return super().transform(series, meta)[:, :len(self.numeric) + 1]
+
+
 class MotionResidual:
     """Regress head motion (mean FD Power, linear + quadratic) out of every column of the wrapped
     feature block. Betas are estimated on the training fold only and applied to the test fold, so
@@ -1089,6 +1098,8 @@ def make_features(spec: str, tr: float = 3.0, seed: int = 0):
             parts.append(Confounds())
         elif tok == "confoundsnofd":
             parts.append(ConfoundsNoFD())
+        elif tok == "confoundsnosite":
+            parts.append(ConfoundsNoSite())
         else:
             raise ValueError(f"unknown feature block: {tok}")
     return parts[0] if len(parts) == 1 else Combined(parts)

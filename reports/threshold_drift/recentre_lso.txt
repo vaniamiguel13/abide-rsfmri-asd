@@ -1,0 +1,32 @@
+
+current 4-way+MIL: LSO per-site AUC 0.815, pooled 0.794, CV 0.804, drift 0.39
+  threshold 0.5    sens 0.782 spec 0.629  SD over sites 0.161/0.270 (sites >= 10 per class: 0.143/0.198)  min 0.548 worst quarter 0.273 |sens-spec| 0.315 | min vs current at 0.5 +0.000 [+0.000,+0.000]
+  threshold global sens 0.707 spec 0.652  SD over sites 0.175/0.271 (sites >= 10 per class: 0.144/0.196)  min 0.516 worst quarter 0.262 |sens-spec| 0.327 | min vs current at 0.5 -0.032 [-0.078,+0.005]
+
+current rtangent alone: LSO per-site AUC 0.795, pooled 0.773, CV 0.789, drift 0.00
+  threshold 0.5    sens 0.625 spec 0.808  SD over sites 0.160/0.127 (sites >= 10 per class: 0.117/0.069)  min 0.625 worst quarter 0.446 |sens-spec| 0.184 | min vs current at 0.5 +0.076 [-0.002,+0.173]
+  threshold global sens 0.701 spec 0.731  SD over sites 0.138/0.135 (sites >= 10 per class: 0.111/0.072)  min 0.669 worst quarter 0.504 |sens-spec| 0.095 | min vs current at 0.5 +0.120 [+0.047,+0.211]
+
+re-centred: 3 ridge + MIL: LSO per-site AUC 0.768, pooled 0.776, CV 0.796, drift 0.00
+  threshold 0.5    sens 0.625 spec 0.754  SD over sites 0.190/0.132 (sites >= 10 per class: 0.086/0.083)  min 0.588 worst quarter 0.389 |sens-spec| 0.202 | min vs current at 0.5 +0.040 [-0.023,+0.108]
+  threshold global sens 0.668 spec 0.715  SD over sites 0.191/0.135 (sites >= 10 per class: 0.097/0.091)  min 0.600 worst quarter 0.399 |sens-spec| 0.183 | min vs current at 0.5 +0.052 [-0.010,+0.114]
+
+re-centred: 3 ridge: LSO per-site AUC 0.784, pooled 0.766, CV 0.787, drift 0.00
+  threshold 0.5    sens 0.587 spec 0.814  SD over sites 0.185/0.127 (sites >= 10 per class: 0.125/0.071)  min 0.586 worst quarter 0.368 |sens-spec| 0.230 | min vs current at 0.5 +0.037 [-0.023,+0.104]
+  threshold global sens 0.654 spec 0.723  SD over sites 0.197/0.131 (sites >= 10 per class: 0.135/0.086)  min 0.600 worst quarter 0.403 |sens-spec| 0.177 | min vs current at 0.5 +0.052 [-0.014,+0.120]
+
+S200rt no site: LSO per-site AUC 0.795, pooled 0.773, CV 0.788, drift 0.00
+  threshold 0.5    sens 0.625 spec 0.808  SD over sites 0.160/0.127 (sites >= 10 per class: 0.117/0.069)  min 0.625 worst quarter 0.446 |sens-spec| 0.184 | min vs current at 0.5 +0.076 [-0.004,+0.172]
+  threshold global sens 0.701 spec 0.733  SD over sites 0.138/0.134 (sites >= 10 per class: 0.111/0.070)  min 0.670 worst quarter 0.504 |sens-spec| 0.093 | min vs current at 0.5 +0.122 [+0.051,+0.215]
+
+S400rt no site: LSO per-site AUC 0.782, pooled 0.757, CV 0.787, drift 0.34
+  threshold 0.5    sens 0.570 spec 0.808  SD over sites 0.191/0.139 (sites >= 10 per class: 0.127/0.096)  min 0.567 worst quarter 0.352 |sens-spec| 0.243 | min vs current at 0.5 +0.019 [-0.040,+0.084]
+  threshold global sens 0.690 spec 0.754  SD over sites 0.163/0.150 (sites >= 10 per class: 0.133/0.101)  min 0.652 worst quarter 0.468 |sens-spec| 0.140 | min vs current at 0.5 +0.103 [+0.022,+0.198]
+
+DiFuMort no site: LSO per-site AUC 0.735, pooled 0.744, CV 0.755, drift 0.00
+  threshold 0.5    sens 0.550 spec 0.759  SD over sites 0.186/0.174 (sites >= 10 per class: 0.113/0.073)  min 0.550 worst quarter 0.324 |sens-spec| 0.209 | min vs current at 0.5 +0.002 [-0.055,+0.056]
+  threshold global sens 0.644 spec 0.673  SD over sites 0.176/0.170 (sites >= 10 per class: 0.129/0.079)  min 0.604 worst quarter 0.420 |sens-spec| 0.109 | min vs current at 0.5 +0.056 [-0.014,+0.124]
+
+rtangent (site) + S400rt + DiFuMort + MIL: LSO per-site AUC 0.768, pooled 0.776, CV 0.796, drift 0.00
+  threshold 0.5    sens 0.625 spec 0.754  SD over sites 0.190/0.132 (sites >= 10 per class: 0.086/0.083)  min 0.588 worst quarter 0.389 |sens-spec| 0.202 | min vs current at 0.5 +0.040 [-0.023,+0.106]
+  threshold global sens 0.668 spec 0.715  SD over sites 0.191/0.135 (sites >= 10 per class: 0.097/0.091)  min 0.600 worst quarter 0.399 |sens-spec| 0.183 | min vs current at 0.5 +0.052 [-0.010,+0.114]
